@@ -15,7 +15,8 @@
     var BF = {
         anticipado: Date.parse('2026-11-27T00:00:00+01:00'),   /* 26/11: la lista prioritaria compra por Telegram; la web cambia sola el 27 a las 00:00 */
         abierta:    Date.parse('2026-11-27T00:00:00+01:00'),
-        fin:        Date.parse('2026-12-01T00:00:00+01:00')   /* lunes 30 a las 23:59 */
+        fin:        Date.parse('2026-12-02T00:00:00+01:00')   /* 30/11 Nico: la web aguanta hasta el martes 1/12 a las 23:59 (últimos coletazos y LATAM), sin anunciarlo */
+    ,lunes:     Date.parse('2026-12-01T00:00:00+01:00')   /* hasta aquí la cuenta atrás apunta al lunes 30 23:59 */
     };
 
     function estadoPorFecha(t) {
@@ -106,7 +107,7 @@
         var els = doc.querySelectorAll('[data-bf-cd]');
         if (!els.length) return;
         function pinta() {
-            var ms = BF.fin - Date.now();
+            var ahora = Date.now(); var meta = ahora < BF.lunes ? BF.lunes : BF.fin; var ms = meta - ahora;
             var txt = '';
             if (ms > 0 && root.getAttribute('data-precios') === 'bf') {
                 var m = Math.floor(ms / 60000), d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), mi = m % 60;
