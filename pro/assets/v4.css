@@ -276,3 +276,22 @@ body{background:var(--canvas);color:var(--ink)}
 html[data-precios="bf"] .hero__precio{font-size:1.15rem}
 html[data-precios="bf"] .bfband{padding-top:calc(var(--topbar-h) + env(safe-area-inset-top) + clamp(18px,3vw,34px))}
 html[data-precios="bf"] .hero{padding-top:clamp(8px,2vw,24px)}
+
+/* Métodos de pago + WhatsApp cripto (9/12) */
+.pagos{margin:28px auto 0;max-width:760px;text-align:center}
+.pagos__t{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:.9rem;color:#334155;margin:0 0 10px}
+.pagos__t .ico{width:16px;height:16px;color:#1544E0}
+.pagos__lista{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.pg-b{display:flex;align-items:center;justify-content:center;height:40px;min-width:64px;padding:0 12px;background:#fff;border:1px solid #E2E8F0;border-radius:10px;box-shadow:0 1px 2px rgba(15,23,42,.06)}
+.pg-link{display:inline-flex;align-items:center;gap:5px;font:700 15px/1 Inter,system-ui,sans-serif;color:#011E0F}
+.pg-link i{width:14px;height:14px;border-radius:50%;background:#00D66F;display:block}
+.pg-klarna{background:#FFB3C7;color:#0B051D;font:800 14px/1 Inter,system-ui,sans-serif;padding:7px 9px;border-radius:6px;letter-spacing:-.01em}
+.pagos__nota{font-size:.82rem;color:#64748B;margin:10px 0 0}
+.wa-cripto{display:flex;align-items:center;gap:14px;max-width:620px;margin:22px auto 6px;padding:14px 18px;border-radius:16px;background:#ECFDF3;border:1px solid #BBF7D0;color:#0F172A;text-decoration:none;text-align:left;transition:transform .15s,box-shadow .15s}
+.wa-cripto__ico{flex:none;width:46px;height:46px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(37,211,102,.35)}
+.wa-cripto__txt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.wa-cripto__txt strong{font-size:1rem}
+.wa-cripto__txt span{font-size:.88rem;color:#475569}
+.wa-cripto__coins{display:flex;gap:4px;flex:none}
+@media (hover:hover) and (pointer:fine){.wa-cripto:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(37,211,102,.18)}}
+@media (max-width:480px){.wa-cripto__coins{display:none}.pagos__lista{gap:5px}.pg-b{height:34px;min-width:0;padding:0 7px}.pg-b svg{width:28px;height:18px}.pg-link{font-size:13px}.pg-link i{width:11px;height:11px}.pg-klarna{font-size:12px;padding:5px 6px}}
