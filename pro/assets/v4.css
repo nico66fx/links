@@ -304,3 +304,6 @@ html[data-precios="bf"] .hero{padding-top:clamp(8px,2vw,24px)}
  .cookie-banner__btns{flex:none}
  .cookie-banner__btns .btn{padding:.4rem .55rem!important;font-size:.72rem!important;min-height:34px}
 }
+/* Klarna solo en países donde está disponible (clase klarna-ok la pone el script del pie) */
+html:not(.klarna-ok) [data-klarna]{display:none!important}
+html.klarna-ok [data-klarna-no]{display:none!important}
