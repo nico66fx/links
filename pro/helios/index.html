@@ -23,11 +23,42 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
-    <!-- misma hoja que /pro, y el mismo patron que /pro/rawnasdaq -->
+    <!-- misma hoja que /pro y las mismas piezas que /pro/rawnasdaq (canales) -->
     <link rel="stylesheet" href="../assets/v2.css">
-    <link rel="stylesheet" href="helios.css">
+    <link rel="stylesheet" href="../assets/tv.css?v=tv1">
+    <script src="../assets/tv.js?v=tv1" defer></script>
+    <style>
+    .hx-mercados{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
+    .hx-mercados li{display:flex;flex-direction:column;gap:2px;padding:12px;border-radius:var(--radio);background:var(--canvas)}
+    .hx-mercados strong{font-family:var(--font-display);font-size:1.05rem}
+    .hx-mercados span{font-size:.8125rem;color:var(--ink-2)}
+    .hx-dir{font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.08em;text-transform:uppercase;color:var(--brand-600)!important}
+    @media (min-width:640px){.hx-mercados{grid-template-columns:repeat(5,minmax(0,1fr))}}
+    .hx-estr{margin-top:16px}.hx-estr ul{display:grid;gap:8px;padding:12px 0 4px}
+    .hx-estr li{padding:10px 12px;border-radius:12px;background:var(--canvas);font-size:.9rem;line-height:1.5;color:var(--ink-2)}.hx-estr li b{color:var(--ink)}
+    .arte-mercados{display:grid;grid-template-columns:repeat(2,auto);align-content:center;justify-content:center;gap:6px 8px;background:radial-gradient(120% 100% at 80% 0%,#a8650f,#160d03 62%)}
+    .arte-mercados i{font-style:normal;font-family:var(--font-mono);font-size:.66rem;letter-spacing:.06em;padding:4px 9px;border-radius:99px;background:rgba(255,255,255,.12);color:#fff;white-space:nowrap}
+    .arte-mercados i.c{background:#38e08f;color:#06110d}.arte-mercados i.v{background:#ff6b7a;color:#200206}
+    .arte-mes{display:grid;place-content:center;justify-items:center;background:radial-gradient(120% 90% at 50% 0%,#0f6b48,#04130d 65%)}
+    .arte-mes b{font-family:var(--font-display);font-weight:700;font-size:clamp(1.4rem,1rem + 1.4vw,2.1rem);color:#5ff0a6;letter-spacing:-.03em}
+    .arte-mes small{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:#bff5d9}
+    .arte-capital{display:grid;place-content:center;justify-items:center;gap:8px;background:radial-gradient(120% 100% at 20% 0%,#2a4fd6,#0a1430 65%)}
+    .arte-capital b{font-family:var(--font-display);font-weight:700;font-size:clamp(1.3rem,1rem + 1.2vw,1.9rem)}
+    .arte-capital .barra{width:70%;height:6px;border-radius:99px;background:rgba(255,255,255,.2);position:relative}
+    .arte-capital .barra::after{content:"";position:absolute;left:0;top:0;bottom:0;width:62%;border-radius:inherit;background:#ffd60a}
+    .arte-capital .barra::before{content:"";position:absolute;left:62%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+    .arte-saber{display:grid;place-content:center;justify-items:center;background:linear-gradient(160deg,#141b2b,#05070c)}
+    .arte-saber b{font-family:var(--font-display);font-weight:700;font-size:clamp(1.6rem,1.2rem + 1.6vw,2.4rem);color:#ffd60a}
+    .arte-saber small{font-size:.7rem;color:#c7d3e4;text-align:center;line-height:1.3}
+    .cap{margin-top:18px;padding:16px;border-radius:16px;background:var(--canvas)}
+    .cap label{display:flex;justify-content:space-between;align-items:baseline;font-size:.875rem;font-weight:600}
+    .cap output{font-family:var(--font-display);font-size:1.4rem;color:var(--brand)}
+    .cap input[type=range]{width:100%;margin-top:10px;accent-color:var(--brand)}
+    .cap__res{margin-top:12px;padding:14px 16px;border-radius:14px;background:var(--noche);color:#e6edfb;font-size:.9rem;line-height:1.5}
+    .cap__res b{color:#fff}
+    </style>
 </head>
-<body>
+<body class="rn-tv">
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
         <symbol id="i-abajo" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
         <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
@@ -56,28 +87,58 @@
         <symbol id="i-codigo" viewBox="0 0 24 24"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></symbol>
     </svg>
     <a href="#contenido" class="saltar">Saltar al contenido</a>
-
     <header class="topbar">
-        <div class="wrap topbar__in">
+        <div class="wrap topbar__in tv-wrap">
             <a href="../" class="marca"><img src="../assets/favicon.svg" alt="" width="28" height="28"><span>nico66fx <b>PRO</b></span></a>
             <a href="../?src=helios" class="btn btn-secondary btn--sm">Entrar en PRO</a>
         </div>
     </header>
-
-    <main id="contenido" tabindex="-1" class="rn">
-
-        <section class="rn-hero" aria-labelledby="hx-titulo">
-            <div class="wrap">
+    <main id="contenido" tabindex="-1" class="tv">
+        <div class="tv-wrap tv-grid">
+            <section class="tv-hero" aria-labelledby="hx-titulo">
                 <p class="rn-estado"><span class="rn-punto" aria-hidden="true"></span>Dentro de nico66fx PRO</p>
-                <h1 id="hx-titulo" class="rn-h1">HELIOS H1</h1>
-                <p class="rn-lema">Diez estrategias automáticas en cinco mercados que se reparten el riesgo. Unas compran, otras venden, y ninguna depende de las demás.</p>
+                <h1 id="hx-titulo" class="tv-h1">HELIOS H1</h1>
+                <p class="tv-lema">Diez estrategias automáticas en cinco mercados que se reparten el riesgo. <b>Unas compran, otras venden</b>, y ninguna depende de las demás.</p>
+                <ul class="tv-kpis" aria-label="Cifras clave">
+                    <li><strong>+28.753&nbsp;$</strong><span>backtest<br>2018–2025</span></li>
+                    <li><strong>1,73</strong><span>profit factor<br>backtest</span></li>
+                    <li><strong class="ok">84 de 91</strong><span>meses en<br>positivo</span></li>
+                </ul>
+                <div class="tv-ctas">
+                    <a href="../?src=helios" class="btn btn-primary btn--lg">Entrar en nico66fx PRO <svg class="ico" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+                    <a href="https://t.me/cfcommfree" class="tv-tg" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>Canal gratis de Telegram<span class="sr"> (se abre en una pestaña nueva)</span></a>
+                </div>
+                <p class="tv-nota">HELIOS y la guía para instalarlo en MetaTrader 5 están dentro de la comunidad.</p>
+            </section>
+            <section class="tv-canales" aria-labelledby="canales-titulo">
+                <h2 id="canales-titulo" class="tv-canales__t">Explora HELIOS H1 <span>Pulsa un canal</span></h2>
+                <ul class="tv-rejilla">
+                    <li><button type="button" class="canal" data-abre="backtest" aria-haspopup="dialog"><span class="canal__arte arte-backtest" aria-hidden="true"><svg viewBox="0 0 1000 360" preserveAspectRatio="none"><path d="M58.0 311.8 L60.6 311.8 L63.1 310.8 L65.7 310.3 L68.2 310.7 L70.8 310.7 L73.3 309.2 L75.8 308.8 L78.4 308.9 L80.9 308.9 L83.5 307.6 L86.1 307.2 L88.6 307.6 L91.1 308.1 L93.7 306.0 L96.2 305.6 L98.8 305.7 L101.2 305.9 L103.8 303.8 L106.3 303.2 L108.9 303.3 L111.4 303.6 L113.9 303.8 L116.5 304.0 L119.1 304.1 L121.6 304.3 L124.1 302.5 L126.7 302.0 L129.2 302.7 L131.8 303.2 L134.4 300.6 L136.9 300.1 L139.4 300.8 L142.0 301.2 L144.6 298.9 L147.1 298.4 L149.6 298.9 L152.2 299.2 L154.8 297.6 L157.3 297.1 L159.9 297.3 L162.4 297.4 L164.9 295.5 L167.5 294.9 L170.1 295.0 L172.6 295.0 L175.1 293.9 L177.7 293.4 L180.2 293.4 L182.8 293.4 L185.2 290.6 L187.8 289.3 L190.3 289.3 L192.9 289.3 L195.4 287.7 L198.0 287.0 L200.5 287.2 L203.0 287.2 L205.6 284.8 L208.1 283.8 L210.7 285.1 L213.2 286.1 L215.8 281.1 L218.4 279.9 L220.9 281.3 L223.5 282.4 L226.0 277.0 L228.5 275.7 L231.1 275.9 L233.7 276.0 L236.2 274.4 L238.8 273.8 L241.3 275.4 L243.8 276.5 L246.4 270.8 L249.0 269.3 L251.5 269.8 L254.0 270.1 L256.6 270.4 L259.1 270.6 L261.7 270.8 L264.2 270.8 L266.8 268.8 L269.2 268.0 L271.8 268.2 L274.3 268.4 L276.9 266.4 L279.4 265.8 L282.0 267.2 L284.5 268.5 L287.0 262.5 L289.6 261.0 L292.1 261.2 L294.7 261.3 L297.2 257.8 L299.8 256.4 L302.4 256.6 L304.9 256.7 L307.4 254.5 L310.0 253.7 L312.5 254.3 L315.1 255.0 L317.6 252.1 L320.2 251.3 L322.8 251.9 L325.3 252.4 L327.9 252.7 L330.4 253.2 L333.0 253.2 L335.5 253.2 L338.1 250.3 L340.6 249.2 L343.1 249.2 L345.7 249.2 L348.2 247.0 L350.8 246.2 L353.2 246.2 L355.8 246.2 L358.3 244.4 L360.8 243.6 L363.4 243.6 L365.9 243.6 L368.5 241.7 L371.0 240.9 L373.6 240.9 L376.2 240.9 L378.7 238.7 L381.2 237.7 L383.8 238.8 L386.3 239.6 L388.9 235.6 L391.5 234.7 L394.0 234.7 L396.6 234.8 L399.1 232.8 L401.7 231.8 L404.2 232.9 L406.8 233.7 L409.3 229.7 L411.8 228.9 L414.4 230.1 L416.9 230.9 L419.5 226.5 L422.0 225.4 L424.6 226.7 L427.2 227.8 L429.7 222.7 L432.2 221.6 L434.8 221.8 L437.2 221.8 L439.8 220.0 L442.3 219.4 L444.8 220.5 L447.4 221.3 L450.0 217.1 L452.5 216.2 L455.1 216.3 L457.6 216.5 L460.2 213.1 L462.7 211.9 L465.2 211.9 L467.8 212.0 L470.3 209.5 L472.9 208.5 L475.4 208.5 L478.0 208.7 L480.5 205.6 L483.1 204.4 L485.7 204.5 L488.2 204.7 L490.8 202.8 L493.3 202.0 L495.8 202.1 L498.4 202.3 L501.0 200.0 L503.5 199.2 L506.1 199.4 L508.6 199.4 L511.2 197.6 L513.7 197.0 L516.2 197.2 L518.8 197.2 L521.2 194.9 L523.8 194.1 L526.3 194.3 L528.9 194.5 L531.4 194.6 L534.0 194.8 L536.5 194.8 L539.0 194.9 L541.6 193.3 L544.1 192.7 L546.7 193.5 L549.2 194.1 L551.8 189.5 L554.3 188.2 L556.9 188.4 L559.5 188.4 L562.0 186.3 L564.5 185.5 L567.1 185.7 L569.7 185.8 L572.2 182.3 L574.8 180.9 L577.3 181.7 L579.8 182.3 L582.4 177.5 L585.0 176.1 L587.5 176.4 L590.0 176.7 L592.6 176.9 L595.1 177.2 L597.7 177.4 L600.2 177.5 L602.8 173.1 L605.2 171.3 L607.8 171.3 L610.3 171.5 L612.8 167.2 L615.4 165.4 L617.9 165.4 L620.5 165.4 L623.0 162.4 L625.6 161.1 L628.1 162.2 L630.7 163.3 L633.2 158.5 L635.8 157.4 L638.3 157.6 L640.9 157.7 L643.5 154.5 L646.0 153.3 L648.5 153.4 L651.1 153.6 L653.7 151.5 L656.2 150.7 L658.8 150.9 L661.3 151.0 L663.8 148.0 L666.4 146.7 L669.0 148.3 L671.5 149.8 L674.0 143.2 L676.6 141.6 L679.2 141.8 L681.7 141.9 L684.2 138.7 L686.8 137.5 L689.2 137.6 L691.8 137.6 L694.3 135.2 L696.8 134.3 L699.4 134.4 L702.0 134.4 L704.5 131.9 L707.0 130.9 L709.6 130.9 L712.2 131.1 L714.7 128.8 L717.2 128.0 L719.8 129.2 L722.4 130.1 L724.9 125.7 L727.5 124.7 L730.0 124.9 L732.5 124.9 L735.1 121.2 L737.7 119.6 L740.2 119.7 L742.8 119.7 L745.3 116.1 L747.9 114.5 L750.4 114.6 L753.0 114.6 L755.5 112.7 L758.1 111.9 L760.6 112.1 L763.1 112.2 L765.7 110.2 L768.2 109.2 L770.8 110.3 L773.2 111.3 L775.8 107.0 L778.3 105.9 L780.9 107.3 L783.4 108.4 L785.9 102.8 L788.5 101.6 L791.1 101.6 L793.6 101.7 L796.2 97.9 L798.7 96.3 L801.2 97.2 L803.8 98.0 L806.4 91.3 L808.9 89.3 L811.4 89.4 L814.0 89.6 L816.6 85.7 L819.1 84.2 L821.6 85.9 L824.2 87.2 L826.8 80.5 L829.3 78.9 L831.8 80.3 L834.4 81.6 L836.9 75.8 L839.5 74.4 L842.1 75.8 L844.6 77.0 L847.1 70.4 L849.7 68.7 L852.2 68.7 L854.8 68.8 L857.2 65.6 L859.8 64.2 L862.3 65.0 L864.9 65.6 L867.4 61.0 L869.9 59.7 L872.5 60.5 L875.1 61.3 L877.6 61.8 L880.1 62.3 L882.7 62.9 L885.2 63.7 L887.8 64.2 L890.3 64.7 L892.9 64.7 L895.4 64.7 L898.0 62.3 L900.6 61.2 L903.1 61.3 L905.6 61.3 L908.2 58.0 L910.8 56.5 L913.3 56.5 L915.8 56.7 L918.4 54.6 L920.9 53.8 L923.5 53.8 L926.1 53.8 L928.6 52.5 L931.2 52.1 L933.7 52.2 L936.2 52.2 L938.8 49.5 L941.2 48.6 L943.8 49.4 L946.3 50.0 L948.8 46.8 L951.4 46.2 L953.9 46.2 L956.5 46.3 L959.1 44.1 L961.6 43.3 L964.1 43.3 L966.7 43.4 L969.2 42.2 L971.8 41.7 L974.3 41.7 L976.9 41.7 L979.4 39.9 L982.0 39.3"/></svg><b class="arte__cifra">+28.753&nbsp;$</b></span><span class="canal__t">Backtest 2018–2025</span><span class="canal__s">La cartera completa</span></button></li>
+                    <li><button type="button" class="canal" data-abre="estrategias" aria-haspopup="dialog"><span class="canal__arte arte-mercados" aria-hidden="true"><i class="v">Oro ↓</i><i class="v">EURUSD ↓</i><i class="c">DAX ↑</i><i class="c">Petróleo ↑</i><i class="c">GBPJPY ↑</i><i>10 estrategias</i></span><span class="canal__t">Diez estrategias</span><span class="canal__s">Cinco mercados</span></button></li>
+                    <li><button type="button" class="canal" data-abre="septiembre" aria-haspopup="dialog"><span class="canal__arte arte-mes" aria-hidden="true"><b>+4,58&nbsp;%</b><small>septiembre 2026</small></span><span class="canal__t">Ya funcionando</span><span class="canal__s">En la cuenta de un miembro</span></button></li>
+                    <li><button type="button" class="canal" data-abre="capital" aria-haspopup="dialog"><span class="canal__arte arte-capital" aria-hidden="true"><b>22.000&nbsp;$</b><span class="barra"></span></span><span class="canal__t">¿Con cuánto empiezo?</span><span class="canal__s">Calcula tu riesgo real</span></button></li>
+                    <li><button type="button" class="canal" data-abre="saber" aria-haspopup="dialog"><span class="canal__arte arte-saber" aria-hidden="true"><b>1,61</b><small>profit factor en el año<br>que no habían visto</small></span><span class="canal__t">Lo que tienes que saber</span><span class="canal__s">Antes de activarlo</span></button></li>
+                    <li><button type="button" class="canal" data-abre="incluye" aria-haspopup="dialog"><span class="canal__arte arte-foto" aria-hidden="true"><img src="../assets/proto/tiles/bots.webp" alt="" width="960" height="600" loading="lazy" decoding="async"></span><span class="canal__t">Qué tienes en PRO</span><span class="canal__s">Bot, guía y soporte</span></button></li>
+                </ul>
+            </section>
+        </div>
+        <footer class="tv-pie">
+            <div class="tv-wrap tv-pie__in">
+                <p>Resultados pasados no garantizan resultados futuros. Las cifras de la curva son de una simulación con datos históricos. No es asesoramiento financiero. Operar con apalancamiento conlleva un riesgo elevado de pérdida de capital. Solo mayores de 18 años.</p>
+                <nav aria-label="Legal">
+                    <a href="../terminos.html">Términos</a><a href="../privacidad.html">Privacidad</a><a href="../cookies.html">Cookies</a><a href="../politica-de-reembolso.html">Reembolso</a><a href="../divulgacion-de-riesgo.html">Riesgo</a><a href="../disclaimer.html">Disclaimer</a><a href="../aviso-legal.html">Aviso legal</a>
+                    <a href="https://wa.link/md9s5v" target="_blank" rel="noopener" aria-label="WhatsApp (se abre en una pestaña nueva)"><svg class="ico" aria-hidden="true"><use href="#i-mensaje"/></svg></a>
+                    <a href="https://t.me/cfcommfree" target="_blank" rel="noopener" aria-label="Telegram (se abre en una pestaña nueva)"><svg class="ico" aria-hidden="true"><use href="#i-enviar"/></svg></a>
+                </nav>
+                <p class="tv-pie__c">&copy; 2026 nico66fx PRO</p>
+            </div>
+        </footer>
+    </main>
 
-                <figure class="curva card-glass">
-                    <div class="curva__cab">
-                        <p class="curva__cifra">+28.753&nbsp;$</p>
-                        <p class="curva__sub">beneficio acumulado<br>backtest 2018–2025</p>
-                    </div>
-                    <svg class="curva__svg" viewBox="0 0 1000 360" role="img" aria-labelledby="curva-tit curva-desc" preserveAspectRatio="none">
+    <dialog class="hoja" id="h-backtest" aria-labelledby="t-backtest"><div class="hoja__in"><button type="button" class="hoja__x" data-cierra aria-label="Cerrar"><svg class="ico"><use href="#i-x"/></svg></button>
+        <p class="eyebrow">Backtest</p><h2 id="t-backtest" class="hoja__t">La cartera completa, 2018–2025</h2>
+        <figure class="curva tvc"><div class="curva__cab"><p class="curva__cifra">+28.753&nbsp;$</p><p class="curva__sub">beneficio acumulado<br>backtest 2018–2025</p></div>
+        <svg class="curva__svg" viewBox="0 0 1000 360" role="img" aria-labelledby="curva-tit curva-desc" preserveAspectRatio="none">
           <title id="curva-tit">Beneficio acumulado de HELIOS H1, 2018 a 2025</title>
           <desc id="curva-desc">Beneficio acumulado de la cartera completa en la simulación de enero de 2018 a julio de 2025: de 0 a +28.753 dólares, con una caída máxima de 523 dólares.</desc>
           <defs><linearGradient id="c-grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1544e0" stop-opacity=".22"/><stop offset="1" stop-color="#1544e0" stop-opacity="0"/></linearGradient></defs>
@@ -86,43 +147,26 @@
           <path d="M58.0 311.8 L60.6 311.8 L63.1 310.8 L65.7 310.3 L68.2 310.7 L70.8 310.7 L73.3 309.2 L75.8 308.8 L78.4 308.9 L80.9 308.9 L83.5 307.6 L86.1 307.2 L88.6 307.6 L91.1 308.1 L93.7 306.0 L96.2 305.6 L98.8 305.7 L101.2 305.9 L103.8 303.8 L106.3 303.2 L108.9 303.3 L111.4 303.6 L113.9 303.8 L116.5 304.0 L119.1 304.1 L121.6 304.3 L124.1 302.5 L126.7 302.0 L129.2 302.7 L131.8 303.2 L134.4 300.6 L136.9 300.1 L139.4 300.8 L142.0 301.2 L144.6 298.9 L147.1 298.4 L149.6 298.9 L152.2 299.2 L154.8 297.6 L157.3 297.1 L159.9 297.3 L162.4 297.4 L164.9 295.5 L167.5 294.9 L170.1 295.0 L172.6 295.0 L175.1 293.9 L177.7 293.4 L180.2 293.4 L182.8 293.4 L185.2 290.6 L187.8 289.3 L190.3 289.3 L192.9 289.3 L195.4 287.7 L198.0 287.0 L200.5 287.2 L203.0 287.2 L205.6 284.8 L208.1 283.8 L210.7 285.1 L213.2 286.1 L215.8 281.1 L218.4 279.9 L220.9 281.3 L223.5 282.4 L226.0 277.0 L228.5 275.7 L231.1 275.9 L233.7 276.0 L236.2 274.4 L238.8 273.8 L241.3 275.4 L243.8 276.5 L246.4 270.8 L249.0 269.3 L251.5 269.8 L254.0 270.1 L256.6 270.4 L259.1 270.6 L261.7 270.8 L264.2 270.8 L266.8 268.8 L269.2 268.0 L271.8 268.2 L274.3 268.4 L276.9 266.4 L279.4 265.8 L282.0 267.2 L284.5 268.5 L287.0 262.5 L289.6 261.0 L292.1 261.2 L294.7 261.3 L297.2 257.8 L299.8 256.4 L302.4 256.6 L304.9 256.7 L307.4 254.5 L310.0 253.7 L312.5 254.3 L315.1 255.0 L317.6 252.1 L320.2 251.3 L322.8 251.9 L325.3 252.4 L327.9 252.7 L330.4 253.2 L333.0 253.2 L335.5 253.2 L338.1 250.3 L340.6 249.2 L343.1 249.2 L345.7 249.2 L348.2 247.0 L350.8 246.2 L353.2 246.2 L355.8 246.2 L358.3 244.4 L360.8 243.6 L363.4 243.6 L365.9 243.6 L368.5 241.7 L371.0 240.9 L373.6 240.9 L376.2 240.9 L378.7 238.7 L381.2 237.7 L383.8 238.8 L386.3 239.6 L388.9 235.6 L391.5 234.7 L394.0 234.7 L396.6 234.8 L399.1 232.8 L401.7 231.8 L404.2 232.9 L406.8 233.7 L409.3 229.7 L411.8 228.9 L414.4 230.1 L416.9 230.9 L419.5 226.5 L422.0 225.4 L424.6 226.7 L427.2 227.8 L429.7 222.7 L432.2 221.6 L434.8 221.8 L437.2 221.8 L439.8 220.0 L442.3 219.4 L444.8 220.5 L447.4 221.3 L450.0 217.1 L452.5 216.2 L455.1 216.3 L457.6 216.5 L460.2 213.1 L462.7 211.9 L465.2 211.9 L467.8 212.0 L470.3 209.5 L472.9 208.5 L475.4 208.5 L478.0 208.7 L480.5 205.6 L483.1 204.4 L485.7 204.5 L488.2 204.7 L490.8 202.8 L493.3 202.0 L495.8 202.1 L498.4 202.3 L501.0 200.0 L503.5 199.2 L506.1 199.4 L508.6 199.4 L511.2 197.6 L513.7 197.0 L516.2 197.2 L518.8 197.2 L521.2 194.9 L523.8 194.1 L526.3 194.3 L528.9 194.5 L531.4 194.6 L534.0 194.8 L536.5 194.8 L539.0 194.9 L541.6 193.3 L544.1 192.7 L546.7 193.5 L549.2 194.1 L551.8 189.5 L554.3 188.2 L556.9 188.4 L559.5 188.4 L562.0 186.3 L564.5 185.5 L567.1 185.7 L569.7 185.8 L572.2 182.3 L574.8 180.9 L577.3 181.7 L579.8 182.3 L582.4 177.5 L585.0 176.1 L587.5 176.4 L590.0 176.7 L592.6 176.9 L595.1 177.2 L597.7 177.4 L600.2 177.5 L602.8 173.1 L605.2 171.3 L607.8 171.3 L610.3 171.5 L612.8 167.2 L615.4 165.4 L617.9 165.4 L620.5 165.4 L623.0 162.4 L625.6 161.1 L628.1 162.2 L630.7 163.3 L633.2 158.5 L635.8 157.4 L638.3 157.6 L640.9 157.7 L643.5 154.5 L646.0 153.3 L648.5 153.4 L651.1 153.6 L653.7 151.5 L656.2 150.7 L658.8 150.9 L661.3 151.0 L663.8 148.0 L666.4 146.7 L669.0 148.3 L671.5 149.8 L674.0 143.2 L676.6 141.6 L679.2 141.8 L681.7 141.9 L684.2 138.7 L686.8 137.5 L689.2 137.6 L691.8 137.6 L694.3 135.2 L696.8 134.3 L699.4 134.4 L702.0 134.4 L704.5 131.9 L707.0 130.9 L709.6 130.9 L712.2 131.1 L714.7 128.8 L717.2 128.0 L719.8 129.2 L722.4 130.1 L724.9 125.7 L727.5 124.7 L730.0 124.9 L732.5 124.9 L735.1 121.2 L737.7 119.6 L740.2 119.7 L742.8 119.7 L745.3 116.1 L747.9 114.5 L750.4 114.6 L753.0 114.6 L755.5 112.7 L758.1 111.9 L760.6 112.1 L763.1 112.2 L765.7 110.2 L768.2 109.2 L770.8 110.3 L773.2 111.3 L775.8 107.0 L778.3 105.9 L780.9 107.3 L783.4 108.4 L785.9 102.8 L788.5 101.6 L791.1 101.6 L793.6 101.7 L796.2 97.9 L798.7 96.3 L801.2 97.2 L803.8 98.0 L806.4 91.3 L808.9 89.3 L811.4 89.4 L814.0 89.6 L816.6 85.7 L819.1 84.2 L821.6 85.9 L824.2 87.2 L826.8 80.5 L829.3 78.9 L831.8 80.3 L834.4 81.6 L836.9 75.8 L839.5 74.4 L842.1 75.8 L844.6 77.0 L847.1 70.4 L849.7 68.7 L852.2 68.7 L854.8 68.8 L857.2 65.6 L859.8 64.2 L862.3 65.0 L864.9 65.6 L867.4 61.0 L869.9 59.7 L872.5 60.5 L875.1 61.3 L877.6 61.8 L880.1 62.3 L882.7 62.9 L885.2 63.7 L887.8 64.2 L890.3 64.7 L892.9 64.7 L895.4 64.7 L898.0 62.3 L900.6 61.2 L903.1 61.3 L905.6 61.3 L908.2 58.0 L910.8 56.5 L913.3 56.5 L915.8 56.7 L918.4 54.6 L920.9 53.8 L923.5 53.8 L926.1 53.8 L928.6 52.5 L931.2 52.1 L933.7 52.2 L936.2 52.2 L938.8 49.5 L941.2 48.6 L943.8 49.4 L946.3 50.0 L948.8 46.8 L951.4 46.2 L953.9 46.2 L956.5 46.3 L959.1 44.1 L961.6 43.3 L964.1 43.3 L966.7 43.4 L969.2 42.2 L971.8 41.7 L974.3 41.7 L976.9 41.7 L979.4 39.9 L982.0 39.3" class="c-lin" pathLength="1"/>
           <circle cx="982.0" cy="39.3" r="5" class="c-fin"/>
         </svg>
-                    <figcaption class="curva__pie">Simulación de la cartera completa de enero de 2018 a julio de 2025, con las diez estrategias arriesgando el 0,3&nbsp;% por operación sobre una cuenta de 10.000&nbsp;$. Es una simulación con datos históricos. Resultados pasados no garantizan resultados futuros.</figcaption>
-                </figure>
+        <figcaption class="curva__pie">Simulación de la cartera completa de enero de 2018 a julio de 2025, con las diez estrategias arriesgando el 0,3&nbsp;% por operación sobre una cuenta de 10.000&nbsp;$. Es una simulación con datos históricos. Resultados pasados no garantizan resultados futuros.</figcaption></figure>
+        <ul class="rn-datos" aria-label="Datos del backtest"><li><strong>1,73</strong><span>profit factor</span></li><li><strong>523&nbsp;$</strong><span>caída máxima (5,2&nbsp;%)</span></li><li><strong>84 de 91</strong><span>meses en positivo</span></li></ul>
+    </div></dialog>
 
-                <ul class="rn-datos" aria-label="Datos del backtest">
-                    <li><strong>1,73</strong><span>profit factor</span></li>
-                    <li><strong>523&nbsp;$</strong><span>caída máxima (5,2&nbsp;%)</span></li>
-                    <li><strong>84 de 91</strong><span>meses en positivo</span></li>
-                </ul>
-
-                <div class="rn-ctas">
-            <a href="../?src=helios" class="btn btn-primary btn--lg">Entrar en nico66fx PRO <svg class="ico" aria-hidden="true"><use href="#i-flecha"/></svg></a>
-            <a href="https://t.me/cfcommfree" class="tg-pill" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg><span>Únete al canal de Telegram para no perderte novedades</span><span class="sr"> (se abre en una pestaña nueva)</span></a>
-          </div>
-                <p class="rn-nota">HELIOS y la guía para instalarlo en MetaTrader 5 están dentro de la comunidad.</p>
-            </div>
-        </section>
-
-        <section class="seccion" aria-labelledby="que-titulo">
-            <div class="wrap">
-                <header class="cabecera">
-                    <p class="eyebrow">Qué es</p>
-                    <h2 id="que-titulo" class="h2">Diez estrategias, cinco mercados</h2>
-                </header>
-                <ul class="hx-mercados" aria-label="Reparto por mercado">
+    <dialog class="hoja" id="h-estrategias" aria-labelledby="t-estrategias"><div class="hoja__in"><button type="button" class="hoja__x" data-cierra aria-label="Cerrar"><svg class="ico"><use href="#i-x"/></svg></button>
+        <p class="eyebrow">Qué es</p><h2 id="t-estrategias" class="hoja__t">Diez estrategias, cinco mercados</h2>
+        <ul class="hx-mercados" aria-label="Reparto por mercado">
 <li><strong>Oro</strong><span>2 estrategias</span><span class="hx-dir">venden</span></li>
 <li><strong>EURUSD</strong><span>3 estrategias</span><span class="hx-dir">venden</span></li>
 <li><strong>DAX</strong><span>2 estrategias</span><span class="hx-dir">compran</span></li>
 <li><strong>Petróleo</strong><span>2 estrategias</span><span class="hx-dir">compran</span></li>
 <li><strong>GBPJPY</strong><span>1 estrategia</span><span class="hx-dir">compra</span></li>
                 </ul>
-                <ul class="rn-hechos card-glass">
+        <ul class="lista">
 <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><strong>Diez estrategias para MetaTrader 5</strong>, todas en velas de una hora.</span></li>
 <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><strong>Cinco compran y cinco venden</strong>, así que la cartera no depende de que el mercado suba o baje.</span></li>
 <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><strong>Cada operación lleva su stop y su objetivo</strong>, ajustados a la volatilidad.</span></li>
 <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><strong>Riesgo pequeño:</strong> cada estrategia calcula su lote para arriesgar el 0,3 % de la cuenta si salta su stop.</span></li>
                 </ul>
-                <details class="catalogo hx-estr">
+        <details class="catalogo hx-estr">
                     <summary><span class="t-abrir">Ver las diez estrategias</span><span class="t-cerrar">Ocultar las estrategias</span> <svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
                     <div>
                         <ul>
@@ -139,99 +183,51 @@
                         </ul>
                     </div>
                 </details>
-            </div>
-        </section>
+    </div></dialog>
 
-        <section class="seccion seccion--alt" aria-labelledby="mes-titulo">
-            <div class="wrap hx-mes">
-                <div>
-                    <p class="eyebrow">Ya funcionando</p>
-                    <h2 id="mes-titulo" class="h2">Septiembre de 2026, en la cuenta de un miembro</h2>
-                    <p class="lead">Los cortos en oro tiraron del mes y EURUSD también sumó. DAX, petróleo y GBPJPY restaron, pero mucho menos. Para eso se combinan estrategias distintas: unas cubren a otras.</p>
-                    <a class="hx-myfx" href="https://www.myfxbook.com/members/gatewaymt4/helios-h1-portfolio-nico66fx/12239699" target="_blank" rel="noopener">Seguimiento público en Myfxbook <svg class="ico" aria-hidden="true"><use href="#i-externo"/></svg><span class="sr"> (se abre en una pestaña nueva)</span></a>
-                </div>
-                <div class="card-glass" style="padding:22px">
-                    <p class="hx-mes__cifra">+4,58&nbsp;%</p>
-                    <p class="curva__sub" style="text-align:left;margin-top:6px">+226,56&nbsp;$ sobre 4.946,18&nbsp;$ · Ultima Markets</p>
-                    <ul class="rn-datos" aria-label="Septiembre de 2026">
-                        <li><strong>2,29&nbsp;%</strong><span>caída máxima</span></li>
-                        <li><strong>1,59</strong><span>profit factor</span></li>
-                        <li><strong>38</strong><span>operaciones</span></li>
-                    </ul>
-                </div>
-            </div>
-        </section>
+    <dialog class="hoja" id="h-septiembre" aria-labelledby="t-septiembre"><div class="hoja__in"><button type="button" class="hoja__x" data-cierra aria-label="Cerrar"><svg class="ico"><use href="#i-x"/></svg></button>
+        <p class="eyebrow"><span class="rn-punto" aria-hidden="true"></span> Ya funcionando</p><h2 id="t-septiembre" class="hoja__t">Septiembre de 2026, en la cuenta de un miembro</h2>
+        <p class="hoja__lead">Los cortos en oro tiraron del mes y EURUSD también sumó. DAX, petróleo y GBPJPY restaron, pero mucho menos. Para eso se combinan estrategias distintas: unas cubren a otras.</p>
+        <figure class="curva tvc"><div class="curva__cab"><p class="curva__cifra curva__cifra--live">+4,58&nbsp;%</p><p class="curva__sub">+226,56&nbsp;$ sobre 4.946,18&nbsp;$<br>Ultima Markets</p></div></figure>
+        <ul class="rn-datos" aria-label="Septiembre de 2026"><li><strong>2,29&nbsp;%</strong><span>caída máxima</span></li><li><strong>1,59</strong><span>profit factor</span></li><li><strong>38</strong><span>operaciones</span></li></ul>
+        <p class="hoja__nota"><a href="https://www.myfxbook.com/members/gatewaymt4/helios-h1-portfolio-nico66fx/12239699" target="_blank" rel="noopener">Seguimiento público en Myfxbook</a><span class="sr"> (se abre en una pestaña nueva)</span>.</p>
+    </div></dialog>
 
-        <section class="seccion" aria-labelledby="saber-titulo">
-            <div class="wrap">
-                <header class="cabecera">
-                    <p class="eyebrow">Antes de activarlo</p>
-                    <h2 id="saber-titulo" class="h2">Lo que tienes que saber</h2>
-                    <p class="lead">Las ganadoras valen casi el doble que las perdedoras: por eso un mes puede salir en positivo acertando menos de la mitad de las operaciones.</p>
-                </header>
-                <ul class="rn-hechos rn-hechos--aviso card-glass">
+    <dialog class="hoja" id="h-capital" aria-labelledby="t-capital"><div class="hoja__in"><button type="button" class="hoja__x" data-cierra aria-label="Cerrar"><svg class="ico"><use href="#i-x"/></svg></button>
+        <p class="eyebrow">Configurador</p><h2 id="t-capital" class="hoja__t">¿Con cuánto capital empiezo?</h2>
+        <p class="hoja__lead">Cada estrategia calcula su lote para arriesgar el 0,3&nbsp;% de la cuenta si salta su stop. Para que las diez lo consigan hacen falta <b>unos 22.000&nbsp;$</b>. Con menos también se puede usar, pero las de oro operan con el lote mínimo y arriesgan más.</p>
+        <div class="cap" id="cap">
+            <label for="capV">Tu cuenta <output id="capO" for="capV">10.000 $</output></label>
+            <input type="range" id="capV" min="2000" max="50000" step="500" value="10000">
+            <p class="cap__res" id="capR" aria-live="polite"></p>
+        </div>
+        <p class="hoja__nota">Aproximado, con la volatilidad del oro de septiembre de 2026: con una cuenta de unos 5.000&nbsp;$, las de oro arriesgan alrededor del 1,3&nbsp;% por operación. Si la volatilidad cambia, cambia el riesgo real.</p>
+    </div></dialog>
+
+    <dialog class="hoja" id="h-saber" aria-labelledby="t-saber"><div class="hoja__in"><button type="button" class="hoja__x" data-cierra aria-label="Cerrar"><svg class="ico"><use href="#i-x"/></svg></button>
+        <p class="eyebrow">Antes de activarlo</p><h2 id="t-saber" class="hoja__t">Lo que tienes que saber</h2>
+        <p class="hoja__lead">Las ganadoras valen casi el doble que las perdedoras: por eso un mes puede salir en positivo acertando menos de la mitad de las operaciones.</p>
+        <ul class="lista lista--gris">
 <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>El backtest es una simulación con datos históricos: <strong>un periodo concreto no garantiza lo que pase en otro.</strong></span></li>
 <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>En el año que las estrategias no habían visto: <strong>405 operaciones y profit factor de 1,61</strong>, en línea con el resto del histórico.</span></li>
 <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Fuera del backtest contamos con un profit factor más bajo que en la simulación, <strong>entre 1,25 y 1,40</strong>.</span></li>
 <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Para que las diez arriesguen el 0,3 % hacen falta <strong>unos 22.000 $</strong>. Con menos también se puede usar, pero las de oro operan con el lote mínimo y arriesgan más: alrededor del 1,3 % por operación con la volatilidad de septiembre.</span></li>
                 </ul>
-            </div>
-        </section>
+    </div></dialog>
 
-        <section class="seccion" style="padding-block:0" aria-label="Canal de Telegram">
-            <div class="wrap">
-        <aside class="tg-card" aria-labelledby="tg-titulo">
-            <span class="tg-card__ico" aria-hidden="true"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg></span>
-            <div>
-                <h2 id="tg-titulo">Empieza por el canal gratis</h2>
-                <p>Más de 10.000 personas siguen el canal de Telegram de nico66fx. Ahí salen primero las novedades de HELIOS, las nuevas versiones y los avisos. Sin pagar nada.</p>
-            </div>
-            <a href="https://t.me/cfcommfree" class="tg-pill" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg><span>Unirme al canal gratis</span><span class="sr"> (Telegram, se abre en una pestaña nueva)</span></a>
-        </aside>
-            </div>
-        </section>
-
-        <section class="seccion" aria-labelledby="entrar-titulo">
-            <div class="wrap">
-                <div class="rn-final">
-                    <h2 id="entrar-titulo" class="h2">HELIOS H1 está dentro de nico66fx PRO</h2>
-                    <p>Las diez estrategias y la guía de instalación, junto al resto de bots, los cursos y la comunidad.</p>
-                    <div class="rn-ctas rn-ctas--noche">
-            <a href="../?src=helios" class="btn btn-primary btn--lg">Entrar en nico66fx PRO <svg class="ico" aria-hidden="true"><use href="#i-flecha"/></svg></a>
-            <a href="https://t.me/cfcommfree" class="tg-pill" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg><span>Únete al canal de Telegram para no perderte novedades</span><span class="sr"> (se abre en una pestaña nueva)</span></a>
-          </div>
-                </div>
-                <p class="rn-legal">Resultados pasados no garantizan resultados futuros. Las cifras de la curva son de una simulación con datos históricos. Este contenido no es asesoramiento financiero. Operar con apalancamiento conlleva un riesgo elevado de pérdida de capital.</p>
-            </div>
-        </section>
-    </main>
-
-    <footer class="pie">
-        <div class="wrap">
-            <div class="pie__top">
-                <a href="../" class="marca"><img src="../assets/favicon.svg" alt="" width="28" height="28"><span>nico66fx <b>PRO</b></span></a>
-                <div class="pie__redes">
-                    <a href="https://wa.link/md9s5v" target="_blank" rel="noopener" aria-label="WhatsApp (se abre en una pestaña nueva)"><svg class="ico" aria-hidden="true"><use href="#i-mensaje"/></svg></a>
-                    <a href="https://t.me/cfcommfree" target="_blank" rel="noopener" aria-label="Telegram (se abre en una pestaña nueva)"><svg class="ico" aria-hidden="true"><use href="#i-enviar"/></svg></a>
-                </div>
-            </div>
-            <nav class="pie__legal" aria-label="Legal">
-                <a href="../terminos.html">Términos y Condiciones</a>
-                <a href="../privacidad.html">Privacidad</a>
-                <a href="../cookies.html">Cookies</a>
-                <a href="../politica-de-reembolso.html">Política de Reembolso</a>
-                <a href="../divulgacion-de-riesgo.html">Divulgación de Riesgo</a>
-                <a href="../disclaimer.html">Disclaimer</a>
-                <a href="../aviso-legal.html">Aviso Legal</a>
-            </nav>
-            <div class="pie__avisos">
-                <p>Contenido educativo y tecnológico. No constituye asesoramiento financiero. El trading implica riesgo elevado de pérdida de capital.</p>
-                <p>Exclusivo para mayores de 18 años. Los resultados pasados no garantizan resultados futuros.</p>
-            </div>
-            <div class="pie__base">
-                <p>&copy; 2026 nico66fx PRO. Todos los derechos reservados.</p>
-            </div>
-        </div>
-    </footer>
+    <dialog class="hoja" id="h-incluye" aria-labelledby="t-incluye"><div class="hoja__in"><button type="button" class="hoja__x" data-cierra aria-label="Cerrar"><svg class="ico"><use href="#i-x"/></svg></button>
+        <p class="eyebrow">Dentro de nico66fx PRO</p><h2 id="t-incluye" class="hoja__t">HELIOS H1 está dentro de nico66fx PRO</h2>
+        <ul class="lista"><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Las diez estrategias en un solo bot para MetaTrader 5.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>La guía para instalarlo paso a paso.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Seguimiento público en Myfxbook.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Soporte y actualizaciones en la comunidad, junto al resto de bots, los cursos y la comunidad.</span></li></ul>
+        <div class="hoja__ctas"><a href="../?src=helios" class="btn btn-primary btn--lg">Entrar en nico66fx PRO <svg class="ico" aria-hidden="true"><use href="#i-flecha"/></svg></a><a href="https://t.me/cfcommfree" class="tv-tg" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>Canal gratis de Telegram<span class="sr"> (se abre en una pestaña nueva)</span></a></div>
+    </div></dialog>
+    <script>
+    (() => { const v=document.getElementById("capV"),o=document.getElementById("capO"),r=document.getElementById("capR"); if(!v) return;
+      const f=n=>n.toLocaleString("es-ES");
+      const pinta=()=>{ const c=+v.value; o.value=f(c)+" $"; r.textContent="";
+        const b=document.createElement("b");
+        if(c>=22000){ b.textContent="Las diez arriesgan el 0,3 % por operación."; r.append(b," Es la configuración para la que está pensada la cartera."); }
+        else { const g=(0.3*22000/c); b.textContent="Las de oro arriesgarían alrededor del "+g.toFixed(1).replace(".",",")+" % por operación."; r.append(b," Operan con el lote mínimo; las otras ocho, el 0,3 %."+(g>1.5?" Con tanto riesgo en oro, mejor empezar en demo o con más capital.":"")); } };
+      v.addEventListener("input",pinta); pinta(); })();
+    </script>
 </body>
 </html>

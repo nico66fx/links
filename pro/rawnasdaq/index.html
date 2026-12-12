@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>RAW NASDAQ · robot para el NASDAQ 100 en MetaTrader 5 | nico66fx PRO</title>
-    <meta name="description" content="RAW NASDAQ: robot para el NASDAQ 100 en MetaTrader 5. Una decisión al día en la apertura de Nueva York, stop desde el primer segundo, sin martingala ni grid. Ya opera en real y está dentro de nico66fx PRO.">
+    <meta name="description" content="RAW NASDAQ: robot para el NASDAQ 100 en MetaTrader 5 y NinjaTrader. Una decisión al día en la apertura de Nueva York, stop desde el primer segundo y tres gestiones a elegir. En directo desde octubre, dentro de nico66fx PRO.">
     <meta name="robots" content="index,follow">
     <meta name="theme-color" content="#F2F5FA">
     <link rel="canonical" href="https://nico66fx.com/pro/rawnasdaq/">
@@ -13,7 +13,7 @@
     <meta property="og:locale" content="es_ES">
     <meta property="og:url" content="https://nico66fx.com/pro/rawnasdaq/">
     <meta property="og:title" content="RAW NASDAQ · el robot del NASDAQ 100 para MetaTrader 5">
-    <meta property="og:description" content="Una decisión al día en la apertura de Nueva York, con su stop desde el primer segundo. Sin martingala ni grid. Dentro de nico66fx PRO.">
+    <meta property="og:description" content="Una decisión al día en la apertura de Nueva York, con su stop desde el primer segundo y tres gestiones a elegir. Dentro de nico66fx PRO.">
     <meta property="og:image" content="https://nico66fx.com/pro/assets/og-cover.png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="RAW NASDAQ · el robot del NASDAQ 100 para MetaTrader 5">
@@ -23,101 +23,145 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
-    <!-- misma hoja que /pro: tokens, botones, cristal, barra y pie -->
+    <!-- misma hoja que /pro: tokens, botones, barra -->
     <link rel="stylesheet" href="../assets/v2.css">
-    <link rel="stylesheet" href="rawnasdaq.css?v=live412">
+    <link rel="stylesheet" href="../assets/tv.css?v=tv1">
+    <script src="../assets/tv.js?v=tv1" defer></script>
 </head>
-<body>
+<body class="rn-tv">
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-        <symbol id="i-abajo" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
         <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
-        <symbol id="i-descarga" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
-        <symbol id="i-externo" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
         <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
         <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
-        <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
-        <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></symbol>
-        <symbol id="i-izq" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
-        <symbol id="i-der" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
         <symbol id="i-mensaje" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></symbol>
         <symbol id="i-enviar" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></symbol>
-        <symbol id="i-candado" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
-        <symbol id="i-calendario" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></symbol>
-        <symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></symbol>
-        <symbol id="i-diana" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
-        <symbol id="i-capas" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol>
-        <symbol id="i-rejilla" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></symbol>
-        <symbol id="i-fabrica" viewBox="0 0 24 24"><path d="M12 16h.01"/><path d="M16 16h.01"/><path d="M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a.5.5 0 0 0-.769-.422l-4.462 2.844A.5.5 0 0 1 15 10.5v-2a.5.5 0 0 0-.769-.422L9.77 10.922A.5.5 0 0 1 9 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z"/><path d="M8 16h.01"/></symbol>
-        <symbol id="i-usuarios" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
-        <symbol id="i-chispa" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/></symbol>
-        <symbol id="i-llave" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
-        <symbol id="i-pulso" viewBox="0 0 24 24"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></symbol>
-        <symbol id="i-cookie" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"/><path d="M8.5 8.5v.01"/><path d="M16 15.5v.01"/><path d="M12 12v.01"/><path d="M11 17v.01"/><path d="M7 14v.01"/></symbol>
-        <symbol id="i-codigo" viewBox="0 0 24 24"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></symbol>
+        <symbol id="i-tg" viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></symbol>
+        <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
     </svg>
     <a href="#contenido" class="saltar">Saltar al contenido</a>
 
     <header class="topbar">
-        <div class="wrap topbar__in">
+        <div class="wrap topbar__in tv-wrap">
             <a href="../" class="marca"><img src="../assets/favicon.svg" alt="" width="28" height="28"><span>nico66fx <b>PRO</b></span></a>
             <a href="../?src=rawnasdaq" class="btn btn-secondary btn--sm">Entrar en PRO</a>
         </div>
     </header>
 
-    <main id="contenido" tabindex="-1" class="rn">
+    <main id="contenido" tabindex="-1" class="tv">
+        <div class="tv-wrap tv-grid">
 
-        <section class="rn-hero" aria-labelledby="rn-titulo">
-            <div class="wrap">
+            <!-- Columna izquierda: lo esencial -->
+            <section class="tv-hero" aria-labelledby="rn-titulo">
                 <p class="rn-estado"><span class="rn-punto" aria-hidden="true"></span>En directo desde octubre · dentro de nico66fx PRO</p>
-                <h1 id="rn-titulo" class="rn-h1">RAW NASDAQ</h1>
-                <p class="rn-lema">El robot del NASDAQ 100 para MetaTrader 5. Una decisión al día en la apertura de Nueva York, con su stop desde el primer segundo.</p>
+                <h1 id="rn-titulo" class="tv-h1">RAW NASDAQ</h1>
+                <p class="tv-lema">El robot del NASDAQ 100 para MetaTrader 5. Una decisión al día en la apertura de Nueva York, con su stop desde el primer segundo y <b>tres gestiones a elegir</b>.</p>
 
-                <figure class="curva card-glass">
-                    <div class="curva__cab">
-                        <p class="curva__cifra">+228,6&nbsp;%</p>
-                        <p class="curva__sub">10.000 → 32.858&nbsp;USD<br>backtest 2015–2026</p>
-                    </div>
-                    <svg class="curva__svg" viewBox="0 0 1000 360" role="img" aria-labelledby="curva-tit curva-desc" preserveAspectRatio="none">
-          <title id="curva-tit">Curva de balance de RAW NASDAQ, 2015 a 2026</title>
-          <desc id="curva-desc">Balance a cierre de mes de una cuenta de 10.000 USD en el backtest de la versión 1.21: de 10.000 a 32.858,76 USD en 141 meses, con 51 meses en negativo.</desc>
-          <defs><linearGradient id="c-grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1544e0" stop-opacity=".22"/><stop offset="1" stop-color="#1544e0" stop-opacity="0"/></linearGradient></defs>
-          <line x1="58" x2="982" y1="302.3" y2="302.3" class="c-rej"/><text x="48" y="306.3" class="c-ey" text-anchor="end">10k</text><line x1="58" x2="982" y1="183.8" y2="183.8" class="c-rej"/><text x="48" y="187.8" class="c-ey" text-anchor="end">20k</text><line x1="58" x2="982" y1="65.4" y2="65.4" class="c-rej"/><text x="48" y="69.4" class="c-ey" text-anchor="end">30k</text><text x="58.0" y="350" class="c-ex" text-anchor="middle">2015</text><text x="293.9" y="350" class="c-ex" text-anchor="middle">2018</text><text x="529.8" y="350" class="c-ex" text-anchor="middle">2021</text><text x="765.7" y="350" class="c-ex" text-anchor="middle">2024</text><text x="982.0" y="350" class="c-ex" text-anchor="end">sep 2026</text>
-          <path d="M58.0 302.3 L64.6 307.7 L71.1 310.5 L77.7 306.0 L84.2 304.9 L90.8 305.4 L97.3 305.2 L103.9 304.7 L110.4 304.8 L117.0 304.0 L123.5 306.0 L130.1 306.0 L136.6 305.6 L143.2 303.5 L149.7 302.1 L156.3 299.1 L162.9 298.2 L169.4 296.6 L176.0 298.7 L182.5 299.5 L189.1 301.3 L195.6 296.6 L202.2 296.9 L208.7 293.0 L215.3 288.9 L221.8 289.8 L228.4 290.0 L234.9 294.4 L241.5 294.6 L248.0 294.5 L254.6 288.2 L261.1 287.0 L267.7 286.5 L274.3 286.0 L280.8 287.4 L287.4 288.1 L293.9 285.5 L300.5 287.9 L307.0 286.0 L313.6 285.9 L320.1 283.5 L326.7 283.4 L333.2 281.3 L339.8 274.4 L346.3 271.1 L352.9 269.4 L359.4 254.7 L366.0 250.6 L372.6 248.5 L379.1 244.6 L385.7 249.8 L392.2 256.5 L398.8 257.6 L405.3 259.0 L411.9 258.6 L418.4 248.7 L425.0 248.2 L431.5 244.2 L438.1 248.6 L444.6 251.7 L451.2 245.8 L457.7 237.3 L464.3 233.2 L470.9 229.6 L477.4 229.5 L484.0 222.6 L490.5 218.0 L497.1 212.5 L503.6 202.5 L510.2 195.2 L516.7 192.6 L523.3 198.9 L529.8 203.9 L536.4 201.1 L542.9 201.3 L549.5 201.7 L556.0 184.3 L562.6 170.3 L569.1 176.4 L575.7 174.5 L582.3 170.5 L588.8 183.5 L595.4 183.5 L601.9 189.2 L608.5 181.1 L615.0 178.4 L621.6 178.0 L628.1 174.0 L634.7 165.2 L641.2 154.9 L647.8 155.5 L654.3 163.1 L660.9 163.6 L667.4 166.5 L674.0 168.3 L680.6 163.2 L687.1 161.0 L693.7 159.3 L700.2 164.2 L706.8 162.1 L713.3 160.8 L719.9 159.5 L726.4 161.5 L733.0 167.3 L739.5 154.3 L746.1 162.6 L752.6 170.3 L759.2 173.4 L765.7 169.8 L772.3 173.3 L778.9 185.4 L785.4 184.8 L792.0 181.2 L798.5 170.7 L805.1 174.1 L811.6 163.9 L818.2 169.2 L824.7 171.3 L831.3 173.4 L837.8 168.1 L844.4 150.2 L850.9 143.4 L857.5 134.3 L864.0 130.6 L870.6 127.4 L877.1 127.5 L883.7 139.7 L890.3 137.9 L896.8 126.2 L903.4 120.3 L909.9 117.3 L916.5 107.5 L923.0 97.7 L929.6 98.3 L936.1 81.8 L942.7 70.9 L949.2 69.5 L955.8 59.4 L962.3 53.6 L968.9 52.5 L975.4 51.0 L982.0 31.5 L982.0 326 L58.0 326 Z" fill="url(#c-grad)"/>
-          <path d="M58.0 302.3 L64.6 307.7 L71.1 310.5 L77.7 306.0 L84.2 304.9 L90.8 305.4 L97.3 305.2 L103.9 304.7 L110.4 304.8 L117.0 304.0 L123.5 306.0 L130.1 306.0 L136.6 305.6 L143.2 303.5 L149.7 302.1 L156.3 299.1 L162.9 298.2 L169.4 296.6 L176.0 298.7 L182.5 299.5 L189.1 301.3 L195.6 296.6 L202.2 296.9 L208.7 293.0 L215.3 288.9 L221.8 289.8 L228.4 290.0 L234.9 294.4 L241.5 294.6 L248.0 294.5 L254.6 288.2 L261.1 287.0 L267.7 286.5 L274.3 286.0 L280.8 287.4 L287.4 288.1 L293.9 285.5 L300.5 287.9 L307.0 286.0 L313.6 285.9 L320.1 283.5 L326.7 283.4 L333.2 281.3 L339.8 274.4 L346.3 271.1 L352.9 269.4 L359.4 254.7 L366.0 250.6 L372.6 248.5 L379.1 244.6 L385.7 249.8 L392.2 256.5 L398.8 257.6 L405.3 259.0 L411.9 258.6 L418.4 248.7 L425.0 248.2 L431.5 244.2 L438.1 248.6 L444.6 251.7 L451.2 245.8 L457.7 237.3 L464.3 233.2 L470.9 229.6 L477.4 229.5 L484.0 222.6 L490.5 218.0 L497.1 212.5 L503.6 202.5 L510.2 195.2 L516.7 192.6 L523.3 198.9 L529.8 203.9 L536.4 201.1 L542.9 201.3 L549.5 201.7 L556.0 184.3 L562.6 170.3 L569.1 176.4 L575.7 174.5 L582.3 170.5 L588.8 183.5 L595.4 183.5 L601.9 189.2 L608.5 181.1 L615.0 178.4 L621.6 178.0 L628.1 174.0 L634.7 165.2 L641.2 154.9 L647.8 155.5 L654.3 163.1 L660.9 163.6 L667.4 166.5 L674.0 168.3 L680.6 163.2 L687.1 161.0 L693.7 159.3 L700.2 164.2 L706.8 162.1 L713.3 160.8 L719.9 159.5 L726.4 161.5 L733.0 167.3 L739.5 154.3 L746.1 162.6 L752.6 170.3 L759.2 173.4 L765.7 169.8 L772.3 173.3 L778.9 185.4 L785.4 184.8 L792.0 181.2 L798.5 170.7 L805.1 174.1 L811.6 163.9 L818.2 169.2 L824.7 171.3 L831.3 173.4 L837.8 168.1 L844.4 150.2 L850.9 143.4 L857.5 134.3 L864.0 130.6 L870.6 127.4 L877.1 127.5 L883.7 139.7 L890.3 137.9 L896.8 126.2 L903.4 120.3 L909.9 117.3 L916.5 107.5 L923.0 97.7 L929.6 98.3 L936.1 81.8 L942.7 70.9 L949.2 69.5 L955.8 59.4 L962.3 53.6 L968.9 52.5 L975.4 51.0 L982.0 31.5" class="c-lin" pathLength="1"/>
-          <circle cx="982.0" cy="31.5" r="5" class="c-fin"/>
-        </svg>
-                    <figcaption class="curva__pie">Balance a cierre de mes, 141 meses. Backtest de la v1.21 en MetaTrader 5 con 100&nbsp;% de ticks reales (NASDAQ 100 en M5), cuenta de 10.000&nbsp;USD, preset estándar, sin comisión. Resultados pasados no garantizan resultados futuros.</figcaption>
-                </figure>
-
-                <ul class="rn-datos" aria-label="Datos del backtest">
-                    <li><strong>3.021</strong><span>operaciones</span></li>
-                    <li><strong>1,20</strong><span>profit factor</span></li>
-                    <li><strong>14,4&nbsp;%</strong><span>caída máxima</span></li>
+                <ul class="tv-kpis" aria-label="Cifras clave">
+                    <li><strong class="ok">+8,3&nbsp;%</strong><span>en directo<br>6/10 – 4/12</span></li>
+                    <li><strong>1,33</strong><span>profit factor<br>en directo</span></li>
+                    <li><strong>+228,6&nbsp;%</strong><span>backtest<br>2015–2026</span></li>
                 </ul>
 
-                <div class="rn-ctas">
-            <a href="../?src=rawnasdaq" class="btn btn-primary btn--lg">Entrar en nico66fx PRO <svg class="ico" aria-hidden="true"><use href="#i-flecha"/></svg></a>
-            <a href="https://t.me/cfcommfree" class="tg-pill" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg><span>Únete al canal de Telegram para no perderte novedades</span><span class="sr"> (se abre en una pestaña nueva)</span></a>
-          </div>
-                <p class="rn-nota">El robot, el manual y los presets están dentro de la comunidad.</p>
+                <div class="tv-ctas">
+                    <a href="../?src=rawnasdaq" class="btn btn-primary btn--lg">Entrar en nico66fx PRO <svg class="ico" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+                    <a href="https://t.me/cfcommfree" class="tv-tg" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-tg"/></svg>Canal gratis de Telegram<span class="sr"> (se abre en una pestaña nueva)</span></a>
+                </div>
+                <p class="tv-nota">El robot, el manual, los presets y la web en directo están dentro de la comunidad.</p>
+            </section>
+
+            <!-- Columna derecha: canales -->
+            <section class="tv-canales" aria-labelledby="canales-titulo">
+                <h2 id="canales-titulo" class="tv-canales__t">Explora RAW NASDAQ <span>Pulsa un canal</span></h2>
+                <ul class="tv-rejilla">
+                    <li><button type="button" class="canal" data-abre="directo" aria-haspopup="dialog">
+                        <span class="canal__arte arte-directo" aria-hidden="true">
+                            <svg viewBox="0 0 1000 360" preserveAspectRatio="none"><path d="M58.0 246.0 L80.5 244.1 L103.1 230.5 L125.6 259.8 L148.1 256.4 L170.7 247.3 L193.2 263.1 L215.8 227.9 L238.3 262.3 L260.8 189.7 L283.4 189.6 L305.9 224.5 L328.4 216.3 L351.0 241.1 L373.5 248.6 L396.0 278.1 L418.6 259.5 L441.1 254.8 L463.7 261.7 L486.2 249.4 L508.7 249.9 L531.3 273.4 L553.8 190.2 L576.3 189.6 L598.9 154.2 L621.4 144.8 L644.0 175.3 L666.5 161.2 L689.0 122.6 L711.6 105.1 L734.1 79.0 L756.6 84.1 L779.2 45.9 L801.7 45.8 L824.2 50.5 L846.8 87.6 L869.3 124.8 L891.9 124.9 L914.4 132.6 L936.9 134.9 L959.5 124.1 L982.0 134.2"/></svg>
+                            <b class="arte__cifra">+8,3&nbsp;%</b><i class="arte__live">LIVE</i>
+                        </span>
+                        <span class="canal__t">En directo</span><span class="canal__s">41 operaciones reales</span>
+                    </button></li>
+                    <li><button type="button" class="canal" data-abre="gestiones" aria-haspopup="dialog">
+                        <span class="canal__arte arte-gestiones" aria-hidden="true">
+                            <i class="g g-pro">PRO</i><i class="g g-leg">LEGACY</i><i class="g g-4r">4R</i>
+                            <em class="arte__nuevo">Nuevo</em>
+                        </span>
+                        <span class="canal__t">Tres gestiones</span><span class="canal__s">Elige la tuya en 2 preguntas</span>
+                    </button></li>
+                    <li><button type="button" class="canal" data-abre="backtest" aria-haspopup="dialog">
+                        <span class="canal__arte arte-backtest" aria-hidden="true">
+                            <svg viewBox="0 0 1000 360" preserveAspectRatio="none"><path d="M58.0 302.3 L64.6 307.7 L71.1 310.5 L77.7 306.0 L84.2 304.9 L90.8 305.4 L97.3 305.2 L103.9 304.7 L110.4 304.8 L117.0 304.0 L123.5 306.0 L130.1 306.0 L136.6 305.6 L143.2 303.5 L149.7 302.1 L156.3 299.1 L162.9 298.2 L169.4 296.6 L176.0 298.7 L182.5 299.5 L189.1 301.3 L195.6 296.6 L202.2 296.9 L208.7 293.0 L215.3 288.9 L221.8 289.8 L228.4 290.0 L234.9 294.4 L241.5 294.6 L248.0 294.5 L254.6 288.2 L261.1 287.0 L267.7 286.5 L274.3 286.0 L280.8 287.4 L287.4 288.1 L293.9 285.5 L300.5 287.9 L307.0 286.0 L313.6 285.9 L320.1 283.5 L326.7 283.4 L333.2 281.3 L339.8 274.4 L346.3 271.1 L352.9 269.4 L359.4 254.7 L366.0 250.6 L372.6 248.5 L379.1 244.6 L385.7 249.8 L392.2 256.5 L398.8 257.6 L405.3 259.0 L411.9 258.6 L418.4 248.7 L425.0 248.2 L431.5 244.2 L438.1 248.6 L444.6 251.7 L451.2 245.8 L457.7 237.3 L464.3 233.2 L470.9 229.6 L477.4 229.5 L484.0 222.6 L490.5 218.0 L497.1 212.5 L503.6 202.5 L510.2 195.2 L516.7 192.6 L523.3 198.9 L529.8 203.9 L536.4 201.1 L542.9 201.3 L549.5 201.7 L556.0 184.3 L562.6 170.3 L569.1 176.4 L575.7 174.5 L582.3 170.5 L588.8 183.5 L595.4 183.5 L601.9 189.2 L608.5 181.1 L615.0 178.4 L621.6 178.0 L628.1 174.0 L634.7 165.2 L641.2 154.9 L647.8 155.5 L654.3 163.1 L660.9 163.6 L667.4 166.5 L674.0 168.3 L680.6 163.2 L687.1 161.0 L693.7 159.3 L700.2 164.2 L706.8 162.1 L713.3 160.8 L719.9 159.5 L726.4 161.5 L733.0 167.3 L739.5 154.3 L746.1 162.6 L752.6 170.3 L759.2 173.4 L765.7 169.8 L772.3 173.3 L778.9 185.4 L785.4 184.8 L792.0 181.2 L798.5 170.7 L805.1 174.1 L811.6 163.9 L818.2 169.2 L824.7 171.3 L831.3 173.4 L837.8 168.1 L844.4 150.2 L850.9 143.4 L857.5 134.3 L864.0 130.6 L870.6 127.4 L877.1 127.5 L883.7 139.7 L890.3 137.9 L896.8 126.2 L903.4 120.3 L909.9 117.3 L916.5 107.5 L923.0 97.7 L929.6 98.3 L936.1 81.8 L942.7 70.9 L949.2 69.5 L955.8 59.4 L962.3 53.6 L968.9 52.5 L975.4 51.0 L982.0 31.5"/></svg>
+                            <b class="arte__cifra">+228,6&nbsp;%</b>
+                        </span>
+                        <span class="canal__t">Backtest 2015–2026</span><span class="canal__s">3.021 operaciones</span>
+                    </button></li>
+                    <li><button type="button" class="canal" data-abre="regla" aria-haspopup="dialog">
+                        <span class="canal__arte arte-regla" aria-hidden="true">
+                            <svg viewBox="0 0 200 120"><g class="velas"><rect x="22" y="58" width="12" height="30"/><rect x="44" y="50" width="12" height="26"/><rect x="66" y="62" width="12" height="22"/></g><rect class="v1530" x="96" y="34" width="16" height="44"/><line class="v1530" x1="104" y1="24" x2="104" y2="88"/><path class="flecha" d="M128 74 L168 34 M150 34 h18 v18"/></svg>
+                            <b class="arte__hora">15:30</b>
+                        </span>
+                        <span class="canal__t">Cómo opera</span><span class="canal__s">Una regla, siempre igual</span>
+                    </button></li>
+                    <li><button type="button" class="canal" data-abre="panel" aria-haspopup="dialog">
+                        <span class="canal__arte arte-panel" aria-hidden="true">
+                            <picture><source srcset="panel21.webp" type="image/webp"><img src="panel21.png" alt="" width="410" height="344" loading="lazy" decoding="async"></picture>
+                        </span>
+                        <span class="canal__t">En tu MetaTrader 5</span><span class="canal__s">Panel, licencia y avisos</span>
+                    </button></li>
+                    <li><button type="button" class="canal" data-abre="futuros" aria-haspopup="dialog">
+                        <span class="canal__arte arte-futuros" aria-hidden="true">
+                            <b>MNQ</b><b>NQ</b><small>NinjaTrader 8</small>
+                        </span>
+                        <span class="canal__t">Futuros</span><span class="canal__s">Para cuentas de fondeo</span>
+                    </button></li>
+                    <li><button type="button" class="canal" data-abre="live" aria-haspopup="dialog">
+                        <span class="canal__arte arte-foto" aria-hidden="true">
+                            <img src="../assets/proto/tiles/live.webp" alt="" width="960" height="600" loading="lazy" decoding="async">
+                        </span>
+                        <span class="canal__t">PRO LIVE</span><span class="canal__s">La operación, en el navegador</span>
+                    </button></li>
+                    <li><button type="button" class="canal" data-abre="aguantar" aria-haspopup="dialog">
+                        <span class="canal__arte arte-aguantar" aria-hidden="true">
+                            <b>9</b><small>pérdidas seguidas<br>la peor racha</small>
+                        </span>
+                        <span class="canal__t">Lo que hay que aguantar</span><span class="canal__s">Rachas y meses malos</span>
+                    </button></li>
+                    <li><button type="button" class="canal" data-abre="incluye" aria-haspopup="dialog">
+                        <span class="canal__arte arte-foto" aria-hidden="true">
+                            <img src="../assets/proto/tiles/bots.webp" alt="" width="960" height="600" loading="lazy" decoding="async">
+                        </span>
+                        <span class="canal__t">Qué tienes en PRO</span><span class="canal__s">Robot, presets, guías y soporte</span>
+                    </button></li>
+                </ul>
+            </section>
+        </div>
+
+        <footer class="tv-pie">
+            <div class="tv-wrap tv-pie__in">
+                <p>Resultados pasados no garantizan resultados futuros. Las cifras de backtest y de simulación son con datos históricos. No es asesoramiento financiero. Operar con apalancamiento conlleva un riesgo elevado de pérdida de capital. Solo mayores de 18 años.</p>
+                <nav aria-label="Legal">
+                    <a href="../terminos.html">Términos</a><a href="../privacidad.html">Privacidad</a><a href="../cookies.html">Cookies</a><a href="../politica-de-reembolso.html">Reembolso</a><a href="../divulgacion-de-riesgo.html">Riesgo</a><a href="../disclaimer.html">Disclaimer</a><a href="../aviso-legal.html">Aviso legal</a>
+                    <a href="https://wa.link/md9s5v" target="_blank" rel="noopener" aria-label="WhatsApp (se abre en una pestaña nueva)"><svg class="ico" aria-hidden="true"><use href="#i-mensaje"/></svg></a>
+                    <a href="https://t.me/cfcommfree" target="_blank" rel="noopener" aria-label="Telegram (se abre en una pestaña nueva)"><svg class="ico" aria-hidden="true"><use href="#i-enviar"/></svg></a>
+                </nav>
+                <p class="tv-pie__c">&copy; 2026 nico66fx PRO</p>
             </div>
-        </section>
+        </footer>
+    </main>
 
+    <!-- ============ Hojas de cada canal ============ -->
 
-        <!-- 20/11 · RAW NASDAQ en directo (fuera de muestra) -->
-        <section class="seccion seccion--alt" aria-labelledby="live-titulo" id="en-directo">
-            <div class="wrap">
-                <header class="cabecera">
-                    <p class="eyebrow"><span class="rn-punto" aria-hidden="true"></span> LIVE · fuera de muestra</p>
-                    <h2 id="live-titulo" class="h2">Ejecución en directo desde el 6 de octubre</h2>
-                    <p class="lead">El mismo robot, con el preset estándar, operando en el mercado día a día en Ultima Markets. Son operaciones que el backtest nunca vio: cada entrada y cada salida tal cual las hizo el bot.</p>
-                </header>
-                <figure class="curva card-glass">
-                    <div class="curva__cab">
-                        <p class="curva__cifra curva__cifra--live">+8,3&nbsp;%</p>
-                        <p class="curva__sub">25.000 → 27.070&nbsp;€<br>41 operaciones · 6/10 – 4/12/2026</p>
-                    </div>
-                    <svg class="curva__svg" viewBox="0 0 1000 360" role="img" aria-labelledby="live-tit live-desc" preserveAspectRatio="none">
+    <dialog class="hoja" id="h-directo" aria-labelledby="t-directo">
+        <div class="hoja__in">
+            <button type="button" class="hoja__x" data-cierra aria-label="Cerrar"><svg class="ico"><use href="#i-x"/></svg></button>
+            <p class="eyebrow"><span class="rn-punto" aria-hidden="true"></span> LIVE · fuera de muestra</p>
+            <h2 id="t-directo" class="hoja__t">Ejecución en directo desde el 6 de octubre</h2>
+            <p class="hoja__lead">El mismo robot, con el preset estándar, operando en el mercado día a día en Ultima Markets. Son operaciones que el backtest nunca vio: cada entrada y cada salida tal cual las hizo el bot, con la gestión de entonces (la que ahora se llama LEGACY). Desde el 12/12 opera con la Gestión PRO.</p>
+            <figure class="curva tvc">
+                <div class="curva__cab">
+                    <p class="curva__cifra curva__cifra--live">+8,3&nbsp;%</p>
+                    <p class="curva__sub">25.000 → 27.070&nbsp;€<br>41 operaciones · 6/10 – 4/12/2026</p>
+                </div>
+                <svg class="curva__svg" viewBox="0 0 1000 360" role="img" aria-labelledby="live-tit live-desc" preserveAspectRatio="none">
           <title id="live-tit">RAW NASDAQ en directo, del 6 de octubre al 4 de diciembre de 2026</title>
           <desc id="live-desc">Balance operación a operación: de 25.000 a 27.069,84 euros en 41 operaciones, con una caída máxima del 6,3 %.</desc>
           <defs><linearGradient id="l-grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b7a52" stop-opacity=".22"/><stop offset="1" stop-color="#0b7a52" stop-opacity="0"/></linearGradient></defs>
@@ -126,131 +170,192 @@
           <path d="M58.0 246.0 L80.5 244.1 L103.1 230.5 L125.6 259.8 L148.1 256.4 L170.7 247.3 L193.2 263.1 L215.8 227.9 L238.3 262.3 L260.8 189.7 L283.4 189.6 L305.9 224.5 L328.4 216.3 L351.0 241.1 L373.5 248.6 L396.0 278.1 L418.6 259.5 L441.1 254.8 L463.7 261.7 L486.2 249.4 L508.7 249.9 L531.3 273.4 L553.8 190.2 L576.3 189.6 L598.9 154.2 L621.4 144.8 L644.0 175.3 L666.5 161.2 L689.0 122.6 L711.6 105.1 L734.1 79.0 L756.6 84.1 L779.2 45.9 L801.7 45.8 L824.2 50.5 L846.8 87.6 L869.3 124.8 L891.9 124.9 L914.4 132.6 L936.9 134.9 L959.5 124.1 L982.0 134.2" class="c-lin c-lin--live" pathLength="1"/>
           <circle cx="982.0" cy="134.2" r="5" class="c-fin c-fin--live"/>
         </svg>
-                    <figcaption class="curva__pie">Balance operación a operación del informe de MetaTrader 5 (historial del 6 de octubre al 4 de diciembre de 2026, NAS100). Rentabilidades pasadas no garantizan resultados futuros.</figcaption>
-                </figure>
-                <ul class="rn-datos rn-datos--4" aria-label="Datos de la ejecución en directo">
-                    <li><strong>1,33</strong><span>profit factor</span></li>
-                    <li><strong>53,7&nbsp;%</strong><span>operaciones en positivo</span></li>
-                    <li><strong>6,3&nbsp;%</strong><span>caída máxima</span></li>
-                    <li><strong>+1.071</strong><span>puntos del NASDAQ</span></li>
-                </ul>
-                <p class="rn-nota">22 operaciones en positivo y 19 en negativo; la peor racha, 6 pérdidas seguidas (del 24/11 al 2/12). Cuenta verificada en <a href="https://www.myfxbook.com/members/gatewaymt4/raw-nasdaq-og-nico66fx/12239657" target="_blank" rel="noopener">Myfxbook</a><span class="sr"> (se abre en una pestaña nueva)</span>.</p>
-            </div>
-        </section>
+                <figcaption class="curva__pie">Balance operación a operación del informe de MetaTrader 5 (historial del 6 de octubre al 4 de diciembre de 2026, NAS100). Rentabilidades pasadas no garantizan resultados futuros.</figcaption>
+            </figure>
+            <ul class="rn-datos rn-datos--4" aria-label="Datos de la ejecución en directo">
+                <li><strong>1,33</strong><span>profit factor</span></li>
+                <li><strong>53,7&nbsp;%</strong><span>operaciones en positivo</span></li>
+                <li><strong>6,3&nbsp;%</strong><span>caída máxima</span></li>
+                <li><strong>+1.071</strong><span>puntos del NASDAQ</span></li>
+            </ul>
+            <p class="hoja__nota">22 operaciones en positivo y 19 en negativo; la peor racha, 6 pérdidas seguidas (del 24/11 al 2/12). Cuenta verificada en <a href="https://www.myfxbook.com/members/gatewaymt4/raw-nasdaq-og-nico66fx/12239657" target="_blank" rel="noopener">Myfxbook</a><span class="sr"> (se abre en una pestaña nueva)</span>.</p>
+        </div>
+    </dialog>
 
-        <section class="seccion" aria-labelledby="hace-titulo">
-            <div class="wrap">
-                <header class="cabecera">
-                    <p class="eyebrow">Qué hace</p>
-                    <h2 id="hace-titulo" class="h2">Una regla, siempre igual</h2>
-                </header>
-                <ul class="rn-hechos card-glass">
-<li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><strong>NASDAQ 100 en M5, para MetaTrader 5.</strong> El símbolo cambia según el bróker: NAS100, US100, USTEC…</span></li>
-<li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><strong>Una decisión al día.</strong> Al cerrar la primera vela de 5 minutos de Nueva York compara el cierre con su media: por encima entra largo, por debajo corto y, si empatan, no opera.</span></li>
-<li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><strong>Stop desde el primer segundo</strong>, calculado con la volatilidad (ATR). Break-even a +1R y trailing con una media lenta desde +0,5R.</span></li>
-<li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><strong>Cierra solo:</strong> a las 6 h 25 min de abrir o 5 minutos antes del cierre del mercado.</span></li>
-<li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><strong>Sin martingala, sin grid, sin promediar.</strong> Una sola posición a la vez.</span></li>
-<li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><strong>Riesgo del 0,50 % por operación</strong>, ajustado a la volatilidad entre la mitad y el doble, con un tope duro del 1 %. Si el lote mínimo de tu bróker no cabe, no opera.</span></li>
-<li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><strong>Hora automática:</strong> calcula cada día la apertura de Nueva York en la hora de tu bróker, también en las semanas del cambio de horario.</span></li>
-                </ul>
-            </div>
-        </section>
+    <dialog class="hoja" id="h-gestiones" aria-labelledby="t-gestiones">
+        <div class="hoja__in">
+            <button type="button" class="hoja__x" data-cierra aria-label="Cerrar"><svg class="ico"><use href="#i-x"/></svg></button>
+            <p class="eyebrow">Nuevo · gestión de la operación</p>
+            <h2 id="t-gestiones" class="hoja__t">Tres gestiones, la eliges tú</h2>
+            <p class="hoja__lead">La entrada es la misma. Lo que cambia es cómo se gestiona la operación una vez dentro. Las tres valen para tu cuenta o para una cuenta de fondeo: se elige con un ajuste del robot.</p>
 
-        <section class="seccion seccion--alt" aria-labelledby="mt-titulo">
-            <div class="wrap rn-dos">
-                <div>
-                    <p class="eyebrow">En tu MetaTrader</p>
-                    <h2 id="mt-titulo" class="h2">Lo instalas y te dice qué va a hacer hoy</h2>
-                    <p class="lead">El panel te enseña a qué hora operará, si la apertura de Nueva York cuadra con tu bróker, el estado de la posición y si tu cuenta alcanza para el lote mínimo.</p>
-                    <h3 class="rn-h3">Lo que tienes en PRO</h3>
-                    <ul class="rn-lista">
-<li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>El robot RAW NASDAQ para MetaTrader 5.</span></li>
-<li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>El manual completo y la guía rápida.</span></li>
-<li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Dos presets: estándar (0,50 %) y prudente (0,25 %).</span></li>
-<li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Soporte y actualizaciones en la comunidad.</span></li>
-                    </ul>
+            <div class="conf" id="conf">
+                <fieldset>
+                    <legend>1 · ¿Dónde lo vas a usar?</legend>
+                    <label><input type="radio" name="donde" value="propia" checked><span>Mi cuenta</span></label>
+                    <label><input type="radio" name="donde" value="examen"><span>Un examen de fondeo</span></label>
+                    <label><input type="radio" name="donde" value="fondeada"><span>Una cuenta ya fondeada</span></label>
+                </fieldset>
+                <fieldset>
+                    <legend>2 · ¿Qué te importa más?</legend>
+                    <label><input type="radio" name="pref" value="calma" checked><span>Caídas más pequeñas</span></label>
+                    <label><input type="radio" name="pref" value="mas"><span>Ganar más a largo plazo</span></label>
+                </fieldset>
+                <output class="conf__res" for="conf" aria-live="polite"></output>
+            </div>
+
+            <div class="tabla-scroll">
+                <table class="g-tabla">
+                    <caption class="sr">Resultados de cada gestión, 2016–2026</caption>
+                    <thead><tr><th scope="col"></th><th scope="col"><span class="g g-pro">PRO</span></th><th scope="col"><span class="g g-leg">LEGACY</span></th><th scope="col"><span class="g g-4r">4R</span></th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">Qué hace</th><td>Breakeven al ganar lo que arriesga y la deja correr hasta el cierre</td><td>La de siempre: breakeven y trailing</td><td>Stop más corto y objetivo a 4 veces el riesgo</td></tr>
+                        <tr><th scope="row">Crecimiento al año</th><td>12,7&nbsp;%</td><td>7,9&nbsp;%</td><td><b>16,6&nbsp;%</b></td></tr>
+                        <tr><th scope="row">Caída máxima</th><td><b>19,9&nbsp;%</b></td><td>32,9&nbsp;%</td><td>22,9&nbsp;%</td></tr>
+                        <tr><th scope="row">Años en negativo (de 11)</th><td><b>1</b></td><td>4</td><td>2</td></tr>
+                        <tr><th scope="row">Exámenes aprobados</th><td>49&nbsp;%</td><td>43&nbsp;%</td><td><b>53&nbsp;%</b> · 59&nbsp;%*</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="hoja__nota">Simulación 2016–2026 con 2.720 operaciones, spread, deslizamiento y comisiones, perdiendo el 1&nbsp;% si salta el stop. Exámenes: media de FTMO, Atlas, Upcomers y Orion (fase 1). *Con la opción de bajar el riesgo cerca del límite de pérdida. Es el histórico: no garantiza lo que viene.</p>
+        </div>
+    </dialog>
+
+    <dialog class="hoja" id="h-backtest" aria-labelledby="t-backtest">
+        <div class="hoja__in">
+            <button type="button" class="hoja__x" data-cierra aria-label="Cerrar"><svg class="ico"><use href="#i-x"/></svg></button>
+            <p class="eyebrow">Backtest</p>
+            <h2 id="t-backtest" class="hoja__t">11 años de NASDAQ 100</h2>
+            <figure class="curva tvc">
+                <div class="curva__cab">
+                    <p class="curva__cifra">+228,6&nbsp;%</p>
+                    <p class="curva__sub">10.000 → 32.858&nbsp;USD<br>backtest 2015–2026</p>
                 </div>
-                <figure class="rn-panel card-glass">
-                    <picture>
-                        <source srcset="panel.webp" type="image/webp">
-                        <img src="panel.png" width="366" height="316" loading="lazy" decoding="async" alt="Panel de RAW NASDAQ v1.21 en una cuenta demo, con una posición larga abierta: hora de apertura de Nueva York, riesgo de la operación, entrada, stop en trailing y hora de cierre por tiempo.">
-                    </picture>
-                    <figcaption>El panel en MetaTrader 5, en una cuenta demo. Es un ejemplo de cómo se ve, no un resultado.</figcaption>
-                </figure>
-            </div>
-        </section>
+                <svg class="curva__svg" viewBox="0 0 1000 360" role="img" aria-labelledby="curva-tit curva-desc" preserveAspectRatio="none">
+          <title id="curva-tit">Curva de balance de RAW NASDAQ, 2015 a 2026</title>
+          <desc id="curva-desc">Balance a cierre de mes de una cuenta de 10.000 USD en el backtest de la versión 1.21 (gestión LEGACY): de 10.000 a 32.858,76 USD en 141 meses, con 51 meses en negativo.</desc>
+          <defs><linearGradient id="c-grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1544e0" stop-opacity=".22"/><stop offset="1" stop-color="#1544e0" stop-opacity="0"/></linearGradient></defs>
+          <line x1="58" x2="982" y1="302.3" y2="302.3" class="c-rej"/><text x="48" y="306.3" class="c-ey" text-anchor="end">10k</text><line x1="58" x2="982" y1="183.8" y2="183.8" class="c-rej"/><text x="48" y="187.8" class="c-ey" text-anchor="end">20k</text><line x1="58" x2="982" y1="65.4" y2="65.4" class="c-rej"/><text x="48" y="69.4" class="c-ey" text-anchor="end">30k</text><text x="58.0" y="350" class="c-ex" text-anchor="middle">2015</text><text x="293.9" y="350" class="c-ex" text-anchor="middle">2018</text><text x="529.8" y="350" class="c-ex" text-anchor="middle">2021</text><text x="765.7" y="350" class="c-ex" text-anchor="middle">2024</text><text x="982.0" y="350" class="c-ex" text-anchor="end">sep 2026</text>
+          <path d="M58.0 302.3 L64.6 307.7 L71.1 310.5 L77.7 306.0 L84.2 304.9 L90.8 305.4 L97.3 305.2 L103.9 304.7 L110.4 304.8 L117.0 304.0 L123.5 306.0 L130.1 306.0 L136.6 305.6 L143.2 303.5 L149.7 302.1 L156.3 299.1 L162.9 298.2 L169.4 296.6 L176.0 298.7 L182.5 299.5 L189.1 301.3 L195.6 296.6 L202.2 296.9 L208.7 293.0 L215.3 288.9 L221.8 289.8 L228.4 290.0 L234.9 294.4 L241.5 294.6 L248.0 294.5 L254.6 288.2 L261.1 287.0 L267.7 286.5 L274.3 286.0 L280.8 287.4 L287.4 288.1 L293.9 285.5 L300.5 287.9 L307.0 286.0 L313.6 285.9 L320.1 283.5 L326.7 283.4 L333.2 281.3 L339.8 274.4 L346.3 271.1 L352.9 269.4 L359.4 254.7 L366.0 250.6 L372.6 248.5 L379.1 244.6 L385.7 249.8 L392.2 256.5 L398.8 257.6 L405.3 259.0 L411.9 258.6 L418.4 248.7 L425.0 248.2 L431.5 244.2 L438.1 248.6 L444.6 251.7 L451.2 245.8 L457.7 237.3 L464.3 233.2 L470.9 229.6 L477.4 229.5 L484.0 222.6 L490.5 218.0 L497.1 212.5 L503.6 202.5 L510.2 195.2 L516.7 192.6 L523.3 198.9 L529.8 203.9 L536.4 201.1 L542.9 201.3 L549.5 201.7 L556.0 184.3 L562.6 170.3 L569.1 176.4 L575.7 174.5 L582.3 170.5 L588.8 183.5 L595.4 183.5 L601.9 189.2 L608.5 181.1 L615.0 178.4 L621.6 178.0 L628.1 174.0 L634.7 165.2 L641.2 154.9 L647.8 155.5 L654.3 163.1 L660.9 163.6 L667.4 166.5 L674.0 168.3 L680.6 163.2 L687.1 161.0 L693.7 159.3 L700.2 164.2 L706.8 162.1 L713.3 160.8 L719.9 159.5 L726.4 161.5 L733.0 167.3 L739.5 154.3 L746.1 162.6 L752.6 170.3 L759.2 173.4 L765.7 169.8 L772.3 173.3 L778.9 185.4 L785.4 184.8 L792.0 181.2 L798.5 170.7 L805.1 174.1 L811.6 163.9 L818.2 169.2 L824.7 171.3 L831.3 173.4 L837.8 168.1 L844.4 150.2 L850.9 143.4 L857.5 134.3 L864.0 130.6 L870.6 127.4 L877.1 127.5 L883.7 139.7 L890.3 137.9 L896.8 126.2 L903.4 120.3 L909.9 117.3 L916.5 107.5 L923.0 97.7 L929.6 98.3 L936.1 81.8 L942.7 70.9 L949.2 69.5 L955.8 59.4 L962.3 53.6 L968.9 52.5 L975.4 51.0 L982.0 31.5 L982.0 326 L58.0 326 Z" fill="url(#c-grad)"/>
+          <path d="M58.0 302.3 L64.6 307.7 L71.1 310.5 L77.7 306.0 L84.2 304.9 L90.8 305.4 L97.3 305.2 L103.9 304.7 L110.4 304.8 L117.0 304.0 L123.5 306.0 L130.1 306.0 L136.6 305.6 L143.2 303.5 L149.7 302.1 L156.3 299.1 L162.9 298.2 L169.4 296.6 L176.0 298.7 L182.5 299.5 L189.1 301.3 L195.6 296.6 L202.2 296.9 L208.7 293.0 L215.3 288.9 L221.8 289.8 L228.4 290.0 L234.9 294.4 L241.5 294.6 L248.0 294.5 L254.6 288.2 L261.1 287.0 L267.7 286.5 L274.3 286.0 L280.8 287.4 L287.4 288.1 L293.9 285.5 L300.5 287.9 L307.0 286.0 L313.6 285.9 L320.1 283.5 L326.7 283.4 L333.2 281.3 L339.8 274.4 L346.3 271.1 L352.9 269.4 L359.4 254.7 L366.0 250.6 L372.6 248.5 L379.1 244.6 L385.7 249.8 L392.2 256.5 L398.8 257.6 L405.3 259.0 L411.9 258.6 L418.4 248.7 L425.0 248.2 L431.5 244.2 L438.1 248.6 L444.6 251.7 L451.2 245.8 L457.7 237.3 L464.3 233.2 L470.9 229.6 L477.4 229.5 L484.0 222.6 L490.5 218.0 L497.1 212.5 L503.6 202.5 L510.2 195.2 L516.7 192.6 L523.3 198.9 L529.8 203.9 L536.4 201.1 L542.9 201.3 L549.5 201.7 L556.0 184.3 L562.6 170.3 L569.1 176.4 L575.7 174.5 L582.3 170.5 L588.8 183.5 L595.4 183.5 L601.9 189.2 L608.5 181.1 L615.0 178.4 L621.6 178.0 L628.1 174.0 L634.7 165.2 L641.2 154.9 L647.8 155.5 L654.3 163.1 L660.9 163.6 L667.4 166.5 L674.0 168.3 L680.6 163.2 L687.1 161.0 L693.7 159.3 L700.2 164.2 L706.8 162.1 L713.3 160.8 L719.9 159.5 L726.4 161.5 L733.0 167.3 L739.5 154.3 L746.1 162.6 L752.6 170.3 L759.2 173.4 L765.7 169.8 L772.3 173.3 L778.9 185.4 L785.4 184.8 L792.0 181.2 L798.5 170.7 L805.1 174.1 L811.6 163.9 L818.2 169.2 L824.7 171.3 L831.3 173.4 L837.8 168.1 L844.4 150.2 L850.9 143.4 L857.5 134.3 L864.0 130.6 L870.6 127.4 L877.1 127.5 L883.7 139.7 L890.3 137.9 L896.8 126.2 L903.4 120.3 L909.9 117.3 L916.5 107.5 L923.0 97.7 L929.6 98.3 L936.1 81.8 L942.7 70.9 L949.2 69.5 L955.8 59.4 L962.3 53.6 L968.9 52.5 L975.4 51.0 L982.0 31.5" class="c-lin" pathLength="1"/>
+          <circle cx="982.0" cy="31.5" r="5" class="c-fin"/>
+        </svg>
+                <figcaption class="curva__pie">Balance a cierre de mes, 141 meses. Backtest de la v1.21 (gestión LEGACY) en MetaTrader 5 con 100&nbsp;% de ticks reales (NASDAQ 100 en M5), cuenta de 10.000&nbsp;USD, preset estándar, sin comisión. Resultados pasados no garantizan resultados futuros.</figcaption>
+            </figure>
+            <ul class="rn-datos" aria-label="Datos del backtest">
+                <li><strong>3.021</strong><span>operaciones</span></li>
+                <li><strong>1,20</strong><span>profit factor</span></li>
+                <li><strong>14,4&nbsp;%</strong><span>caída máxima</span></li>
+            </ul>
+            <p class="hoja__nota">En los últimos 4 años (octubre de 2022 – septiembre de 2026): <b>+54,6&nbsp;%</b>, profit factor 1,21 y una caída máxima del 14,1&nbsp;%.</p>
+        </div>
+    </dialog>
 
-        <section class="seccion" aria-labelledby="saber-titulo">
-            <div class="wrap">
-                <header class="cabecera">
-                    <p class="eyebrow">Antes de activarlo</p>
-                    <h2 id="saber-titulo" class="h2">Lo que hay que saber aguantar</h2>
-                    <p class="lead">Es una ventaja estrecha: gana porque acierta un poco más de lo que falla y deja correr las buenas. Empieza en demo y pasa a real con el preset prudente.</p>
-                </header>
-                <ul class="rn-hechos rn-hechos--aviso card-glass">
-<li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>La peor racha del backtest fue de <strong>9 pérdidas seguidas</strong>.</span></li>
-<li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><strong>51 de los 141 meses</strong> cerraron en negativo.</span></li>
-<li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>En los últimos 4 años (octubre de 2022 – septiembre de 2026): <strong>+54,6&nbsp;%</strong>, profit factor 1,21 y una caída máxima del 14,1&nbsp;%.</span></li>
-<li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>El periodo más largo sin nuevos máximos duró unos <strong>30 meses</strong>, de junio de 2022 a diciembre de 2024.</span></li>
-<li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Las cifras de esta lista son de backtest. La ejecución en directo desde octubre está <a href="#en-directo">más arriba</a>.</span></li>
-                </ul>
-            </div>
-        </section>
+    <dialog class="hoja" id="h-regla" aria-labelledby="t-regla">
+        <div class="hoja__in">
+            <button type="button" class="hoja__x" data-cierra aria-label="Cerrar"><svg class="ico"><use href="#i-x"/></svg></button>
+            <p class="eyebrow">Qué hace</p>
+            <h2 id="t-regla" class="hoja__t">Una regla, siempre igual</h2>
+            <ul class="lista">
+                <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><strong>NASDAQ 100 en M5, para MetaTrader 5.</strong> El símbolo cambia según el bróker (NAS100, US100, USTEC…) y el robot lo encuentra solo.</span></li>
+                <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><strong>Una decisión al día.</strong> Al cerrar la primera vela de 5 minutos de Nueva York compara el cierre con su media: por encima entra largo, por debajo corto y, si empatan, no opera.</span></li>
+                <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><strong>Stop desde el primer segundo</strong>, calculado con la volatilidad. Después gestiona la operación con la gestión que elijas.</span></li>
+                <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><strong>Cierra solo</strong> como tarde a las 21:55 de España (15:55 en Nueva York).</span></li>
+                <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><strong>Sin martingala, sin grid, sin promediar.</strong> Una sola posición a la vez.</span></li>
+                <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><strong>Riesgo máximo del 1&nbsp;%</strong>, que el robot baja solo cuando hay mucha volatilidad. Si tu cuenta no llega al lote mínimo, te avisa de cuánto arriesgas de verdad.</span></li>
+                <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><strong>Hora automática:</strong> calcula cada día la apertura de Nueva York en la hora de tu bróker, también en las semanas del cambio de horario.</span></li>
+            </ul>
+        </div>
+    </dialog>
 
-        <section class="seccion" style="padding-block:0" aria-label="Canal de Telegram">
-            <div class="wrap">
-        <aside class="tg-card" aria-labelledby="tg-titulo">
-            <span class="tg-card__ico" aria-hidden="true"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg></span>
+    <dialog class="hoja" id="h-panel" aria-labelledby="t-panel">
+        <div class="hoja__in hoja__in--dos">
+            <button type="button" class="hoja__x" data-cierra aria-label="Cerrar"><svg class="ico"><use href="#i-x"/></svg></button>
             <div>
-                <h2 id="tg-titulo">Empieza por el canal gratis</h2>
-                <p>Más de 10.000 personas siguen el canal de Telegram de nico66fx. Ahí salen primero las novedades de RAW NASDAQ, las nuevas versiones y los avisos. Sin pagar nada.</p>
+                <p class="eyebrow">En tu MetaTrader</p>
+                <h2 id="t-panel" class="hoja__t">Lo instalas y te dice qué va a hacer hoy</h2>
+                <p class="hoja__lead">El panel te enseña a qué hora operará, si la apertura de Nueva York cuadra con tu bróker, el estado de la posición, la gestión elegida y si tu cuenta alcanza para el lote mínimo.</p>
+                <ul class="lista">
+                    <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><strong>No caduca.</strong> Funciona con tu email de PRO en hasta 3 cuentas reales (las de fondeo cuentan) y en cuentas demo sin límite.</span></li>
+                    <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><strong>Avisos al móvil</strong> de la entrada, el breakeven, el stop y el cierre con el resultado.</span></li>
+                    <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><strong>Presets de fondeo</strong> con los límites de tu firma y el objetivo de la fase, y la opción de <strong>bajar el riesgo cerca del límite de pérdida</strong>.</span></li>
+                    <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Cuando sale una versión nueva, <strong>te avisa el propio panel</strong>.</span></li>
+                </ul>
             </div>
-            <a href="https://t.me/cfcommfree" class="tg-pill" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg><span>Unirme al canal gratis</span><span class="sr"> (Telegram, se abre en una pestaña nueva)</span></a>
-        </aside>
-            </div>
-        </section>
+            <figure class="hoja__fig">
+                <picture><source srcset="panel21.webp" type="image/webp"><img src="panel21.png" width="410" height="344" loading="lazy" decoding="async" alt="Panel de RAW NASDAQ en el probador de MetaTrader 5: compra abierta con el stop en breakeven, beneficio abierto y del día."></picture>
+                <figcaption>El panel en el probador de MetaTrader 5. Es un ejemplo de cómo se ve, no un resultado.</figcaption>
+            </figure>
+        </div>
+    </dialog>
 
-        <section class="seccion" aria-labelledby="entrar-titulo">
-            <div class="wrap">
-                <div class="rn-final">
-                    <h2 id="entrar-titulo" class="h2">RAW NASDAQ está dentro de nico66fx PRO</h2>
-                    <p>El robot, el manual y los presets, junto al resto de bots, los cursos y la comunidad.</p>
-                    <div class="rn-ctas rn-ctas--noche">
-            <a href="../?src=rawnasdaq" class="btn btn-primary btn--lg">Entrar en nico66fx PRO <svg class="ico" aria-hidden="true"><use href="#i-flecha"/></svg></a>
-            <a href="https://t.me/cfcommfree" class="tg-pill" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg><span>Únete al canal de Telegram para no perderte novedades</span><span class="sr"> (se abre en una pestaña nueva)</span></a>
-          </div>
-                </div>
-                <p class="rn-legal">Resultados pasados no garantizan resultados futuros. Las cifras de esta página son de un backtest con datos históricos. Este contenido no es asesoramiento financiero. Operar con apalancamiento conlleva un riesgo elevado de pérdida de capital.</p>
-            </div>
-        </section>
-    </main>
+    <dialog class="hoja" id="h-futuros" aria-labelledby="t-futuros">
+        <div class="hoja__in">
+            <button type="button" class="hoja__x" data-cierra aria-label="Cerrar"><svg class="ico"><use href="#i-x"/></svg></button>
+            <p class="eyebrow">Futuros · NinjaTrader 8</p>
+            <h2 id="t-futuros" class="hoja__t">La misma regla en MNQ y NQ</h2>
+            <p class="hoja__lead">Si operas futuros, sobre todo en cuentas de fondeo de futuros, tienes RAW NASDAQ para NinjaTrader 8: la misma entrada en la apertura de Nueva York, con contratos enteros y las mismas gestiones.</p>
+            <ul class="lista">
+                <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><strong>MNQ o NQ</strong>, en el gráfico de 5 minutos.</span></li>
+                <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><strong>Cuántos contratos según tu cuenta de fondeo:</strong> en el aula está la guía por tamaño de cuenta y empresa.</span></li>
+                <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>En las simulaciones de exámenes de 50K, <strong>con 1 MNQ es como mejor aprueba</strong>; con más contratos, empeora.</span></li>
+                <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Con la licencia de tu email de PRO, igual que en MetaTrader 5.</span></li>
+            </ul>
+        </div>
+    </dialog>
 
-    <footer class="pie">
-        <div class="wrap">
-            <div class="pie__top">
-                <a href="../" class="marca"><img src="../assets/favicon.svg" alt="" width="28" height="28"><span>nico66fx <b>PRO</b></span></a>
-                <div class="pie__redes">
-                    <a href="https://wa.link/md9s5v" target="_blank" rel="noopener" aria-label="WhatsApp (se abre en una pestaña nueva)"><svg class="ico" aria-hidden="true"><use href="#i-mensaje"/></svg></a>
-                    <a href="https://t.me/cfcommfree" target="_blank" rel="noopener" aria-label="Telegram (se abre en una pestaña nueva)"><svg class="ico" aria-hidden="true"><use href="#i-enviar"/></svg></a>
-                </div>
+    <dialog class="hoja" id="h-live" aria-labelledby="t-live">
+        <div class="hoja__in hoja__in--dos">
+            <button type="button" class="hoja__x" data-cierra aria-label="Cerrar"><svg class="ico"><use href="#i-x"/></svg></button>
+            <div>
+                <p class="eyebrow"><span class="rn-punto" aria-hidden="true"></span> Solo en PRO</p>
+                <h2 id="t-live" class="hoja__t">RAW NASDAQ PRO LIVE</h2>
+                <p class="hoja__lead">Una web solo para miembros donde ves la operación del bot en directo, sin instalar nada: cuándo entra, dónde está el stop, cada cambio de gestión y cómo cierra.</p>
+                <ul class="lista">
+                    <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Gráfico del NASDAQ en directo con la entrada y el stop.</span></li>
+                    <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Historial en puntos desde noviembre.</span></li>
+                    <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Calculadora de lotes y de contratos.</span></li>
+                    <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Avisos en el navegador y se instala como app en el móvil.</span></li>
+                </ul>
+                <a href="../?src=rawnasdaq-live" class="btn btn-primary">Acceder con PRO <svg class="ico" aria-hidden="true"><use href="#i-flecha"/></svg></a>
             </div>
-            <nav class="pie__legal" aria-label="Legal">
-                <a href="../terminos.html">Términos y Condiciones</a>
-                <a href="../privacidad.html">Privacidad</a>
-                <a href="../cookies.html">Cookies</a>
-                <a href="../politica-de-reembolso.html">Política de Reembolso</a>
-                <a href="../divulgacion-de-riesgo.html">Divulgación de Riesgo</a>
-                <a href="../disclaimer.html">Disclaimer</a>
-                <a href="../aviso-legal.html">Aviso Legal</a>
-            </nav>
-            <div class="pie__avisos">
-                <p>Contenido educativo y tecnológico. No constituye asesoramiento financiero. El trading implica riesgo elevado de pérdida de capital.</p>
-                <p>Exclusivo para mayores de 18 años. Los resultados pasados no garantizan resultados futuros.</p>
-            </div>
-            <div class="pie__base">
-                <p>&copy; 2026 nico66fx PRO. Todos los derechos reservados.</p>
+            <figure class="hoja__fig"><img src="../assets/proto/tiles/live.webp" width="960" height="600" loading="lazy" decoding="async" alt="RAW NASDAQ PRO LIVE: gráfico del Nasdaq con la operación del día y su resultado en puntos"></figure>
+        </div>
+    </dialog>
+
+    <dialog class="hoja" id="h-aguantar" aria-labelledby="t-aguantar">
+        <div class="hoja__in">
+            <button type="button" class="hoja__x" data-cierra aria-label="Cerrar"><svg class="ico"><use href="#i-x"/></svg></button>
+            <p class="eyebrow">Antes de activarlo</p>
+            <h2 id="t-aguantar" class="hoja__t">Lo que hay que saber aguantar</h2>
+            <p class="hoja__lead">Es una ventaja estrecha: gana porque acierta un poco más de lo que falla y deja correr las buenas. Empieza en demo y pasa a real con un riesgo prudente.</p>
+            <ul class="lista lista--gris">
+                <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>En el backtest de 2015–2026 (gestión LEGACY), la peor racha fue de <strong>9 pérdidas seguidas</strong>.</span></li>
+                <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><strong>51 de los 141 meses</strong> cerraron en negativo.</span></li>
+                <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>El periodo más largo sin nuevos máximos duró unos <strong>30 meses</strong>, de junio de 2022 a diciembre de 2024.</span></li>
+                <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>En directo, la peor racha ha sido de <strong>6 pérdidas seguidas</strong> (del 24/11 al 2/12).</span></li>
+            </ul>
+        </div>
+    </dialog>
+
+    <dialog class="hoja" id="h-incluye" aria-labelledby="t-incluye">
+        <div class="hoja__in">
+            <button type="button" class="hoja__x" data-cierra aria-label="Cerrar"><svg class="ico"><use href="#i-x"/></svg></button>
+            <p class="eyebrow">Dentro de nico66fx PRO</p>
+            <h2 id="t-incluye" class="hoja__t">Lo que tienes en PRO</h2>
+            <ul class="lista">
+                <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>El robot RAW NASDAQ para MetaTrader 5, con presets para tu cuenta y para cada firma de fondeo.</span></li>
+                <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>La versión para NinjaTrader 8 (futuros MNQ y NQ).</span></li>
+                <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>El indicador RAW NASDAQ PRO para MetaTrader 5, si prefieres operarlo tú.</span></li>
+                <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>RAW NASDAQ PRO LIVE: la operación del día en directo en el navegador.</span></li>
+                <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Manual, guía visual paso a paso y vídeo de instalación.</span></li>
+                <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Soporte y actualizaciones en la comunidad, junto al resto de bots y los cursos.</span></li>
+            </ul>
+            <div class="hoja__ctas">
+                <a href="../?src=rawnasdaq" class="btn btn-primary btn--lg">Entrar en nico66fx PRO <svg class="ico" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+                <a href="https://t.me/cfcommfree" class="tv-tg" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-tg"/></svg>Canal gratis de Telegram<span class="sr"> (se abre en una pestaña nueva)</span></a>
             </div>
         </div>
-    </footer>
+    </dialog>
 </body>
 </html>
