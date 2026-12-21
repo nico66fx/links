@@ -1,0 +1,103 @@
+//@version=6
+// Muros del Nasdaq · nico66fx
+// Dibuja los precios donde los que venden opciones tienen más contratos (exposición gamma).
+// TradingView no da a los indicadores el interés abierto de las opciones, así que los niveles
+// se calculan fuera (cadena pública de opciones de QQQ) y se pegan aquí en una sola línea.
+// El indicador los convierte solo al símbolo de tu gráfico (NQ, MNQ, NAS100, QQQ...).
+indicator("Muros del Nasdaq · nico66fx", overlay = true, max_lines_count = 60, max_labels_count = 60)
+
+// ───── Entradas ─────
+datos   = input.string("CW=680;PW=650;FLIP=656;G=670,675,685,700", "Niveles del día (pega la línea aquí)")
+fecha   = input.string("21/12/2026", "Fecha de los niveles")
+fuente  = input.symbol("NASDAQ:QQQ", "Los niveles están en precios de")
+verZona = input.bool(true, "Sombrear la zona nerviosa (por debajo del cambio de régimen)")
+verTab  = input.bool(true, "Ver el panel")
+cMuro   = input.color(#FFD60A, "Muro de arriba")
+cSuelo  = input.color(#3CF28C, "Suelo")
+cFlip   = input.color(#9AA0A6, "Cambio de régimen")
+cSec    = input.color(color.new(#FFFFFF, 55), "Muros secundarios")
+
+// ───── Conversión al símbolo del gráfico ─────
+// Relación con el cierre de AYER de los dos símbolos (estable durante todo el día)
+miCierre  = request.security(syminfo.tickerid, "D", close[1], lookahead = barmerge.lookahead_on)
+refCierre = request.security(fuente, "D", close[1], lookahead = barmerge.lookahead_on, ignore_invalid_symbol = true)
+ratio = na(refCierre) or refCierre == 0 or na(miCierre) ? 1.0 : miCierre / refCierre
+
+// ───── Lectura de la línea pegada ─────
+limpio = str.upper(str.replace_all(datos, " ", ""))
+partes = str.split(limpio, ";")
+
+valor(string clave) =>
+    float v = na
+    for p in partes
+        kv = str.split(p, "=")
+        if array.size(kv) == 2 and array.get(kv, 0) == clave
+            v := str.tonumber(array.get(kv, 1))
+    v
+
+lista(string clave) =>
+    float[] out = array.new_float()
+    for p in partes
+        kv = str.split(p, "=")
+        if array.size(kv) == 2 and array.get(kv, 0) == clave
+            for x in str.split(array.get(kv, 1), ",")
+                n = str.tonumber(x)
+                if not na(n)
+                    array.push(out, n)
+    out
+
+cw   = valor("CW")
+pw   = valor("PW")
+flip = valor("FLIP")
+sec  = lista("G")
+
+cwC   = cw * ratio
+pwC   = pw * ratio
+flipC = flip * ratio
+
+// ───── Zona nerviosa ─────
+bgcolor(verZona and not na(flipC) and close < flipC ? color.new(#FF5A4E, 92) : na)
+
+// ───── Dibujo (solo en la última vela) ─────
+var line[]  lns = array.new_line()
+var label[] lbs = array.new_label()
+
+fmt(float x) => str.tostring(x, format.mintick)
+
+nivel(float y, color c, int w, string st, string txt) =>
+    if not na(y)
+        array.push(lns, line.new(bar_index, y, bar_index + 1, y, extend = extend.both, color = c, width = w, style = st))
+        array.push(lbs, label.new(bar_index + 3, y, txt, style = label.style_label_left, color = color.new(#080A0E, 10), textcolor = c, size = size.normal))
+
+if barstate.islast
+    for l in lns
+        line.delete(l)
+    for b in lbs
+        label.delete(b)
+    array.clear(lns)
+    array.clear(lbs)
+    if array.size(sec) > 0
+        for s in sec
+            if s != cw and s != pw
+                nivel(s * ratio, cSec, 1, line.style_dotted, "muro " + fmt(s * ratio))
+    nivel(flipC, cFlip, 1, line.style_dashed, "cambio de régimen " + fmt(flipC))
+    nivel(pwC, cSuelo, 3, line.style_solid, "SUELO " + fmt(pwC))
+    nivel(cwC, cMuro, 3, line.style_solid, "MURO " + fmt(cwC))
+
+// ───── Panel ─────
+var table tb = table.new(position.top_right, 2, 4, bgcolor = color.new(#080A0E, 8), border_width = 0)
+if verTab and barstate.islast
+    regimen = na(flipC) ? "—" : close >= flipC ? "tranquilo (se frena en los muros)" : "nervioso (rompe con fuerza)"
+    table.cell(tb, 0, 0, "MUROS DEL NASDAQ", text_color = cMuro, text_size = size.normal)
+    table.cell(tb, 1, 0, fecha, text_color = color.gray, text_size = size.small)
+    table.cell(tb, 0, 1, "Muro de arriba", text_color = color.white, text_size = size.small)
+    table.cell(tb, 1, 1, fmt(cwC), text_color = cMuro, text_size = size.small)
+    table.cell(tb, 0, 2, "Suelo", text_color = color.white, text_size = size.small)
+    table.cell(tb, 1, 2, fmt(pwC), text_color = cSuelo, text_size = size.small)
+    table.cell(tb, 0, 3, "Mercado", text_color = color.white, text_size = size.small)
+    table.cell(tb, 1, 3, regimen, text_color = color.white, text_size = size.small)
+
+// ───── Alertas ─────
+alertcondition(ta.cross(close, cwC), "Toca el muro de arriba", "El precio llega al muro de arriba")
+alertcondition(ta.cross(close, pwC), "Toca el suelo", "El precio llega al suelo")
+alertcondition(ta.cross(close, flipC), "Cambia el régimen", "El precio cruza el cambio de régimen")
