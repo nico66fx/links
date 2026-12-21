@@ -1,8 +1,7 @@
 name: Muros del Nasdaq
 on:
   schedule:
-    - cron: "40 13 * * 1-5"   # 14:40 Madrid, antes de la apertura de NY
-    - cron: "20 21 * * 1-5"   # 22:20 Madrid, después del cierre
+    - cron: "*/30 14-21 * * 1-5"   # velas del NAS100 cada 30 min durante la sesión
   workflow_dispatch:
   push:
     paths: ["muros/calc.py"]
