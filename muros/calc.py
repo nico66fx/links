@@ -8,13 +8,41 @@ import json, math, os, re, sys, urllib.request, datetime as dt
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 SALIDA = os.path.join(AQUI, "data.json")
-FUENTES = {"QQQ": "QQQ", "NDX": "_NDX"}
+FUENTES = {"QQQ": "QQQ"}
+TRADIER = os.environ.get("TRADIER_TOKEN", "").strip()
+LITE = "https://rawlite.nico66fx.workers.dev/api/lite"
 DIAS_MAX = 45          # vencimientos que cuentan
 RANGO = 0.10           # strikes ±10 % del precio
 PAT = re.compile(r"^([A-Z]+)(\d{6})([CP])(\d{8})$")
 
 
+def _get(url, headers=None):
+    req = urllib.request.Request(url, headers=dict({"User-Agent": "Mozilla/5.0 (muros nico66fx)", "Accept": "application/json"}, **(headers or {})))
+    with urllib.request.urlopen(req, timeout=40) as r:
+        return json.load(r)
+
+
+def baja_tradier(sym):
+    """API oficial de Tradier (gratis con cuenta de desarrollador, retraso 15 min). Devuelve el mismo formato que CBOE."""
+    base = "https://sandbox.tradier.com/v1/markets"
+    h = {"Authorization": "Bearer " + TRADIER}
+    q = _get(f"{base}/quotes?symbols={sym}", h)["quotes"]["quote"]
+    exps = _get(f"{base}/options/expirations?symbol={sym}", h)["expirations"]["date"]
+    hoy = dt.date.today()
+    opts = []
+    for e in exps:
+        if (dt.date.fromisoformat(e) - hoy).days > DIAS_MAX:
+            break
+        ch = _get(f"{base}/options/chains?symbol={sym}&expiration={e}&greeks=true", h)
+        for o in (ch.get("options") or {}).get("option") or []:
+            g = o.get("greeks") or {}
+            opts.append({"option": o["symbol"], "open_interest": o.get("open_interest") or 0, "iv": g.get("mid_iv") or 0})
+    return {"data": {"current_price": q.get("last"), "high": q.get("high"), "low": q.get("low"), "prev_day_close": q.get("prevclose"), "options": opts}}
+
+
 def baja(sym):
+    if TRADIER:
+        return baja_tradier(sym)
     url = f"https://cdn.cboe.com/api/global/delayed_quotes/options/{sym}.json"
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (muros nico66fx)", "Accept": "application/json"})
     with urllib.request.urlopen(req, timeout=40) as r:
@@ -114,8 +142,27 @@ def main():
     estado = {"hora": ahora.strftime("%Y-%m-%dT%H:%MZ"), "ok": list(res), "errores": errores}
     json.dump(estado, open(os.path.join(AQUI, "estado.json"), "w"), ensure_ascii=False, indent=1)
     if not res:
-        print("sin datos", file=sys.stderr)
+        print("sin datos de opciones", file=sys.stderr)
+        try:
+            prev["velas"] = _get(LITE)["state"].get("candles", [])[-160:]
+            json.dump(prev, open(SALIDA, "w"), ensure_ascii=False, indent=1)
+        except Exception as e:
+            errores["NAS100"] = str(e)[:300]
+        json.dump(dict(estado, errores=errores), open(os.path.join(AQUI, "estado.json"), "w"), ensure_ascii=False, indent=1)
         return
+    # velas del NAS100 del panel RAW NASDAQ LIVE (para el gráfico) y relación con QQQ
+    velas, ratio = prev.get("velas", []), prev.get("ratio_nas100")
+    try:
+        st = _get(LITE)["state"]
+        velas = st.get("candles", [])[-160:]
+        if velas and "QQQ" in res and res["QQQ"]["precio"]:
+            ratio = round(velas[-1][4] / res["QQQ"]["precio"], 4)
+    except Exception as e:
+        errores["NAS100"] = f"{type(e).__name__}: {e}"[:300]
+    if ratio and "QQQ" in res:
+        q0 = res["QQQ"]; cv = lambda v: None if v is None else round(v * ratio, 1)
+        res["NAS100"] = dict(q0, precio=velas[-1][4] if velas else cv(q0["precio"]), muro=cv(q0["muro"]), suelo=cv(q0["suelo"]), cambio=cv(q0["cambio"]),
+                             secundarios=[cv(k) for k in q0["secundarios"]], perfil=[[cv(k), v] for k, v in q0["perfil"]], maximo=None, minimo=None)
     fecha = hoy.isoformat()
     tarde = ahora.hour >= 20  # pasada sesión de NY (cierre 21:00 UTC)
     hist = [h for h in prev.get("historial", []) if h.get("fecha") != fecha]
@@ -127,9 +174,9 @@ def main():
     hist.append(entrada)
     hist = sorted(hist, key=lambda h: h["fecha"])[-60:]
     if not tarde or viejo is None:
-        salida = {"actualizado": ahora.strftime("%Y-%m-%dT%H:%MZ"), "fecha": fecha, "datos": res, "historial": hist}
+        salida = {"actualizado": ahora.strftime("%Y-%m-%dT%H:%MZ"), "fecha": fecha, "datos": res, "historial": hist, "velas": velas, "ratio_nas100": ratio}
     else:  # por la tarde solo se apunta cómo acabó el día; los niveles del día no se tocan
-        salida = dict(prev, historial=hist, cierre_actualizado=ahora.strftime("%Y-%m-%dT%H:%MZ"))
+        salida = dict(prev, historial=hist, velas=velas, cierre_actualizado=ahora.strftime("%Y-%m-%dT%H:%MZ"))
     n = lambda v: "" if v is None else f"{v:g}"
     linea = f"CW={n(q['muro'])};PW={n(q['suelo'])};FLIP={n(q['cambio'])};G=" + ",".join(n(k) for k in q["secundarios"])
     salida["linea_tradingview"] = salida.get("linea_tradingview") if tarde and viejo else linea

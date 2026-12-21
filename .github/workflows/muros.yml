@@ -18,6 +18,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: python3 muros/calc.py
+        env:
+          TRADIER_TOKEN: ${{ secrets.TRADIER_TOKEN }}
       - name: Guardar
         run: |
           git config user.name "muros-bot"
