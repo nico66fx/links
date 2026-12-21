@@ -104,15 +104,18 @@ def main():
         prev = json.load(open(SALIDA))
     except Exception:
         prev = {"historial": []}
-    res = {}
+    res, errores = {}, {}
     for nombre, sym in FUENTES.items():
         try:
             res[nombre] = calcula(baja(sym), hoy)
         except Exception as e:
+            errores[nombre] = f"{type(e).__name__}: {e}"[:300]
             print(f"{nombre}: error {e}", file=sys.stderr)
+    estado = {"hora": ahora.strftime("%Y-%m-%dT%H:%MZ"), "ok": list(res), "errores": errores}
+    json.dump(estado, open(os.path.join(AQUI, "estado.json"), "w"), ensure_ascii=False, indent=1)
     if not res:
         print("sin datos", file=sys.stderr)
-        sys.exit(1)
+        return
     fecha = hoy.isoformat()
     tarde = ahora.hour >= 20  # pasada sesión de NY (cierre 21:00 UTC)
     hist = [h for h in prev.get("historial", []) if h.get("fecha") != fecha]
