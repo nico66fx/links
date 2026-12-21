@@ -15,7 +15,7 @@ verTab  = input.bool(true, "Ver el panel")
 cMuro   = input.color(#FFD60A, "Muro de arriba")
 cSuelo  = input.color(#3CF28C, "Suelo")
 cFlip   = input.color(#9AA0A6, "Cambio de régimen")
-cSec    = input.color(color.new(#FFFFFF, 55), "Muros secundarios")
+cSec    = input.color(color.new(#787B86, 20), "Muros secundarios")
 
 // ───── Conversión al símbolo del gráfico ─────
 // Relación con el cierre de AYER de los dos símbolos (estable durante todo el día)
@@ -87,7 +87,7 @@ if barstate.islast
 // ───── Panel ─────
 var table tb = table.new(position.top_right, 2, 4, bgcolor = color.new(#080A0E, 8), border_width = 0)
 if verTab and barstate.islast
-    regimen = na(flipC) ? "—" : close >= flipC ? "tranquilo (se frena en los muros)" : "nervioso (rompe con fuerza)"
+    regimen = na(flipC) ? "—" : close >= flipC ? "tranquilo (se mueve menos)" : "nervioso (se mueve más)"
     table.cell(tb, 0, 0, "MUROS DEL NASDAQ", text_color = cMuro, text_size = size.normal)
     table.cell(tb, 1, 0, fecha, text_color = color.gray, text_size = size.small)
     table.cell(tb, 0, 1, "Muro de arriba", text_color = color.white, text_size = size.small)
