@@ -1,8 +1,7 @@
 {
- "hora": "2026-12-21T10:22Z",
+ "hora": "2026-12-21T10:25Z",
  "ok": [],
  "errores": {
-  "QQQ": "HTTPError: HTTP Error 403: Forbidden",
-  "NDX": "HTTPError: HTTP Error 403: Forbidden"
+  "QQQ": "HTTPError: HTTP Error 403: Forbidden"
  }
 }
