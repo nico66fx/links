@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Muros del Nasdaq · LIVE · nico66fx</title>
-<meta name="description" content="Dónde se puede frenar hoy el Nasdaq: los precios con más contratos de opciones abiertos, calculados cada día de mercado. Gratis, con indicador para TradingView.">
-<meta property="og:title" content="Muros del Nasdaq hoy · gratis">
-<meta property="og:description" content="El mapa de dónde se puede frenar el Nasdaq hoy. Se actualiza solo cada día de mercado.">
+<title>Nasdaq hoy · tranquilo o nervioso</title>
+<meta name="description" content="Si hoy el Nasdaq va a estar tranquilo o nervioso según cómo están cubiertos los que venden opciones. Medido con 160 días de 2026. Gratis.">
+<meta property="og:title" content="¿Hoy el Nasdaq va tranquilo o nervioso? · gratis">
+<meta property="og:description" content="Los días tranquilos el Nasdaq se movió un 29 % menos en 2026. Se actualiza solo cada día de mercado.">
 <meta property="og:url" content="https://nico66fx.com/muros/">
 <meta property="og:image" content="https://nico66fx.com/assets/profile.jpg">
 <meta name="theme-color" content="#05070c">
 <link rel="icon" type="image/svg+xml" href="../tools/favicon.svg">
-<link rel="stylesheet" href="app.css?v=2">
+<link rel="stylesheet" href="app.css?v=3">
 <script src="https://unpkg.com/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js"></script>
 </head>
 <body data-reg="tranquilo">
@@ -26,20 +26,24 @@
    <div class="eyebrow" id="fecha">—</div>
    <span class="pill buy" id="rg"><span class="dot"></span><span id="rgt">—</span></span>
    <div class="big" id="cw">—</div>
-   <p class="sub">Muro de arriba en el <b>NAS100</b>. Ahí el precio suele frenarse.</p>
+   <p class="sub" id="movtxt">Lo que suele moverse el <b>NAS100</b> en un día así.</p>
    <div class="kv">
-    <div><span>Suelo</span><b class="pos" id="pw">—</b></div>
+    <div><span>Muro arriba</span><b id="mu">—</b></div>
+    <div><span>Suelo abajo</span><b class="pos" id="pw">—</b></div>
+   </div>
+   <div class="kv" style="margin-top:8px">
     <div><span>Cambio de régimen</span><b id="fl">—</b></div>
+    <div><span>Día opuesto</span><b id="op">—</b></div>
    </div>
    <div class="lockline">🧮 <span id="qqq">—</span></div>
   </section>
 
   <section class="card flow" aria-label="Cómo usarlo">
-   <div class="fstep on"><i>1</i><div><b>15:25</b><span>Mira los muros antes de abrir</span></div></div>
+   <div class="fstep on"><i>1</i><div><b>15:25</b><span>Mira si hoy toca tranquilo o nervioso</span></div></div>
    <div class="fline"></div>
-   <div class="fstep"><i>2</i><div><b>Muro</b><span>Con mercado tranquilo, suele frenar</span></div></div>
+   <div class="fstep"><i>2</i><div><b>Tranquilo</b><span>Movimientos más cortos, objetivos realistas</span></div></div>
    <div class="fline"></div>
-   <div class="fstep"><i>3</i><div><b>Cambio</b><span>Si lo pierde, el precio acelera</span></div></div>
+   <div class="fstep"><i>3</i><div><b>Nervioso</b><span>El precio corre más: ojo con el riesgo</span></div></div>
   </section>
 
   <section class="card locked">
@@ -81,19 +85,20 @@
   <div class="eyebrow">Qué es esto</div>
   <ol class="que">
    <li data-n="1"><span>Los grandes que <b>venden opciones</b> del Nasdaq están obligados a cubrirse comprando o vendiendo cuando el precio se mueve.</span></li>
-   <li data-n="2"><span>Donde acumulan <b>más contratos</b>, esas compras y ventas son enormes: ahí el precio suele frenarse. Son los muros.</span></li>
-   <li data-n="3"><span>No te dice hacia dónde va. Te dice <b>dónde se va a pelear</b>.</span></li>
+   <li data-n="2"><span>Si están bien cubiertos, sus compras y ventas <b>frenan el movimiento</b>: día tranquilo. Si no, lo empujan: día nervioso.</span></li>
+   <li data-n="3"><span>No te dice hacia dónde va. Te dice <b>cuánto se suele mover</b>. Lo hemos medido día a día en 2026.</span></li>
   </ol>
   <a class="btn" href="https://telegram.dog/cfcommfree">✈️ Recíbelo cada mañana en Telegram</a>
  </section>
 
  <section class="card hist-card">
-  <div class="card-h"><h2>¿Se frenó en los muros?</h2><span class="muted" id="hSum">desde el 21 de diciembre</span></div>
-  <div class="stats"><div><span>Días medidos</span><b id="stN">0</b></div><div><span>Se frenó</span><b id="stW" class="pos">—</b></div><div><span>Lo rompió</span><b id="stL" class="neg">—</b></div></div>
-  <div class="table-wrap"><table class="hist"><thead><tr><th>Día</th><th>Muro</th><th>Máximo</th><th class="r">Resultado</th></tr></thead><tbody id="hist"><tr><td colspan="4" class="muted">El primer día cerrado aparece esta noche</td></tr></tbody></table></div>
+  <div class="card-h"><h2>Lo que hizo en 2026</h2><span class="muted" id="hSum">—</span></div>
+  <div class="stats"><div><span>Días medidos</span><b id="stN">—</b></div><div><span>Tranquilo · se movió</span><b id="stW" class="pos">—</b></div><div><span>Nervioso · se movió</span><b id="stL" class="neg">—</b></div></div>
+  <p class="muted" style="margin:4px 0 12px;font-size:13px">Movimiento del día = del mínimo al máximo. Contratos abiertos reales de cada mañana (OPRA). Los muros sueltos no frenaron el precio más que una línea al azar; lo que sí se nota es el régimen.</p>
+  <div class="table-wrap"><table class="hist"><thead><tr><th>Día</th><th>Régimen</th><th class="r">Se movió</th></tr></thead><tbody id="hist"><tr><td colspan="3" class="muted">Cargando…</td></tr></tbody></table></div>
  </section>
 </main>
-<p class="foot">Estimación con la cadena pública de opciones de QQQ y un modelo estándar; los niveles se pasan al NAS100 con la relación entre los dos. Los muros son zonas probables, no garantías. Contenido educativo: no es una recomendación de inversión. <a href="../pro/divulgacion-de-riesgo.html">Divulgación de riesgo</a> · <a href="https://www.skool.com/nico66fx-lite-9298">Comunidad LITE gratis</a></p>
+<p class="foot">Estimación con la cadena pública de opciones de QQQ y un modelo estándar; los niveles se pasan al NAS100 con la relación entre los dos. Medición de 2026 con datos OPRA del 1/5 al 18/12. Resultados pasados no garantizan los futuros. Contenido educativo: no es una recomendación de inversión. <a href="../pro/divulgacion-de-riesgo.html">Divulgación de riesgo</a> · <a href="https://www.skool.com/nico66fx-lite-9298">Comunidad LITE gratis</a></p>
 <script>
 let D=null;const $=id=>document.getElementById(id);
 const f=(v,d)=>v==null?'—':Number(v).toLocaleString('es-ES',{minimumFractionDigits:d??(v>2000?0:2),maximumFractionDigits:d??(v>2000?0:2)});
@@ -101,7 +106,9 @@ function hace(iso){const t=new Date(iso.replace('Z',':00Z'));const m=Math.round(
 function pinta(){const n=D.datos.NAS100,q=D.datos.QQQ,x=n||q;if(!x)return;
  const d=new Date(D.fecha+'T12:00:00');$('fecha').textContent=d.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});
  const tr=x.regimen==='tranquilo';document.body.dataset.reg=x.regimen;$('rg').className='pill '+(tr?'buy':'sell');$('rgt').textContent=tr?'Mercado tranquilo':'Mercado nervioso';
- $('cw').textContent=f(x.muro);$('pw').textContent=f(x.suelo);$('fl').textContent=f(x.cambio);
+ $('mu').textContent=f(x.muro);$('pw').textContent=f(x.suelo);$('fl').textContent=f(x.cambio);
+ const B=window.BT;if(B){const k=tr?'tranquilo':'nervioso',o=tr?'nervioso':'tranquilo',pts=p=>'≈ '+f(x.precio*B[p].mov/100,0)+' pts';
+  $('cw').textContent=pts(k);$('op').textContent=pts(o);$('movtxt').innerHTML='Lo que se movió de media el <b>NAS100</b> en los días '+k+'s de 2026 ('+B[k].mov.toLocaleString('es-ES')+' %).';}
  if(q)$('qqq').innerHTML=`En QQQ · muro <b>${f(q.muro,0)}</b> · suelo <b>${f(q.suelo,0)}</b> · cambio <b>${f(q.cambio,1)}</b>`;
  $('linea').textContent=D.linea_tradingview||'—';grafico(x);perfil(x);historial();}
 function grafico(x){const el=$('chart');const v=D.velas||[];if(!window.LightweightCharts||!v.length){el.innerHTML='<p class="muted" style="padding:20px">El gráfico aparece en la próxima actualización.</p>';return}
@@ -121,13 +128,13 @@ function perfil(x){const sv=$('svg');const W=600,H=340,pad=96;const lo=x.precio*
  const lab=(k,t,c)=>k==null?'':`<line x1="${pad}" x2="${W-8}" y1="${y(k)}" y2="${y(k)}" stroke="${c}" stroke-dasharray="5 4" opacity=".7"/><text x="${pad-8}" y="${y(k)+6}" fill="${c}" text-anchor="end" font-size="17" font-weight="800" font-family="-apple-system,Inter,sans-serif">${f(k)}</text><text x="${W-10}" y="${y(k)-7}" fill="${c}" text-anchor="end" font-size="14" font-weight="800" font-family="-apple-system,Inter,sans-serif">${t}</text>`;
  o+=lab(x.muro,'MURO','#ffd60a')+lab(x.suelo,'SUELO','#30e07a')+lab(x.cambio,'cambio','#9aa0a6');
  o+=`<line x1="${pad}" x2="${W-8}" y1="${y(x.precio)}" y2="${y(x.precio)}" stroke="#fff" stroke-width="2"/><text x="${pad-8}" y="${y(x.precio)+6}" fill="#fff" text-anchor="end" font-size="17" font-weight="800" font-family="-apple-system,Inter,sans-serif">${f(x.precio)}</text>`;sv.innerHTML=o;}
-function historial(){const h=(D.historial||[]).filter(r=>r.maximo!=null);if(!h.length)return;const r0=D.ratio_nas100||1;let w=0,l=0;
- $('hist').innerHTML=h.slice().reverse().slice(0,20).map(r=>{let e='No llegó',c='nl';if(r.muro!=null&&r.maximo>=r.muro*0.998){if(r.cierre!=null&&r.cierre<r.muro){e='Se frenó';c='buy';w++}else{e='Lo rompió';c='sell';l++}}
-  const d=new Date(r.fecha+'T12:00:00').toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'});
-  return `<tr><td>${d}</td><td>${f(r.muro*r0)}</td><td>${f(r.maximo*r0)}</td><td class="r"><span class="tag ${c}">${e}</span></td></tr>`}).join('');
- $('stN').textContent=h.length;$('stW').textContent=w;$('stL').textContent=l;}
+function historial(){const B=window.BT;if(!B)return;const fm=v=>v.toLocaleString('es-ES',{minimumFractionDigits:2})+' %';
+ $('stN').textContent=B.dias;$('stW').textContent=fm(B.tranquilo.mov);$('stL').textContent=fm(B.nervioso.mov);
+ $('hSum').textContent=B.tranquilo.n+' tranquilos · '+B.nervioso.n+' nerviosos';
+ $('hist').innerHTML=B.dias_lista.slice().reverse().slice(0,15).map(r=>{const d=new Date(r.f+'T12:00:00').toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'});
+  return `<tr><td>${d}</td><td><span class="tag ${r.t?'buy':'sell'}">${r.t?'Tranquilo':'Nervioso'}</span></td><td class="r">${fm(r.m)}</td></tr>`}).join('');}
 $('copiar').onclick=async()=>{const t=$('linea').textContent;try{await navigator.clipboard.writeText(t);$('copiar').textContent='¡Copiada!'}catch(e){const r=document.createRange();r.selectNodeContents($('linea'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('copiar').textContent='Selecciónala y cópiala'}setTimeout(()=>$('copiar').textContent='Copiar la línea',2200)};
-fetch('data.json?'+Date.now()).then(r=>r.json()).then(j=>{D=j;$('upd').textContent=hace(j.actualizado);pinta()}).catch(()=>{$('upd').textContent='Sin datos ahora mismo'});
+Promise.all([fetch('data.json?'+Date.now()).then(r=>r.json()),fetch('backtest.json').then(r=>r.json()).catch(()=>null)]).then(([j,b])=>{window.BT=b;D=j;$('upd').textContent=hace(j.actualizado);pinta()}).catch(()=>{$('upd').textContent='Sin datos ahora mismo'});
 </script>
 </body>
 </html>
