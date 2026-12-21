@@ -11,179 +11,122 @@
 <meta property="og:image" content="https://nico66fx.com/assets/profile.jpg">
 <meta name="theme-color" content="#05070c">
 <link rel="icon" type="image/svg+xml" href="../tools/favicon.svg">
+<link rel="stylesheet" href="app.css?v=2">
 <script src="https://unpkg.com/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js"></script>
-<style>
-:root{--bg:#05070c;--card:#0e1118;--card2:#141925;--ink:#f5f5f7;--ink2:#8e93a3;--line:rgba(255,255,255,.07);--blue:#2f8cff;--green:#30e07a;--red:#ff4d5e;--amber:#ffb020;--yellow:#ffd60a;--r:22px;
- font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,"Segoe UI",Roboto,system-ui,sans-serif;color-scheme:dark}
-*{box-sizing:border-box}html,body{margin:0}
-body{background:var(--bg);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace}
-/* barra */
-.bar{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px));background:rgba(5,7,12,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:10px;min-width:0}
-.dot{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);flex:none;animation:p 1.6s infinite}@keyframes p{50%{opacity:.35}}
-.brand b{font-weight:800;font-size:15px;letter-spacing:-.01em;white-space:nowrap}
-.brand b i{font-style:normal;color:var(--blue)}
-.tag{font-size:10px;font-weight:800;background:var(--yellow);color:#111;border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:2px}
-.brand small{display:block;color:var(--ink2);font-size:11px;margin-top:1px}
-.acts{display:flex;gap:8px;flex:none}
-.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:9px 14px;font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap}
-.pill.blue{background:var(--blue);color:#fff;box-shadow:0 0 24px rgba(47,140,255,.45)}
-.pill.dark{background:var(--card2);color:var(--ink);border:1px solid var(--line)}
-/* rejilla */
-.wrap{max-width:1180px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px));display:grid;grid-template-columns:380px minmax(0,1fr);gap:16px;align-items:start}
-.col{display:flex;flex-direction:column;gap:14px;min-width:0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;min-width:0}
-.eyebrow{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
-.k{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
-.glow{border:1.5px solid rgba(48,224,122,.55);box-shadow:0 0 0 1px rgba(48,224,122,.08),0 0 40px rgba(48,224,122,.14);background:linear-gradient(180deg,rgba(48,224,122,.06),transparent 55%),var(--card)}
-.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:8px;padding:4px 10px;margin:8px 0 6px}
-.chip.ok{background:rgba(47,140,255,.16);color:#7db8ff}.chip.ko{background:rgba(255,77,94,.16);color:#ff8a96}
-.big{font-size:clamp(44px,10vw,56px);font-weight:900;letter-spacing:-.03em;line-height:1;color:var(--yellow);text-shadow:0 0 30px rgba(255,214,10,.35);margin:6px 0 4px}
-.sub{color:var(--ink2);font-size:14px;margin:0 0 14px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.mini{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-width:0}
-.mini .v{font-size:22px;font-weight:800;margin-top:2px}
-.v.g{color:var(--green)}.v.y{color:var(--yellow)}.v.n{color:var(--ink)}
-.note{color:var(--ink2);font-size:13px;margin:12px 0 0}
-/* pasos */
-.pasos{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:start;text-align:center;gap:4px}
-.pasos .n{width:28px;height:28px;border-radius:50%;margin:0 auto 6px;background:var(--card2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:var(--ink2)}
-.pasos .n.on{background:var(--green);color:#04130a;border-color:var(--green)}
-.pasos b{display:block;font-size:15px}.pasos span{font-size:11px;color:var(--ink2);line-height:1.3;display:block}
-.pasos hr{border:0;border-top:1px dashed rgba(255,255,255,.18);width:22px;margin-top:14px}
-/* gráfico */
-.chartcard{padding:12px 12px 8px}
-.chead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:2px 4px 10px}
-.chead b{font-size:15px}.chead small{color:var(--ink2);font-size:12px;margin-left:6px}
-.leg{display:flex;gap:12px;font-size:11px;color:var(--ink2);flex-wrap:wrap}
-.leg span::before{content:"";display:inline-block;width:12px;height:3px;border-radius:2px;background:var(--c);vertical-align:3px;margin-right:5px}
-#chart{height:520px;width:100%}
-.perfil svg{display:block;width:100%;height:auto}
-/* tv y promo */
-.linea{font-size:12.5px;color:var(--yellow);background:#070a10;border:1px dashed rgba(255,214,10,.35);border-radius:12px;padding:11px;word-break:break-all;margin:10px 0;user-select:all}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:14px;padding:14px;font-weight:800;font-size:15px;text-decoration:none;cursor:pointer;margin-top:10px;font-family:inherit}
-.btn.blue{background:var(--blue);color:#fff;box-shadow:0 10px 30px -10px rgba(47,140,255,.8)}
-.btn.y{background:var(--yellow);color:#111}
-.btn.ghost{background:var(--card2);color:var(--ink);border:1px solid var(--line)}
-.lock{text-align:center;padding:22px 16px}
-.lock .ic{width:54px;height:54px;border-radius:16px;margin:0 auto 12px;background:var(--card2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:24px}
-.lock h3{margin:0 0 6px;font-size:19px;letter-spacing:-.01em}.lock p{margin:0;color:var(--ink2);font-size:14px;line-height:1.45}
-.que{margin:8px 0 0;padding:0;list-style:none}
-.que li{display:flex;gap:10px;font-size:14px;line-height:1.45;color:var(--ink2);padding:6px 0}.que li b{color:var(--ink)}
-.que li::before{content:attr(data-n);flex:none;width:22px;height:22px;border-radius:7px;background:rgba(48,224,122,.14);color:var(--green);font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{padding:9px 6px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
-th:first-child,td:first-child{text-align:left}th{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);font-weight:700}
-td.ok{color:var(--green);font-weight:800}td.ko{color:var(--red);font-weight:800}td.nl{color:var(--ink2)}
-.tw{overflow-x:auto}
-.foot{grid-column:1/-1;color:var(--ink2);font-size:12px;line-height:1.55;text-align:center;margin-top:8px}
-@media (max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}#chart{height:380px}.acts .dark{display:none}}
-</style>
 </head>
-<body>
-<div class="bar">
- <div class="brand"><span class="dot"></span><div><b>MUROS DEL NASDAQ <i>LIVE</i><span class="tag">GRATIS</span></b><small id="upd">cargando…</small></div></div>
- <div class="acts"><a class="pill dark" href="https://telegram.dog/cfcommfree">Telegram</a><a class="pill blue" href="https://nico66fx.com/pro/">⚡ Comunidad PRO</a></div>
-</div>
-<main class="wrap">
- <div class="col">
-  <section class="card glow">
-   <div class="k" id="fecha">—</div>
-   <span class="chip ok" id="rg">—</span>
+<body data-reg="tranquilo">
+<div class="aura" aria-hidden="true"></div>
+<header class="top">
+ <div class="top-l"><span class="live"></span><div><div class="top-title">MUROS DEL NASDAQ <span class="lv">LIVE</span><span class="tag-lite">GRATIS</span></div><div class="top-sub" id="upd">cargando…</div></div></div>
+ <div class="top-r"><a class="ghost tg" href="https://telegram.dog/cfcommfree">✈️ Telegram</a><a class="ghost pro-btn" href="https://nico66fx.com/pro/">⚡ <span class="long">Robot del Nasdaq · </span>PRO</a></div>
+</header>
+<main class="grid">
+ <div class="col-l">
+  <section class="card status">
+   <div class="eyebrow" id="fecha">—</div>
+   <span class="pill buy" id="rg"><span class="dot"></span><span id="rgt">—</span></span>
    <div class="big" id="cw">—</div>
-   <p class="sub">Muro de arriba en el NAS100 · ahí suele frenarse</p>
-   <div class="two">
-    <div class="mini"><div class="k">Suelo</div><div class="v g" id="pw">—</div></div>
-    <div class="mini"><div class="k">Cambio de régimen</div><div class="v n" id="fl">—</div></div>
+   <p class="sub">Muro de arriba en el <b>NAS100</b>. Ahí el precio suele frenarse.</p>
+   <div class="kv">
+    <div><span>Suelo</span><b class="pos" id="pw">—</b></div>
+    <div><span>Cambio de régimen</span><b id="fl">—</b></div>
    </div>
-   <p class="note" id="qqq">—</p>
+   <div class="lockline">🧮 <span id="qqq">—</span></div>
   </section>
 
-  <section class="card">
-   <div class="eyebrow" style="margin-bottom:12px">Cómo usarlo</div>
-   <div class="pasos">
-    <div><div class="n on">1</div><b>15:25</b><span>Mira los muros antes de abrir</span></div><hr>
-    <div><div class="n">2</div><b>Muro</b><span>Si llega con mercado tranquilo, espera que frene</span></div><hr>
-    <div><div class="n">3</div><b>Cambio</b><span>Si cae por debajo, el precio acelera</span></div>
+  <section class="card flow" aria-label="Cómo usarlo">
+   <div class="fstep on"><i>1</i><div><b>15:25</b><span>Mira los muros antes de abrir</span></div></div>
+   <div class="fline"></div>
+   <div class="fstep"><i>2</i><div><b>Muro</b><span>Con mercado tranquilo, suele frenar</span></div></div>
+   <div class="fline"></div>
+   <div class="fstep"><i>3</i><div><b>Cambio</b><span>Si lo pierde, el precio acelera</span></div></div>
+  </section>
+
+  <section class="card locked">
+   <div class="lock-blur" aria-hidden="true">
+    <div class="steps"><div class="step done">15:30</div><div class="step on">Entrada</div><div class="step">Trailing</div></div>
+    <div class="pts"><div><span>Dirección</span><b>Compra</b></div><div><span>Entrada</span><b>00.000,0</b></div><div><span>Stop</span><b>00,0 pts</b></div><div><span>Resultado</span><b>+000 pts</b></div></div>
    </div>
-  </section>
-
-  <section class="card">
-   <div class="eyebrow">Qué es esto</div>
-   <ol class="que">
-    <li data-n="1"><span>Los grandes que <b>venden opciones</b> del Nasdaq están obligados a cubrirse comprando o vendiendo cuando el precio se mueve.</span></li>
-    <li data-n="2"><span>Donde acumulan <b>más contratos</b>, esas compras y ventas son enormes: ahí el precio suele frenarse. Son los muros.</span></li>
-    <li data-n="3"><span>No te dice hacia dónde va. Te dice <b>dónde se va a pelear</b>.</span></li>
-   </ol>
-  </section>
-
-  <section class="card">
-   <div class="eyebrow">Píntalo en TradingView · gratis</div>
-   <div class="linea mono" id="linea">—</div>
-   <button class="btn ghost" id="copiar">Copiar la línea de hoy</button>
-   <a class="btn y" href="muros_nasdaq_nico66fx.pine" download>Descargar el indicador</a>
+   <div class="lock-over">
+    <div class="lock-ico">🔒</div>
+    <b>¿Y quién opera la apertura por ti?</b>
+    <p>RAW NASDAQ decide a las 15:30 y opera solo en MetaTrader 5, en directo desde octubre. Está dentro de nico66fx PRO.</p>
+    <a class="btn yellow" href="https://nico66fx.com/pro/">Ver nico66fx PRO</a>
+   </div>
   </section>
  </div>
 
- <div class="col">
-  <section class="card chartcard">
-   <div class="chead"><div><b>Nasdaq hoy</b><small>NAS100 · 5 min</small></div>
-    <div class="leg"><span style="--c:var(--yellow)">Muro</span><span style="--c:var(--green)">Suelo</span><span style="--c:#9aa0a6">Cambio</span></div></div>
-   <div id="chart"></div>
+ <div class="col-r">
+  <section class="card chart-card">
+   <div class="card-h"><h2>Nasdaq hoy <span class="muted">NAS100 · 5 min</span></h2>
+    <div class="legend"><span><i class="lg muro"></i>Muro</span><span><i class="lg suelo"></i>Suelo</span><span><i class="lg cambio"></i>Cambio</span></div></div>
+   <div id="chart" class="chart"></div>
   </section>
-
-  <section class="card perfil">
-   <div class="chead" style="padding-bottom:4px"><div><b>Dónde están los contratos</b><small>por precio</small></div>
-    <div class="leg"><span style="--c:var(--green)">frena</span><span style="--c:var(--red)">acelera</span></div></div>
-   <svg id="svg" viewBox="0 0 600 360" role="img" aria-label="Contratos por precio"></svg>
-  </section>
-
-  <section class="card lock">
-   <div class="ic">🔒</div>
-   <h3>¿Y quién opera la apertura por ti?</h3>
-   <p>En nico66fx PRO tienes RAW NASDAQ, el robot que decide a las 15:30 y opera solo en MetaTrader 5, en directo desde octubre.</p>
-   <a class="btn blue" href="https://nico66fx.com/pro/">Entrar en nico66fx PRO</a>
-   <a class="btn ghost" href="https://www.skool.com/nico66fx-lite-9298">Empezar gratis en la LITE</a>
-  </section>
-
-  <section class="card">
-   <div class="eyebrow">¿Se frenó en los muros?</div>
-   <p class="note" style="margin:6px 0 10px">Cada día se apuntan los muros antes de abrir y lo que hizo el precio al cierre. Aciertos y fallos.</p>
-   <div class="tw"><table><thead><tr><th>Día</th><th>Muro</th><th>Suelo</th><th>Máx</th><th>Mín</th><th>Resultado</th></tr></thead><tbody id="hist"><tr><td colspan="6" class="nl">Aún sin días cerrados</td></tr></tbody></table></div>
+  <section class="card perfil-card perfil">
+   <div class="card-h"><h2>Dónde están los contratos <span class="muted">por precio</span></h2>
+    <div class="legend"><span><i class="lg suelo"></i>Frena</span><span><i class="lg" style="background:var(--red);box-shadow:0 0 8px var(--red)"></i>Acelera</span></div></div>
+   <svg id="svg" viewBox="0 0 600 340" role="img" aria-label="Contratos por precio"></svg>
   </section>
  </div>
- <p class="foot">Estimación con datos públicos de opciones de QQQ (retraso de 15 min) y un modelo estándar; los niveles se pasan al NAS100 con la relación entre los dos. Los muros son zonas probables, no garantías. Contenido educativo: no es una recomendación de inversión. <a href="../pro/divulgacion-de-riesgo.html">Divulgación de riesgo</a></p>
+
+ <section class="card cta-lite">
+  <div class="cta-ico">📈</div>
+  <h2>Píntalo en TradingView gratis</h2>
+  <p>Añade el indicador, pega la línea de hoy y te dibuja los muros en NQ, MNQ, NAS100 o QQQ.</p>
+  <div class="linea" id="linea">—</div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost2" id="copiar">Copiar la línea</button><a class="btn yellow" href="muros_nasdaq_nico66fx.pine" download>Descargar el indicador</a></div>
+ </section>
+
+ <section class="card que-card">
+  <div class="eyebrow">Qué es esto</div>
+  <ol class="que">
+   <li data-n="1"><span>Los grandes que <b>venden opciones</b> del Nasdaq están obligados a cubrirse comprando o vendiendo cuando el precio se mueve.</span></li>
+   <li data-n="2"><span>Donde acumulan <b>más contratos</b>, esas compras y ventas son enormes: ahí el precio suele frenarse. Son los muros.</span></li>
+   <li data-n="3"><span>No te dice hacia dónde va. Te dice <b>dónde se va a pelear</b>.</span></li>
+  </ol>
+  <a class="btn" href="https://telegram.dog/cfcommfree">✈️ Recíbelo cada mañana en Telegram</a>
+ </section>
+
+ <section class="card hist-card">
+  <div class="card-h"><h2>¿Se frenó en los muros?</h2><span class="muted" id="hSum">desde el 21 de diciembre</span></div>
+  <div class="stats"><div><span>Días medidos</span><b id="stN">0</b></div><div><span>Se frenó</span><b id="stW" class="pos">—</b></div><div><span>Lo rompió</span><b id="stL" class="neg">—</b></div></div>
+  <div class="table-wrap"><table class="hist"><thead><tr><th>Día</th><th>Muro</th><th>Máximo</th><th class="r">Resultado</th></tr></thead><tbody id="hist"><tr><td colspan="4" class="muted">El primer día cerrado aparece esta noche</td></tr></tbody></table></div>
+ </section>
 </main>
+<p class="foot">Estimación con la cadena pública de opciones de QQQ y un modelo estándar; los niveles se pasan al NAS100 con la relación entre los dos. Los muros son zonas probables, no garantías. Contenido educativo: no es una recomendación de inversión. <a href="../pro/divulgacion-de-riesgo.html">Divulgación de riesgo</a> · <a href="https://www.skool.com/nico66fx-lite-9298">Comunidad LITE gratis</a></p>
 <script>
 let D=null;const $=id=>document.getElementById(id);
-const f=v=>v==null?'—':Number(v).toLocaleString('es-ES',{maximumFractionDigits:v>2000?0:2});
-function hace(iso){const m=Math.round((Date.now()-new Date(iso.replace('Z',':00Z')))/60000);return m<60?`Actualizado hace ${m} min`:m<1440?`Actualizado hace ${Math.round(m/60)} h`:'Actualizado el '+new Date(iso.replace('Z',':00Z')).toLocaleDateString('es-ES')}
+const f=(v,d)=>v==null?'—':Number(v).toLocaleString('es-ES',{minimumFractionDigits:d??(v>2000?0:2),maximumFractionDigits:d??(v>2000?0:2)});
+function hace(iso){const t=new Date(iso.replace('Z',':00Z'));const m=Math.round((Date.now()-t)/60000);return m<60?`Actualizado hace ${m} min`:m<1440?`Actualizado hace ${Math.round(m/60)} h`:'Actualizado el '+t.toLocaleDateString('es-ES')}
 function pinta(){const n=D.datos.NAS100,q=D.datos.QQQ,x=n||q;if(!x)return;
- const d=new Date(D.fecha+'T12:00:00');$('fecha').textContent=d.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'}).toUpperCase();
- const tr=x.regimen==='tranquilo';$('rg').textContent=tr?'Mercado tranquilo':'Mercado nervioso';$('rg').className='chip '+(tr?'ok':'ko');
+ const d=new Date(D.fecha+'T12:00:00');$('fecha').textContent=d.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});
+ const tr=x.regimen==='tranquilo';document.body.dataset.reg=x.regimen;$('rg').className='pill '+(tr?'buy':'sell');$('rgt').textContent=tr?'Mercado tranquilo':'Mercado nervioso';
  $('cw').textContent=f(x.muro);$('pw').textContent=f(x.suelo);$('fl').textContent=f(x.cambio);
- if(q)$('qqq').textContent=`En QQQ: muro ${f(q.muro)} · suelo ${f(q.suelo)} · cambio ${f(q.cambio)}`;
+ if(q)$('qqq').innerHTML=`En QQQ · muro <b>${f(q.muro,0)}</b> · suelo <b>${f(q.suelo,0)}</b> · cambio <b>${f(q.cambio,1)}</b>`;
  $('linea').textContent=D.linea_tradingview||'—';grafico(x);perfil(x);historial();}
-function grafico(x){const el=$('chart');const v=D.velas||[];if(!window.LightweightCharts||!v.length){el.innerHTML='<p class="note" style="padding:20px">El gráfico se carga en la próxima actualización.</p>';return}
- const ch=LightweightCharts.createChart(el,{layout:{background:{color:'transparent'},textColor:'#8e93a3',fontFamily:'-apple-system,Inter,sans-serif'},grid:{vertLines:{color:'rgba(255,255,255,.04)'},horzLines:{color:'rgba(255,255,255,.04)'}},rightPriceScale:{borderColor:'rgba(255,255,255,.07)'},timeScale:{borderColor:'rgba(255,255,255,.07)',timeVisible:true},crosshair:{mode:0},autoSize:true});
+function grafico(x){const el=$('chart');const v=D.velas||[];if(!window.LightweightCharts||!v.length){el.innerHTML='<p class="muted" style="padding:20px">El gráfico aparece en la próxima actualización.</p>';return}
+ const css=k=>getComputedStyle(document.documentElement).getPropertyValue(k).trim();
+ const ch=LightweightCharts.createChart(el,{autoSize:true,layout:{background:{type:'solid',color:'transparent'},textColor:css('--ink2'),fontFamily:getComputedStyle(document.body).fontFamily},
+  grid:{vertLines:{color:css('--line')},horzLines:{color:css('--line')}},rightPriceScale:{borderVisible:false},timeScale:{borderVisible:false,timeVisible:true,secondsVisible:false},
+  localization:{locale:'es-ES',priceFormatter:p=>f(p,2)},crosshair:{mode:1}});
  const s=ch.addCandlestickSeries({upColor:'#30e07a',downColor:'#ff4d5e',borderVisible:false,wickUpColor:'#30e07a',wickDownColor:'#ff4d5e'});
  s.setData(v.map(c=>({time:c[0],open:c[1],high:c[2],low:c[3],close:c[4]})));
  const L=(p,c,t,w,st)=>p!=null&&s.createPriceLine({price:p,color:c,lineWidth:w,lineStyle:st,axisLabelVisible:true,title:t});
- L(x.muro,'#ffd60a','MURO',2,0);L(x.suelo,'#30e07a','SUELO',2,0);L(x.cambio,'#9aa0a6','cambio',1,2);(x.secundarios||[]).forEach(k=>L(k,'rgba(255,255,255,.35)','',1,1));
+ L(x.muro,'#ffd60a','MURO',2,0);L(x.suelo,'#30e07a','SUELO',2,0);L(x.cambio,'#9aa0a6','cambio',1,2);(x.secundarios||[]).forEach(k=>L(k,'rgba(255,255,255,.28)','',1,1));
  ch.timeScale().fitContent();}
-function perfil(x){const sv=$('svg');const W=600,H=360,pad=90;const lo=x.precio*0.965,hi=x.precio*1.035;const pts=(x.perfil||[]).filter(p=>p[0]>=lo&&p[0]<=hi);
- if(!pts.length){sv.innerHTML='';return}const mx=Math.max(...pts.map(p=>Math.abs(p[1])))||1;const y=k=>H-18-(k-lo)/(hi-lo)*(H-36);const cx=pad+(W-pad-16)/2,bw=(W-pad-16)/2;const bh=Math.max(3,Math.min(12,(H-36)/pts.length*.8));
- let o=`<line x1="${cx}" x2="${cx}" y1="10" y2="${H-10}" stroke="rgba(255,255,255,.12)"/>`;
- pts.forEach(([k,v])=>{const w=Math.abs(v)/mx*bw,yy=y(k),hl=k===x.muro||k===x.suelo;o+=`<rect x="${v>=0?cx:cx-w}" y="${yy-bh/2}" width="${w}" height="${bh}" rx="2" fill="${hl?'#ffd60a':v>=0?'#30e07a':'#ff4d5e'}" opacity="${hl?1:.8}"/>`});
- const lab=(k,t,c)=>k==null?'':`<line x1="${pad}" x2="${W-10}" y1="${y(k)}" y2="${y(k)}" stroke="${c}" stroke-dasharray="5 4" opacity=".7"/><text x="${pad-8}" y="${y(k)+6}" fill="${c}" text-anchor="end" font-size="17" font-weight="700">${f(k)}</text><text x="${W-12}" y="${y(k)-7}" fill="${c}" text-anchor="end" font-size="15" font-weight="800">${t}</text>`;
+function perfil(x){const sv=$('svg');const W=600,H=340,pad=96;const lo=x.precio*0.965,hi=x.precio*1.035;const pts=(x.perfil||[]).filter(p=>p[0]>=lo&&p[0]<=hi);
+ if(!pts.length){sv.innerHTML='';return}const mx=Math.max(...pts.map(p=>Math.abs(p[1])))||1;const y=k=>H-16-(k-lo)/(hi-lo)*(H-32);const cx=pad+(W-pad-14)/2,bw=(W-pad-14)/2;const bh=Math.max(3,Math.min(11,(H-32)/pts.length*.8));
+ let o=`<defs><filter id="gl"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><line x1="${cx}" x2="${cx}" y1="8" y2="${H-8}" stroke="rgba(255,255,255,.12)"/>`;
+ pts.forEach(([k,v])=>{const w=Math.abs(v)/mx*bw,yy=y(k),hl=k===x.muro||k===x.suelo;o+=`<rect x="${v>=0?cx:cx-w}" y="${yy-bh/2}" width="${w}" height="${bh}" rx="2" fill="${hl?'#ffd60a':v>=0?'#30e07a':'#ff4d5e'}" opacity="${hl?1:.75}" ${hl?'filter="url(#gl)"':''}/>`});
+ const lab=(k,t,c)=>k==null?'':`<line x1="${pad}" x2="${W-8}" y1="${y(k)}" y2="${y(k)}" stroke="${c}" stroke-dasharray="5 4" opacity=".7"/><text x="${pad-8}" y="${y(k)+6}" fill="${c}" text-anchor="end" font-size="17" font-weight="800" font-family="-apple-system,Inter,sans-serif">${f(k)}</text><text x="${W-10}" y="${y(k)-7}" fill="${c}" text-anchor="end" font-size="14" font-weight="800" font-family="-apple-system,Inter,sans-serif">${t}</text>`;
  o+=lab(x.muro,'MURO','#ffd60a')+lab(x.suelo,'SUELO','#30e07a')+lab(x.cambio,'cambio','#9aa0a6');
- o+=`<line x1="${pad}" x2="${W-10}" y1="${y(x.precio)}" y2="${y(x.precio)}" stroke="#fff" stroke-width="2"/><text x="${pad-8}" y="${y(x.precio)+6}" fill="#fff" text-anchor="end" font-size="17" font-weight="700">${f(x.precio)}</text>`;sv.innerHTML=o;}
-function historial(){const h=(D.historial||[]).filter(r=>r.maximo!=null).slice(-15).reverse();if(!h.length)return;
- $('hist').innerHTML=h.map(r=>{let e='no llegó',c='nl';if(r.muro!=null&&r.maximo>=r.muro*0.998){if(r.cierre!=null&&r.cierre<r.muro){e='se frenó';c='ok'}else{e='lo rompió';c='ko'}}
- return `<tr><td>${r.fecha.slice(8,10)}/${r.fecha.slice(5,7)}</td><td>${f(r.muro)}</td><td>${f(r.suelo)}</td><td>${f(r.maximo)}</td><td>${f(r.minimo)}</td><td class="${c}">${e}</td></tr>`}).join('');}
-$('copiar').onclick=async()=>{const t=$('linea').textContent;try{await navigator.clipboard.writeText(t);$('copiar').textContent='¡Copiada!'}catch(e){const r=document.createRange();r.selectNodeContents($('linea'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('copiar').textContent='Selecciónala y cópiala'}setTimeout(()=>$('copiar').textContent='Copiar la línea de hoy',2200)};
+ o+=`<line x1="${pad}" x2="${W-8}" y1="${y(x.precio)}" y2="${y(x.precio)}" stroke="#fff" stroke-width="2"/><text x="${pad-8}" y="${y(x.precio)+6}" fill="#fff" text-anchor="end" font-size="17" font-weight="800" font-family="-apple-system,Inter,sans-serif">${f(x.precio)}</text>`;sv.innerHTML=o;}
+function historial(){const h=(D.historial||[]).filter(r=>r.maximo!=null);if(!h.length)return;const r0=D.ratio_nas100||1;let w=0,l=0;
+ $('hist').innerHTML=h.slice().reverse().slice(0,20).map(r=>{let e='No llegó',c='nl';if(r.muro!=null&&r.maximo>=r.muro*0.998){if(r.cierre!=null&&r.cierre<r.muro){e='Se frenó';c='buy';w++}else{e='Lo rompió';c='sell';l++}}
+  const d=new Date(r.fecha+'T12:00:00').toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'});
+  return `<tr><td>${d}</td><td>${f(r.muro*r0)}</td><td>${f(r.maximo*r0)}</td><td class="r"><span class="tag ${c}">${e}</span></td></tr>`}).join('');
+ $('stN').textContent=h.length;$('stW').textContent=w;$('stL').textContent=l;}
+$('copiar').onclick=async()=>{const t=$('linea').textContent;try{await navigator.clipboard.writeText(t);$('copiar').textContent='¡Copiada!'}catch(e){const r=document.createRange();r.selectNodeContents($('linea'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('copiar').textContent='Selecciónala y cópiala'}setTimeout(()=>$('copiar').textContent='Copiar la línea',2200)};
 fetch('data.json?'+Date.now()).then(r=>r.json()).then(j=>{D=j;$('upd').textContent=hace(j.actualizado);pinta()}).catch(()=>{$('upd').textContent='Sin datos ahora mismo'});
 </script>
 </body>
