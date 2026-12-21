@@ -319,3 +319,32 @@ html.klarna-ok [data-klarna-no]{display:none!important}
 .res__pie{margin-top:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;font-size:.8125rem;color:var(--ink-3)}
 .res__pie a{font-weight:600;color:var(--brand-600);text-decoration:none}
 @media (max-width:760px){.res__lista{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.res__lista li{scroll-snap-align:start}.res__item img{height:190px}}
+
+/* --- Oferta de fin de año (22–31/12/2026) · banda fina + luces sutiles ---- */
+.chip--xmas{background:linear-gradient(135deg,#0b1430,#16224a);color:#ffe3a3;box-shadow:inset 0 0 0 1px rgba(255,210,122,.35)}
+.xband{position:relative;z-index:1;background:radial-gradient(120% 140% at 15% 0%,#16224a 0%,#0a1020 55%,#070b16 100%);color:#e8eefc;padding-top:calc(var(--topbar-h) + env(safe-area-inset-top));border-bottom:1px solid rgba(255,210,122,.18)}
+.xband__in{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 18px;min-height:58px;padding-block:12px 20px;text-align:center}
+.xband__k{font-family:var(--font-mono);font-weight:700;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#ffd27a;padding:5px 11px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(255,210,122,.45);text-shadow:0 0 10px rgba(255,210,122,.45)}
+.xband__t{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 12px;font-family:var(--font-display);font-weight:700;font-size:clamp(1rem,.9rem + .5vw,1.2rem);letter-spacing:-.01em}
+.xband__t s{font-weight:500;color:#8892a8;text-decoration-color:rgba(255,122,122,.8);margin:0 .15em}
+.xband__t strong{color:#fff;text-shadow:0 0 14px rgba(255,210,122,.35)}
+.xband__sep{color:#4b587a}
+.xband__cd{font-family:var(--font-mono);font-weight:700;font-size:.82rem;letter-spacing:.04em;color:#ffd27a;font-variant-numeric:tabular-nums}
+.xband__cd:empty{display:none}
+.xband__btn{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:.9rem;color:#0a1020;background:#ffd27a;padding:8px 14px;border-radius:999px;text-decoration:none;box-shadow:0 0 0 0 rgba(255,210,122,.5);transition:transform .15s,box-shadow .2s}
+.xband__btn .ico{width:15px;height:15px}
+@media (hover:hover) and (pointer:fine){.xband__btn:hover{transform:translateY(-1px);box-shadow:0 0 18px 2px rgba(255,210,122,.35)}}
+.luces{display:block;pointer-events:none;height:28px;background:url(luces.svg) repeat-x 0 0/460px 28px;opacity:.95}
+.luces--band{position:absolute;left:0;right:0;bottom:-24px;height:28px}
+.luces--precio{position:absolute;left:0;right:0;top:-2px;height:28px;opacity:.8}
+@media (prefers-reduced-motion:reduce){.luces{background-image:url(luces.svg)}}
+html[data-precios="bf"] .hero{padding-top:clamp(22px,3vw,40px)}
+html[data-precios="bf"] .hero__precio{font-size:1.05rem}
+.hero__precio s{color:#8a93a6;font-weight:500;text-decoration-color:#e5484d}
+.hero__hasta{display:inline-block;margin-left:6px;font-size:.8em;font-weight:600;color:#a0681c;background:#fff4dc;border-radius:999px;padding:2px 9px}
+.precio-xmas{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:12px auto 0;font-size:.95rem;color:var(--ink-2)}
+.plan__badge--xmas,.plan__chip--xmas{background:linear-gradient(135deg,#0b1430,#16224a)!important;color:#ffe3a3!important;box-shadow:inset 0 0 0 1px rgba(255,210,122,.4)}
+.plan__ref s{text-decoration-color:#e5484d}
+@media (max-width:599px){.xband__in{gap:6px 10px;padding-block:10px 18px}.xband__t{font-size:.98rem}.xband__k{font-size:.66rem}}
+#precio{position:relative}
+@media (max-width:599px){.xband__sep{display:none}}

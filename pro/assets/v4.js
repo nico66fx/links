@@ -19,7 +19,14 @@
     ,lunes:     Date.parse('2026-12-01T00:00:00+01:00')   /* hasta aquí la cuenta atrás apunta al lunes 30 23:59 */
     };
 
+    /* Oferta de fin de año 2026 (mismos precios que BF): 22/12 00:00 → 31/12 23:59, hora de Madrid. */
+    var NAV = {
+        abierta: Date.parse('2026-12-22T00:00:00+01:00'),
+        fin:     Date.parse('2027-01-01T00:00:00+01:00')
+    };
+
     function estadoPorFecha(t) {
+        if (t >= NAV.abierta && t < NAV.fin) return 'abierta';
         if (t >= BF.fin) return 'fin';
         if (t >= BF.abierta) return 'abierta';
         if (t >= BF.anticipado) return 'anticipado';
@@ -107,7 +114,7 @@
         var els = doc.querySelectorAll('[data-bf-cd]');
         if (!els.length) return;
         function pinta() {
-            var ahora = Date.now(); var meta = ahora < BF.lunes ? BF.lunes : BF.fin; var ms = meta - ahora;
+            var ahora = Date.now(); var meta = ahora >= NAV.abierta ? NAV.fin : (ahora < BF.lunes ? BF.lunes : BF.fin); var ms = meta - ahora;
             var txt = '';
             if (ms > 0 && root.getAttribute('data-precios') === 'bf') {
                 var m = Math.floor(ms / 60000), d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), mi = m % 60;

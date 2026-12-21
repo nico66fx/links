@@ -279,17 +279,15 @@
 
     <main id="contenido" tabindex="-1">
 
-        <!-- Banda Black Friday: solo se ve del 27/11 00:00 al 30/11 23:59 (html[data-precios="bf"], lo pone v4.js) -->
-        <section class="bfband" data-solo="bf" aria-label="Black Friday">
-            <div class="wrap bfband__in">
-                <p class="bfband__k">Black Friday&nbsp;· últimas horas</p>
-                <p class="bfband__t"><span class="bfband__p">Anual <s>199&nbsp;€</s> <strong>149&nbsp;€</strong></span><span class="bfband__p">De por vida <s>349&nbsp;€</s> <strong>249&nbsp;€</strong></span></p>
-                <p class="bfband__s">El anual, con el precio congelado mientras sigas. El de por vida, con llamada 1&nbsp;a&nbsp;1 conmigo para dejarlo todo montado. Plazas limitadas.</p>
-                <div class="bfband__cta">
-                    <a class="btn btn-primary btn--lg" href="#precio" data-evt="pro_hero_click" data-evt-cta="bf_banda">Ver planes del Black Friday</a>
-                    <span class="bfband__cd" data-bf-cd aria-live="off"></span>
-                </div>
+        <!-- Banda fin de año: solo se ve del 22/12 00:00 al 31/12 23:59 (html[data-precios="bf"], lo pone v4.js) -->
+        <section class="xband" data-solo="bf" aria-label="Oferta de fin de año">
+            <div class="wrap xband__in">
+                <span class="xband__k">Fin de año</span>
+                <p class="xband__t"><span class="nw">Anual <s>199&nbsp;€</s> <strong>149&nbsp;€</strong></span><span class="xband__sep" aria-hidden="true">·</span><span class="nw">De por vida <s>349&nbsp;€</s> <strong>249&nbsp;€</strong></span></p>
+                <span class="xband__cd" data-bf-cd aria-live="off"></span>
+                <a class="xband__btn" href="#precio" data-evt="pro_hero_click" data-evt-cta="navidad_banda">Ver planes <svg class="ico" aria-hidden="true"><use href="#i-abajo"/></svg></a>
             </div>
+            <span class="luces luces--band" aria-hidden="true"></span>
         </section>
 
         <!-- A · HERO v5: órbita con todo lo que incluye PRO, alrededor de un solo acceso -->
@@ -312,7 +310,7 @@
                     </div>
                     <p class="hero__precio">
                         <span data-solo="normal">Anual <strong class="nw">199&nbsp;€</strong>&nbsp;· trimestral <strong class="nw">99&nbsp;€</strong>&nbsp;· de por vida <strong class="nw">349&nbsp;€</strong></span>
-                        <span data-solo="bf"><span class="chip chip--bf">Black Friday</span> anual <strong class="nw">149&nbsp;€</strong>&nbsp;· de por vida <strong class="nw">249&nbsp;€</strong></span>
+                        <span data-solo="bf"><span class="chip chip--xmas">Fin de año</span> anual <s class="nw">199&nbsp;€</s> <strong class="nw">149&nbsp;€</strong>&nbsp;· de por vida <s class="nw">349&nbsp;€</s> <strong class="nw">249&nbsp;€</strong> <span class="hero__hasta">hasta el 31/12</span></span>
                     </p>
                 </div>
 
@@ -330,7 +328,7 @@
                         <li style="--a:-45deg"><a class="nodo nodo--live" href="#live"><span class="nodo__ico"><svg class="ico" aria-hidden="true"><use href="#i-pulso"/></svg></span><span class="nodo__t">PRO LIVE</span><span class="nodo__d">El Nasdaq en directo</span></a></li>
                         <li style="--a:0deg"><a class="nodo" href="#ecosistema"><span class="nodo__ico"><svg class="ico" aria-hidden="true"><use href="#i-velas"/></svg></span><span class="nodo__t">Indicadores</span><span class="nodo__d">TradingView</span></a></li>
                         <li style="--a:45deg"><a class="nodo" href="../tools/"><span class="nodo__ico"><svg class="ico" aria-hidden="true"><use href="#i-medidor"/></svg></span><span class="nodo__t">Herramientas</span><span class="nodo__d">Para analizar backtests</span></a></li>
-                        <li style="--a:90deg"><a class="nodo" href="#comunidad"><span class="nodo__ico"><svg class="ico" aria-hidden="true"><use href="#i-usuarios"/></svg></span><span class="nodo__t">Comunidad</span><span class="nodo__d">250 en Skool</span></a></li>
+                        <li style="--a:90deg"><a class="nodo" href="#comunidad"><span class="nodo__ico"><svg class="ico" aria-hidden="true"><use href="#i-usuarios"/></svg></span><span class="nodo__t">Comunidad</span><span class="nodo__d">270+ en Skool</span></a></li>
                         <li style="--a:135deg"><a class="nodo" href="#ecosistema"><span class="nodo__ico"><svg class="ico" aria-hidden="true"><use href="#i-birrete"/></svg></span><span class="nodo__t">19 secciones</span><span class="nodo__d">De instalar a crear bots</span></a></li>
                         <li style="--a:180deg"><a class="nodo" href="fondeo/"><span class="nodo__ico"><svg class="ico" aria-hidden="true"><use href="#i-escudo"/></svg></span><span class="nodo__t">Fondeo</span><span class="nodo__d">Bot para cuentas de fondeo</span></a></li>
                         <li style="--a:225deg"><a class="nodo" href="helios/"><span class="nodo__ico"><svg class="ico" aria-hidden="true"><use href="#i-capas"/></svg></span><span class="nodo__t">Cartera HELIOS</span><span class="nodo__d">10 estrategias en un bot</span></a></li>
@@ -582,7 +580,7 @@
                         <p class="tarjeta__k">Comunidad privada en Skool</p>
                         <h3>No te quedas solo con el archivo</h3>
                         <p>Preguntas, ayuda con la instalación, novedades y directos grabados. Y lo que comparten otros miembros.</p>
-                        <p class="tarjeta__dato">250 miembros</p>
+                        <p class="tarjeta__dato">270+ miembros</p>
                     </li>
                 </ul>
             </div>
@@ -643,6 +641,7 @@
         <section id="comunidad" class="seccion seccion--alt" aria-labelledby="comunidad-titulo">
             <span id="social" class="ancla-antigua" aria-hidden="true"></span>
             <div class="brillo" aria-hidden="true"></div>
+            <span class="luces luces--precio" data-solo="bf" aria-hidden="true"></span>
             <div class="wrap">
                 <header class="cabecera cabecera--centro">
                     <p class="eyebrow">Comunidad</p>
@@ -651,7 +650,7 @@
                 </header>
 
                 <ul class="com-datos com-datos--v3" aria-label="La comunidad en cifras">
-                    <li><svg class="ico cd-ico" aria-hidden="true"><use href="#i-usuarios"/></svg><strong>250</strong><span>miembros PRO</span></li>
+                    <li><svg class="ico cd-ico" aria-hidden="true"><use href="#i-usuarios"/></svg><strong>270+</strong><span>miembros PRO</span></li>
                     <li><svg class="ico cd-ico" aria-hidden="true"><use href="#i-birrete"/></svg><strong>19</strong><span>secciones de contenido</span></li>
                     <li><svg class="ico cd-ico" aria-hidden="true"><use href="#i-refrescar"/></svg><strong>~7&nbsp;días</strong><span>entre novedades</span></li>
                     <li><svg class="ico cd-ico" aria-hidden="true"><use href="#i-mensaje"/></svg><strong>Soporte</strong><span>en la comunidad y por privado</span></li>
@@ -905,6 +904,7 @@
                 <header class="cabecera cabecera--centro">
                     <p class="eyebrow">Precio</p>
                     <h2 id="precio-titulo" class="h2">Elige tu plan</h2>
+                    <p class="precio-xmas" data-solo="bf"><span class="chip chip--xmas">Fin de año</span> Precios hasta el 31/12 a las 23:59. El 1 de enero vuelven a los de siempre.</p>
                     <p class="lead">Todo el contenido en cualquier plan: bots, RAW NASDAQ PRO LIVE, contenido, herramientas y comunidad. Precio final, impuestos incluidos.</p>
                 </header>
 
@@ -928,7 +928,7 @@
                     <article class="plan plan--anual card-glass card-glass--lg destacada" aria-labelledby="plan-anual">
                         <div class="plan__cab">
                             <h3 id="plan-anual"><span class="plan__ico" aria-hidden="true"><svg class="ico"><use href="#i-calendario"/></svg></span>Anual</h3>
-                            <span class="plan__badge">Recomendado</span>
+                            <span class="plan__badge" data-solo="normal">Recomendado</span><span class="plan__badge plan__badge--xmas" data-solo="bf">−50&nbsp;€ · fin de año</span>
                         </div>
                         <!-- fuera de campaña -->
                         <div data-solo="normal">
@@ -938,7 +938,7 @@
                         <!-- Black Friday -->
                         <div data-solo="bf">
                             <p class="plan__precio"><span class="plan__cifra">149&nbsp;€</span><span class="plan__per">al año</span></p>
-                            <p class="plan__ref">Precio normal: 199&nbsp;€ al año</p>
+                            <p class="plan__ref">Precio normal <s>199&nbsp;€</s> al año</p>
                             <p class="plan__ahorro"><svg class="ico" aria-hidden="true"><use href="#i-candado"/></svg>Precio congelado mientras sigas suscrito</p>
                         </div>
                         <ul class="plan__lista">
@@ -957,7 +957,7 @@
                     <article class="plan plan--vida card-glass" aria-labelledby="plan-vida">
                         <div class="plan__cab">
                             <h3 id="plan-vida"><span class="plan__ico" aria-hidden="true"><svg class="ico"><use href="#i-infinito"/></svg></span>De por vida</h3>
-                            <span class="plan__chip">Pago único</span>
+                            <span class="plan__chip" data-solo="normal">Pago único</span><span class="plan__chip plan__chip--xmas" data-solo="bf">−100&nbsp;€ · fin de año</span>
                         </div>
                         <div data-solo="normal">
                             <p class="plan__precio"><span class="plan__cifra">349&nbsp;€</span><span class="plan__per">pago único</span></p>
@@ -967,8 +967,9 @@
                         </div>
                         <div data-solo="bf">
                             <p class="plan__precio"><span class="plan__cifra">249&nbsp;€</span><span class="plan__per">pago único</span></p>
-                            <p class="plan__ref">Precio normal: 349&nbsp;€</p>
-                            <p class="plan__extra"><svg class="ico" aria-hidden="true"><use href="#i-regalo"/></svg><span><strong>Incluye onboarding 1&nbsp;a&nbsp;1 de 30 minutos con Nico</strong> para resolver tus dudas y dejarlo todo en marcha.</span></p>
+                            <p class="plan__ref">Precio normal <s>349&nbsp;€</s></p>
+                            <p class="plan__klarna-big" data-klarna>o 3 plazos de 83&nbsp;€ con Klarna</p>
+                            <p class="plan__extra"><svg class="ico" aria-hidden="true"><use href="#i-regalo"/></svg><span><strong>Incluye llamada 1&nbsp;a&nbsp;1 de 30 minutos conmigo</strong> para resolver tus dudas y dejarlo todo en marcha.</span></p>
                         </div>
                         <ul class="plan__lista">
                             <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Un solo pago, sin renovaciones.</li>
@@ -988,8 +989,8 @@
                 <div class="bf-extra card-glass" data-bf-masterclass data-solo="bf" hidden>
                     <span class="bf-extra__ico" aria-hidden="true"><svg class="ico"><use href="#i-play"/></svg></span>
                     <div>
-                        <p class="bf-extra__t">Masterclass privada de puesta en marcha</p>
-                        <p>Para los nuevos miembros de Black Friday: una sesión en directo para dejar tu primer sistema funcionando. La fecha se anuncia dentro de la comunidad.</p>
+                        <p class="bf-extra__t">Directo de instalación · sábado 2 de enero</p>
+                        <p>Solo para los que entréis con la oferta de fin de año. Lo montamos juntos en directo y empiezas 2027 con tu primer bot funcionando en demo.</p>
                     </div>
                 </div>
 
@@ -1144,7 +1145,7 @@
     <!-- Barra fija inferior (solo móvil). Oculta: inert + aria-hidden. -->
     <div id="barra-movil" class="barra-movil" aria-hidden="true" inert>
         <div class="barra-movil__in">
-            <p><span data-solo="normal">Anual&nbsp;· <strong>199&nbsp;€</strong> al año</span><span data-solo="bf">Black Friday&nbsp;· anual <strong>149&nbsp;€</strong></span></p>
+            <p><span data-solo="normal">Anual&nbsp;· <strong>199&nbsp;€</strong> al año</span><span data-solo="bf">Fin de año&nbsp;· anual <strong>149&nbsp;€</strong></span></p>
             <a href="#precio" class="btn btn-primary btn--sm">Ver planes</a>
         </div>
     </div>
