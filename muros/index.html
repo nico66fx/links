@@ -9,96 +9,136 @@
 <meta property="og:description" content="Los días tranquilos el Nasdaq se movió un 29 % menos en 2026. Se actualiza solo cada día de mercado.">
 <meta property="og:url" content="https://nico66fx.com/muros/">
 <meta property="og:image" content="https://nico66fx.com/assets/profile.jpg">
-<meta name="theme-color" content="#05070c">
+<meta name="theme-color" content="#F2F5FA">
 <link rel="icon" type="image/svg+xml" href="../tools/favicon.svg">
-<link rel="stylesheet" href="app.css?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" />
+<link rel="stylesheet" href="../tools/assets/n66.css?v=1">
+<link rel="stylesheet" href="app.css?v=4">
 <script src="https://unpkg.com/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js"></script>
 </head>
 <body data-reg="tranquilo">
-<div class="aura" aria-hidden="true"></div>
-<header class="top">
- <div class="top-l"><span class="live"></span><div><div class="top-title">MUROS DEL NASDAQ <span class="lv">LIVE</span><span class="tag-lite">GRATIS</span></div><div class="top-sub" id="upd">cargando…</div></div></div>
- <div class="top-r"><a class="ghost tg" href="https://telegram.dog/cfcommfree">✈️ Telegram</a><a class="ghost pro-btn" href="https://nico66fx.com/pro/">⚡ <span class="long">Robot del Nasdaq · </span>PRO</a></div>
-</header>
-<main class="grid">
- <div class="col-l">
-  <section class="card status">
-   <div class="eyebrow" id="fecha">—</div>
-   <span class="pill buy" id="rg"><span class="dot"></span><span id="rgt">—</span></span>
+  <header class="topbar">
+    <div class="wrap topbar__in">
+      <a href="/tools/" class="marca" title="Todas las herramientas"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="n66g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="#0b1220"/><rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="url(#n66g)" stroke-width="2"/><path d="M14 44 L14 22 L26 22 L36 34 L36 22 L42 22 L42 44 L36 44 L26 32 L26 44 Z" fill="url(#n66g)"/><circle cx="50" cy="20" r="4" fill="#22d3ee"/></svg><span>nico66fx <b>Tools</b></span></a>
+      <nav class="nav" aria-label="Herramientas">
+        <ul class="nav__lista">
+          <li><a class="nav__a" href="https://nico66fx.github.io/backtest/">Backtest Analyzer</a></li>
+          <li><a class="nav__a" href="https://nico66fx.github.io/montecarlo/">Monte Carlo</a></li>
+          <li><a class="nav__a" href="https://nico66fx.github.io/battlebots/">Battle Bots</a></li>
+          <li><a class="nav__a" href="/tools/prompt-lab/">Prompt Lab</a></li>
+          <li><a class="nav__a" href="/muros/" aria-current="page">Muros del Nasdaq</a></li>
+        </ul>
+        <a href="https://t.me/cfcommfree" target="_blank" rel="noopener" class="btn-primary btn--sm"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg> <span>Telegram<span class="largo"> gratis</span></span></a>
+        <details class="menu">
+          <summary><svg class="ico abrir" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ico cerrar" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><span class="sr">Menú</span></summary>
+          <div class="menu__panel">
+            <a href="https://nico66fx.github.io/backtest/">Backtest Analyzer</a>
+            <a href="https://nico66fx.github.io/montecarlo/">Monte Carlo</a>
+            <a href="https://nico66fx.github.io/battlebots/">Battle Bots</a>
+            <a href="/tools/prompt-lab/">Prompt Lab</a>
+            <a href="/muros/" aria-current="page">Muros del Nasdaq</a>
+            <a href="/tools/">Todas las herramientas</a>
+            <a href="/pro/">nico66fx PRO</a>
+          </div>
+        </details>
+      </nav>
+    </div>
+  </header>
+<main>
+ <section class="hero hero--muros"><div class="wrap muros">
+  <div class="muros__txt">
+   <span class="eyebrow">Muros del Nasdaq · <span id="fecha">hoy</span></span>
+   <h1>¿Hoy el Nasdaq va <span>tranquilo o nervioso?</span></h1>
+   <p class="hero__sub">Los niveles del día y cuánto suele moverse, según cómo están cubiertos los que venden opciones. Se actualiza cada día de mercado.</p>
+   <ol class="pasos3">
+    <li><b>15:25</b><span>Mira si hoy toca tranquilo o nervioso</span></li>
+    <li><b>Tranquilo</b><span>Movimientos más cortos, objetivos realistas</span></li>
+    <li><b>Nervioso</b><span>El precio corre más, ojo con el riesgo</span></li>
+   </ol>
+  </div>
+  <section class="hoy" aria-label="El Nasdaq hoy">
+   <div class="hoy__cab"><span class="pill" id="rg"><span class="dot"></span><span id="rgt">—</span></span><span class="hoy__upd" id="upd">cargando…</span></div>
    <div class="big" id="cw">—</div>
    <p class="sub" id="movtxt">Lo que suele moverse el <b>NAS100</b> en un día así.</p>
    <div class="kv">
-    <div><span>Muro arriba</span><b id="mu">—</b></div>
-    <div><span>Suelo abajo</span><b class="pos" id="pw">—</b></div>
-   </div>
-   <div class="kv" style="margin-top:8px">
+    <div><span>Muro arriba</span><b id="mu" class="muro">—</b></div>
+    <div><span>Suelo abajo</span><b id="pw" class="suelo">—</b></div>
     <div><span>Cambio de régimen</span><b id="fl">—</b></div>
     <div><span>Día opuesto</span><b id="op">—</b></div>
    </div>
-   <div class="lockline">🧮 <span id="qqq">—</span></div>
+   <p class="hoy__qqq" id="qqq">—</p>
   </section>
+ </div></section>
 
-  <section class="card flow" aria-label="Cómo usarlo">
-   <div class="fstep on"><i>1</i><div><b>15:25</b><span>Mira si hoy toca tranquilo o nervioso</span></div></div>
-   <div class="fline"></div>
-   <div class="fstep"><i>2</i><div><b>Tranquilo</b><span>Movimientos más cortos, objetivos realistas</span></div></div>
-   <div class="fline"></div>
-   <div class="fstep"><i>3</i><div><b>Nervioso</b><span>El precio corre más: ojo con el riesgo</span></div></div>
-  </section>
-
-  <section class="card locked">
-   <div class="lock-blur" aria-hidden="true">
-    <div class="steps"><div class="step done">15:30</div><div class="step on">Entrada</div><div class="step">Trailing</div></div>
-    <div class="pts"><div><span>Dirección</span><b>Compra</b></div><div><span>Entrada</span><b>00.000,0</b></div><div><span>Stop</span><b>00,0 pts</b></div><div><span>Resultado</span><b>+000 pts</b></div></div>
-   </div>
-   <div class="lock-over">
-    <div class="lock-ico">🔒</div>
-    <b>¿Y quién opera la apertura por ti?</b>
-    <p>RAW NASDAQ decide a las 15:30 y opera solo en MetaTrader 5, en directo desde octubre. Está dentro de nico66fx PRO.</p>
-    <a class="btn yellow" href="https://nico66fx.com/pro/">Ver nico66fx PRO</a>
-   </div>
-  </section>
- </div>
-
- <div class="col-r">
-  <section class="card chart-card">
+ <div class="wrap grid">
+  <section class="card-glass caja chart-card" id="cajaChart" hidden>
    <div class="card-h"><h2>Nasdaq hoy <span class="muted">NAS100 · 5 min</span></h2>
     <div class="legend"><span><i class="lg muro"></i>Muro</span><span><i class="lg suelo"></i>Suelo</span><span><i class="lg cambio"></i>Cambio</span></div></div>
    <div id="chart" class="chart"></div>
   </section>
-  <section class="card perfil-card perfil">
+
+  <section class="card-glass caja perfil">
    <div class="card-h"><h2>Dónde están los contratos <span class="muted">por precio</span></h2>
-    <div class="legend"><span><i class="lg suelo"></i>Frena</span><span><i class="lg" style="background:var(--red);box-shadow:0 0 8px var(--red)"></i>Acelera</span></div></div>
+    <div class="legend"><span><i class="lg suelo"></i>Frena</span><span><i class="lg acelera"></i>Acelera</span></div></div>
    <svg id="svg" viewBox="0 0 600 340" role="img" aria-label="Contratos por precio"></svg>
   </section>
+
+  <section class="card-glass caja tv">
+   <span class="tarjeta__ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 6-6 4 4 8-9M15 6h6v6"/></svg></span>
+   <h2>Píntalo en TradingView gratis</h2>
+   <p>Añade el indicador, pega la línea de hoy y te dibuja los muros en NQ, MNQ, NAS100 o QQQ.</p>
+   <div class="linea" id="linea">—</div>
+   <div class="tv__cta"><button type="button" class="btn-primary" id="copiar">Copiar la línea</button><a class="btn-secondary" href="muros_nasdaq_nico66fx.pine" download><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0 4-4m-4 4-4-4"/><path d="M4 18v2h16v-2"/></svg> Descargar el indicador</a></div>
+  </section>
+
+  <section class="card-glass caja hist-card">
+   <div class="card-h"><h2>Lo que hizo en 2026</h2><span class="muted" id="hSum">—</span></div>
+   <div class="stats"><div><span>Días medidos</span><b id="stN">—</b></div><div><span>Tranquilo · se movió</span><b id="stW" class="pos">—</b></div><div><span>Nervioso · se movió</span><b id="stL" class="neg">—</b></div></div>
+   <p class="nota">Movimiento del día = del mínimo al máximo. Contratos abiertos reales de cada mañana (OPRA). Los muros sueltos no frenaron el precio más que una línea al azar; lo que sí se nota es el régimen.</p>
+   <div class="table-wrap"><table class="hist"><thead><tr><th>Día</th><th>Régimen</th><th class="r">Se movió</th></tr></thead><tbody id="hist"><tr><td colspan="3" class="muted">Cargando…</td></tr></tbody></table></div>
+  </section>
+
+  <div class="lado">
+   <section class="card-glass caja">
+    <h2>Qué es esto</h2>
+    <ol class="que">
+     <li><span>Los grandes que <b>venden opciones</b> del Nasdaq están obligados a cubrirse comprando o vendiendo cuando el precio se mueve.</span></li>
+     <li><span>Si están bien cubiertos, sus compras y ventas <b>frenan el movimiento</b>: día tranquilo. Si no, lo empujan: día nervioso.</span></li>
+     <li><span>No te dice hacia dónde va. Te dice <b>cuánto se suele mover</b>. Lo hemos medido día a día en 2026.</span></li>
+    </ol>
+   </section>
+   <section class="robot">
+    <span class="eyebrow">RAW NASDAQ · PRO</span>
+    <h2>¿Y quién opera la apertura por ti?</h2>
+    <p>RAW NASDAQ decide a las 15:30 y opera solo en MetaTrader 5, en directo desde octubre. Está dentro de nico66fx PRO.</p>
+    <a class="btn-primary" href="/pro/">Ver nico66fx PRO <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+   </section>
+  </div>
  </div>
-
- <section class="card cta-lite">
-  <div class="cta-ico">📈</div>
-  <h2>Píntalo en TradingView gratis</h2>
-  <p>Añade el indicador, pega la línea de hoy y te dibuja los muros en NQ, MNQ, NAS100 o QQQ.</p>
-  <div class="linea" id="linea">—</div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost2" id="copiar">Copiar la línea</button><a class="btn yellow" href="muros_nasdaq_nico66fx.pine" download>Descargar el indicador</a></div>
- </section>
-
- <section class="card que-card">
-  <div class="eyebrow">Qué es esto</div>
-  <ol class="que">
-   <li data-n="1"><span>Los grandes que <b>venden opciones</b> del Nasdaq están obligados a cubrirse comprando o vendiendo cuando el precio se mueve.</span></li>
-   <li data-n="2"><span>Si están bien cubiertos, sus compras y ventas <b>frenan el movimiento</b>: día tranquilo. Si no, lo empujan: día nervioso.</span></li>
-   <li data-n="3"><span>No te dice hacia dónde va. Te dice <b>cuánto se suele mover</b>. Lo hemos medido día a día en 2026.</span></li>
-  </ol>
-  <a class="btn" href="https://telegram.dog/cfcommfree">✈️ Recíbelo cada mañana en Telegram</a>
- </section>
-
- <section class="card hist-card">
-  <div class="card-h"><h2>Lo que hizo en 2026</h2><span class="muted" id="hSum">—</span></div>
-  <div class="stats"><div><span>Días medidos</span><b id="stN">—</b></div><div><span>Tranquilo · se movió</span><b id="stW" class="pos">—</b></div><div><span>Nervioso · se movió</span><b id="stL" class="neg">—</b></div></div>
-  <p class="muted" style="margin:4px 0 12px;font-size:13px">Movimiento del día = del mínimo al máximo. Contratos abiertos reales de cada mañana (OPRA). Los muros sueltos no frenaron el precio más que una línea al azar; lo que sí se nota es el régimen.</p>
-  <div class="table-wrap"><table class="hist"><thead><tr><th>Día</th><th>Régimen</th><th class="r">Se movió</th></tr></thead><tbody id="hist"><tr><td colspan="3" class="muted">Cargando…</td></tr></tbody></table></div>
- </section>
+ <div class="wrap"><section class="cierre">
+      <div><span class="eyebrow">Gratis · Telegram</span><h2>Lo nuevo sale primero en Telegram</h2><p>Cada semana suelto algo nuevo: un robot, un indicador o un prompt, con su vídeo y su guía.</p></div>
+      <div class="cierre__cta">
+        <a href="https://t.me/cfcommfree" target="_blank" rel="noopener" class="btn-primary btn--lg"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg> Entrar gratis</a>
+        <a href="/pro/" class="btn-secondary">Ver nico66fx PRO <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </section></div>
 </main>
-<p class="foot">Estimación con la cadena pública de opciones de QQQ y un modelo estándar; los niveles se pasan al NAS100 con la relación entre los dos. Medición de 2026 con datos OPRA del 1/5 al 18/12. Resultados pasados no garantizan los futuros. Contenido educativo: no es una recomendación de inversión. <a href="../pro/divulgacion-de-riesgo.html">Divulgación de riesgo</a> · <a href="https://www.skool.com/nico66fx-lite-9298">Comunidad LITE gratis</a></p>
+  <footer class="pie">
+    <div class="wrap">
+      <a href="/tools/" class="marca"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="n66g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="#0b1220"/><rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="url(#n66g)" stroke-width="2"/><path d="M14 44 L14 22 L26 22 L36 34 L36 22 L42 22 L42 44 L36 44 L26 32 L26 44 Z" fill="url(#n66g)"/><circle cx="50" cy="20" r="4" fill="#22d3ee"/></svg><span>nico66fx <b>Tools</b></span></a>
+      <nav class="pie__nav" aria-label="Más de nico66fx">
+        <a href="/tools/">Todas las herramientas</a>
+        <a href="https://t.me/cfcommfree" target="_blank" rel="noopener">Telegram gratis</a>
+        <a href="https://www.skool.com/nico66fx-lite-9298" target="_blank" rel="noopener">Comunidad LITE gratis</a>
+        <a href="/pro/">nico66fx PRO</a>
+        <a href="/pro/divulgacion-de-riesgo.html">Divulgación de riesgo</a>
+      </nav>
+      <p class="pie__avisos">Estimación con la cadena pública de opciones de QQQ y un modelo estándar; los niveles se pasan al NAS100 con la relación entre los dos. Medición de 2026 con datos OPRA del 1/5 al 18/12. Resultados pasados no garantizan los futuros. Contenido educativo: no es una recomendación de inversión.</p>
+      <p class="pie__base">© 2026 nico66fx</p>
+    </div>
+  </footer>
 <script>
 let D=null;const $=id=>document.getElementById(id);
 const f=(v,d)=>v==null?'—':Number(v).toLocaleString('es-ES',{minimumFractionDigits:d??(v>2000?0:2),maximumFractionDigits:d??(v>2000?0:2)});
@@ -111,23 +151,24 @@ function pinta(){const n=D.datos.NAS100,q=D.datos.QQQ,x=n||q;if(!x)return;
   $('cw').textContent=pts(k);$('op').textContent=pts(o);$('movtxt').innerHTML='Lo que se movió de media el <b>NAS100</b> en los días '+k+'s de 2026 ('+B[k].mov.toLocaleString('es-ES')+' %).';}
  if(q)$('qqq').innerHTML=`En QQQ · muro <b>${f(q.muro,0)}</b> · suelo <b>${f(q.suelo,0)}</b> · cambio <b>${f(q.cambio,1)}</b>`;
  $('linea').textContent=D.linea_tradingview||'—';grafico(x);perfil(x);historial();}
-function grafico(x){const el=$('chart');const v=D.velas||[];if(!window.LightweightCharts||!v.length){el.innerHTML='<p class="muted" style="padding:20px">El gráfico aparece en la próxima actualización.</p>';return}
- const css=k=>getComputedStyle(document.documentElement).getPropertyValue(k).trim();
- const ch=LightweightCharts.createChart(el,{autoSize:true,layout:{background:{type:'solid',color:'transparent'},textColor:css('--ink2'),fontFamily:getComputedStyle(document.body).fontFamily},
-  grid:{vertLines:{color:css('--line')},horzLines:{color:css('--line')}},rightPriceScale:{borderVisible:false},timeScale:{borderVisible:false,timeVisible:true,secondsVisible:false},
+function grafico(x){const el=$('chart');const v=D.velas||[];if(!window.LightweightCharts||!v.length)return;$('cajaChart').hidden=false;
+  const ch=LightweightCharts.createChart(el,{autoSize:true,layout:{background:{type:'solid',color:'transparent'},textColor:'#5d6d84',fontFamily:getComputedStyle(document.body).fontFamily},
+  grid:{vertLines:{color:'rgba(8,17,31,.07)'},horzLines:{color:'rgba(8,17,31,.07)'}},rightPriceScale:{borderVisible:false},timeScale:{borderVisible:false,timeVisible:true,secondsVisible:false},
   localization:{locale:'es-ES',priceFormatter:p=>f(p,2)},crosshair:{mode:1}});
- const s=ch.addCandlestickSeries({upColor:'#30e07a',downColor:'#ff4d5e',borderVisible:false,wickUpColor:'#30e07a',wickDownColor:'#ff4d5e'});
+ const s=ch.addCandlestickSeries({upColor:'#12a06a',downColor:'#d9384c',borderVisible:false,wickUpColor:'#12a06a',wickDownColor:'#d9384c'});
  s.setData(v.map(c=>({time:c[0],open:c[1],high:c[2],low:c[3],close:c[4]})));
  const L=(p,c,t,w,st)=>p!=null&&s.createPriceLine({price:p,color:c,lineWidth:w,lineStyle:st,axisLabelVisible:true,title:t});
- L(x.muro,'#ffd60a','MURO',2,0);L(x.suelo,'#30e07a','SUELO',2,0);L(x.cambio,'#9aa0a6','cambio',1,2);(x.secundarios||[]).forEach(k=>L(k,'rgba(255,255,255,.28)','',1,1));
+ L(x.muro,'#1544e0','MURO',2,0);L(x.suelo,'#0b7a52','SUELO',2,0);L(x.cambio,'#5d6d84','cambio',1,2);(x.secundarios||[]).forEach(k=>L(k,'rgba(8,17,31,.25)','',1,1));
  ch.timeScale().fitContent();}
-function perfil(x){const sv=$('svg');const W=600,H=340,pad=96;const lo=x.precio*0.965,hi=x.precio*1.035;const pts=(x.perfil||[]).filter(p=>p[0]>=lo&&p[0]<=hi);
+function perfil(x){const sv=$('svg');const mv=innerWidth<600,W=mv?380:600,H=mv?360:340,pad=mv?74:96,ft=mv?15:17;sv.setAttribute('viewBox',`0 0 ${W} ${H}`);const lo=x.precio*0.965,hi=x.precio*1.035;const pts=(x.perfil||[]).filter(p=>p[0]>=lo&&p[0]<=hi);
  if(!pts.length){sv.innerHTML='';return}const mx=Math.max(...pts.map(p=>Math.abs(p[1])))||1;const y=k=>H-16-(k-lo)/(hi-lo)*(H-32);const cx=pad+(W-pad-14)/2,bw=(W-pad-14)/2;const bh=Math.max(3,Math.min(11,(H-32)/pts.length*.8));
- let o=`<defs><filter id="gl"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><line x1="${cx}" x2="${cx}" y1="8" y2="${H-8}" stroke="rgba(255,255,255,.12)"/>`;
- pts.forEach(([k,v])=>{const w=Math.abs(v)/mx*bw,yy=y(k),hl=k===x.muro||k===x.suelo;o+=`<rect x="${v>=0?cx:cx-w}" y="${yy-bh/2}" width="${w}" height="${bh}" rx="2" fill="${hl?'#ffd60a':v>=0?'#30e07a':'#ff4d5e'}" opacity="${hl?1:.75}" ${hl?'filter="url(#gl)"':''}/>`});
- const lab=(k,t,c)=>k==null?'':`<line x1="${pad}" x2="${W-8}" y1="${y(k)}" y2="${y(k)}" stroke="${c}" stroke-dasharray="5 4" opacity=".7"/><text x="${pad-8}" y="${y(k)+6}" fill="${c}" text-anchor="end" font-size="17" font-weight="800" font-family="-apple-system,Inter,sans-serif">${f(k)}</text><text x="${W-10}" y="${y(k)-7}" fill="${c}" text-anchor="end" font-size="14" font-weight="800" font-family="-apple-system,Inter,sans-serif">${t}</text>`;
- o+=lab(x.muro,'MURO','#ffd60a')+lab(x.suelo,'SUELO','#30e07a')+lab(x.cambio,'cambio','#9aa0a6');
- o+=`<line x1="${pad}" x2="${W-8}" y1="${y(x.precio)}" y2="${y(x.precio)}" stroke="#fff" stroke-width="2"/><text x="${pad-8}" y="${y(x.precio)+6}" fill="#fff" text-anchor="end" font-size="17" font-weight="800" font-family="-apple-system,Inter,sans-serif">${f(x.precio)}</text>`;sv.innerHTML=o;}
+ let o=`<line x1="${cx}" x2="${cx}" y1="8" y2="${H-8}" stroke="rgba(8,17,31,.14)"/>`;
+ pts.forEach(([k,v])=>{const w=Math.abs(v)/mx*bw,yy=y(k),hl=k===x.muro||k===x.suelo;o+=`<rect x="${v>=0?cx:cx-w}" y="${yy-bh/2}" width="${w}" height="${bh}" rx="2" fill="${hl?'#1544e0':v>=0?'#12a06a':'#d9384c'}" opacity="${hl?1:.72}"/>`});
+ // Las cifras de la izquierda se separan entre sí para que no se pisen; la línea sigue en su precio.
+ const N=[[x.muro,'MURO','#1544e0'],[x.suelo,'SUELO','#0b7a52'],[x.cambio,'cambio','#5d6d84'],[x.precio,'','#08111f']].filter(n=>n[0]!=null).map(n=>({k:n[0],t:n[1],c:n[2],l:y(n[0]),q:y(n[0])})).sort((a,b)=>a.l-b.l);
+ const paso=ft+3;for(let r=0;r<20;r++)for(let i=1;i<N.length;i++){const d=paso-(N[i].q-N[i-1].q);if(d>0){N[i].q+=d/2;N[i-1].q-=d/2}}
+ N.forEach(n=>{const p=!n.t,ab=n.t==='SUELO';o+=`<line x1="${pad}" x2="${W-8}" y1="${n.l}" y2="${n.l}" stroke="${n.c}" ${p?'stroke-width="2"':'stroke-dasharray="5 4" opacity=".75"'}/><text x="${pad-8}" y="${n.q+ft*.35}" fill="${n.c}" text-anchor="end" font-size="${ft}" font-weight="700" font-family="Inter,sans-serif">${f(n.k)}</text>`+(p?'':`<text x="${W-10}" y="${n.l+(ab?ft:-6)}" fill="${n.c}" text-anchor="end" font-size="${ft-3}" font-weight="700" font-family="Inter,sans-serif">${n.t}</text>`)});
+ sv.innerHTML=o;}
 function historial(){const B=window.BT;if(!B)return;const fm=v=>v.toLocaleString('es-ES',{minimumFractionDigits:2})+' %';
  $('stN').textContent=B.dias;$('stW').textContent=fm(B.tranquilo.mov);$('stL').textContent=fm(B.nervioso.mov);
  $('hSum').textContent=B.tranquilo.n+' tranquilos · '+B.nervioso.n+' nerviosos';
