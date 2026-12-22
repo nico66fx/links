@@ -32,7 +32,7 @@
 
     <link rel="stylesheet" href="assets/v2.css">
     <link rel="stylesheet" href="assets/v3.css">
-    <link rel="stylesheet" href="assets/v4.css?v=nav1">
+    <link rel="stylesheet" href="assets/v4.css?v=fon1">
     <script src="assets/v4.js?v=nav1" defer></script>
     <script src="assets/v2.js" defer></script>
     <!-- la foto del hero es lo primero que se ve: se pide cuanto antes -->
@@ -72,7 +72,7 @@
       "name": "¿En qué plataformas funcionan los bots?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "En MetaTrader 4 y MetaTrader 5: cada bot indica en su lección para cuál es. Funcionan en cualquier bróker que permita bots, y dentro tienes la guía para tenerlos 24 horas en un VPS. Las herramientas de análisis y los indicadores usan TradingView y el navegador."
+        "text": "En MetaTrader 4 y MetaTrader 5: cada bot indica en su lección para cuál es. RAW NASDAQ tiene además versión para NinjaTrader 8, para futuros (MNQ y NQ). Funcionan en cualquier bróker que permita bots, y dentro tienes la guía para tenerlos 24 horas en un VPS. Las herramientas de análisis y los indicadores usan TradingView y el navegador."
       }
     },
     {
@@ -80,7 +80,7 @@
       "name": "¿Cómo se instalan?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Cada bot tiene su lección con vídeo y manual: copias el archivo del bot en la carpeta de MetaTrader, cargas su configuración y listo. Si te atascas, te ayudo en la comunidad o por mensaje hasta que esté corriendo."
+        "text": "Cada bot tiene su lección con la instalación paso a paso: copias el archivo del bot en la carpeta de MetaTrader, cargas su configuración y listo. Si te atascas, te ayudo en la comunidad o por mensaje hasta que esté corriendo."
       }
     },
     {
@@ -136,7 +136,7 @@
       "name": "¿Sirve para cuentas de fondeo?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sí, con DUAL XAU 2.3: es el bot pensado y probado para evaluaciones de prop firm, y lo recomiendo en FTMO. EURUSD Scalp, al ser un grid, no es apto. Configura tu fondeo."
+        "text": "Sí, con DUAL XAU 2.4: es el bot pensado y probado para evaluaciones de prop firm, y lo recomiendo en FTMO. EURUSD Scalp, al ser un grid, no es apto. Configura tu fondeo."
       }
     },
     {
@@ -144,7 +144,7 @@
       "name": "¿Con cuánto empiezo?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Desde 50 € en cuenta cent con el bot de oro (RAW XAU 3.3, para MT5). Opera solo con capital que puedas permitirte perder."
+        "text": "Desde 50 € en cuenta cent con el bot de oro (RAW XAU 4.0, para MT5). Opera solo con capital que puedas permitirte perder."
       }
     },
     {
@@ -305,7 +305,7 @@
                     </p>
                     <p class="eyebrow">nico66fx PRO</p>
                     <h1 id="titulo">Mis bots de trading, <span>listos para tu MetaTrader.</span></h1>
-                    <p class="hero__sub">Descargas los bots que he creado yo, cada uno con su manual y su vídeo de instalación. Y además tienes la web en directo de RAW NASDAQ, indicadores, 19 secciones de contenido (también para crear tus propios bots) y la comunidad en Skool.</p>
+                    <p class="hero__sub">Bots que he creado yo, para tu propia cuenta o para pasar un fondeo, con la instalación paso a paso. Y además tienes la web en directo de RAW NASDAQ, indicadores, 19 secciones de contenido (también para crear tus propios bots) y la comunidad en Skool.</p>
                     <div class="hero4__cta">
                         <a href="#precio" class="btn btn-primary btn--lg" data-evt="pro_hero_click" data-evt-cta="planes">Ver planes <svg class="ico" aria-hidden="true"><use href="#i-abajo"/></svg></a>
                         <a href="#productos" class="btn btn-secondary btn--lg" data-evt="pro_hero_click" data-evt-cta="bots">Ver los bots</a>
@@ -332,7 +332,7 @@
                         <li style="--a:45deg"><a class="nodo" href="../tools/"><span class="nodo__ico"><svg class="ico" aria-hidden="true"><use href="#i-medidor"/></svg></span><span class="nodo__t">Herramientas</span><span class="nodo__d">Para analizar backtests</span></a></li>
                         <li style="--a:90deg"><a class="nodo" href="#comunidad"><span class="nodo__ico"><svg class="ico" aria-hidden="true"><use href="#i-usuarios"/></svg></span><span class="nodo__t">Comunidad</span><span class="nodo__d">270+ en Skool</span></a></li>
                         <li style="--a:135deg"><a class="nodo" href="#ecosistema"><span class="nodo__ico"><svg class="ico" aria-hidden="true"><use href="#i-birrete"/></svg></span><span class="nodo__t">19 secciones</span><span class="nodo__d">De instalar a crear bots</span></a></li>
-                        <li style="--a:180deg"><a class="nodo" href="fondeo/"><span class="nodo__ico"><svg class="ico" aria-hidden="true"><use href="#i-escudo"/></svg></span><span class="nodo__t">Fondeo</span><span class="nodo__d">Bot para cuentas de fondeo</span></a></li>
+                        <li style="--a:180deg"><a class="nodo" href="#fondeo"><span class="nodo__ico"><svg class="ico" aria-hidden="true"><use href="#i-escudo"/></svg></span><span class="nodo__t">Fondeo</span><span class="nodo__d">Bot para cuentas de fondeo</span></a></li>
                         <li style="--a:225deg"><a class="nodo" href="helios/"><span class="nodo__ico"><svg class="ico" aria-hidden="true"><use href="#i-capas"/></svg></span><span class="nodo__t">Cartera HELIOS</span><span class="nodo__d">10 estrategias en un bot</span></a></li>
                     </ul>
                 </nav>
@@ -365,6 +365,40 @@
             </div>
         </section>
 
+        <!-- C0 · FONDEO: qué bot va en cada empresa · 23/12. Fuente: normas leídas el 10/12/2026 -->
+        <section id="fondeo" class="seccion fon" aria-labelledby="fon-titulo">
+            <div class="wrap">
+                <header class="cabecera">
+                    <p class="eyebrow">Cuentas de fondeo</p>
+                    <h2 id="fon-titulo" class="h2">¿Qué bot va en tu empresa de fondeo?</h2>
+                    <p class="lead">Para pasar un examen, el bot es DUAL XAU. Pero no todas las empresas dejan usar bots, así que mira la tuya antes de pagar.</p>
+                </header>
+                <ul class="fon__lista">
+                    <li class="fon__c fon__c--si">
+                        <p class="fon__k">Sí, la que recomiendo</p>
+                        <h3>FTMO, 2 fases</h3>
+                        <p>Permite bots aunque no los hayas programado tú. Mejor desde 10K, para que entren el oro y el DAX. Avisa de que, si mucha gente usa el mismo bot, puede denegar cuentas.</p>
+                    </li>
+                    <li class="fon__c fon__c--ojo">
+                        <p class="fon__k">Pregunta antes por escrito</p>
+                        <h3>The5ers, Orion, Atlas, Upcomers y Wall Street Funded</h3>
+                        <p>Admiten bots, pero ponen pegas a que varias personas hagan las mismas operaciones. Pídelo a su soporte y guarda la respuesta.</p>
+                    </li>
+                    <li class="fon__c fon__c--no">
+                        <p class="fon__k">Con estos bots, no</p>
+                        <h3>FundedNext, Funding Pips, Bullwaves Prime, NYS Markets y Space Funded</h3>
+                        <p>Solo dejan bots hechos por ti o aprobados por ellos, o no quieren que lo use más gente.</p>
+                    </li>
+                </ul>
+                <p class="fon__fut"><strong>¿Futuros?</strong> El bot para NinjaTrader es RAW NASDAQ. En Apex, Take Profit Trader, Alpha Futures y Topstep no lo puedes usar. En Lucid y MyFundedFutures, pregunta antes.</p>
+                <div class="fon__cta">
+                    <a href="https://wa.me/34644706334?text=Buenas%20Nico%21%20Vengo%20de%20la%20web%20y%20quiero%20pasar%20una%20cuenta%20de%20fondeo.%0AEmpresa%20y%20tama%C3%B1o%20de%20cuenta%20" class="btn btn-primary btn--lg" target="_blank" rel="noopener" data-evt="pro_whatsapp_click">Dime tu empresa y te digo<span class="sr"> (WhatsApp, se abre en una pestaña nueva)</span></a>
+                    <a href="fondeo/" class="btn btn-secondary btn--lg">Ver el configurador</a>
+                </div>
+                <p class="fon__nota">Normas leídas en las webs oficiales el 10/12/2026. Cambian a menudo, revisa siempre el contrato. Pasar un examen no está garantizado.</p>
+            </div>
+        </section>
+
         <!-- C · HERRAMIENTAS Y PRODUCTOS: cuatro bots y el resto plegado -->
         <section id="productos" class="seccion seccion--alt" aria-labelledby="prod-titulo">
             <span id="fabrica" class="ancla-antigua" aria-hidden="true"></span>
@@ -378,13 +412,13 @@
                 <ul class="productos">
                     <li class="tarjeta card-glass">
                         <p class="tarjeta__k prod__k"><span class="ico-tile" aria-hidden="true"><svg class="ico"><use href="#i-monedas"/></svg></span>Oro · MT5</p>
-                        <h3>RAW XAU 3.3</h3>
+                        <h3>RAW XAU 4.0</h3>
                         <p>Oro (XAUUSD) en M5. El más sencillo para empezar.</p>
                         <p class="tarjeta__dato">Desde 50&nbsp;€ en cuenta cent</p>
                     </li>
                     <li class="tarjeta card-glass">
                         <p class="tarjeta__k prod__k"><span class="ico-tile" aria-hidden="true"><svg class="ico"><use href="#i-escudo"/></svg></span>Fondeo · MT5</p>
-                        <h3>DUAL XAU 2.3</h3>
+                        <h3>DUAL XAU 2.4</h3>
                         <p>Sistema orientado a fondeo. Oro y DAX, pensado y probado para evaluaciones de prop firm.</p>
                         <a class="tarjeta__enlace" href="fondeo/">Configura tu <span class="nw">fondeo <svg class="ico" aria-hidden="true"><use href="#i-flecha"/></svg></span></a>
                     </li>
@@ -400,9 +434,9 @@
                         <a class="tarjeta__enlace" href="helios/">Ver <span class="nw">HELIOS H1 <svg class="ico" aria-hidden="true"><use href="#i-flecha"/></svg></span></a>
                     </li>
                     <li class="tarjeta card-glass">
-                        <p class="tarjeta__k prod__k"><span class="ico-tile" aria-hidden="true"><svg class="ico"><use href="#i-velas"/></svg></span>Nasdaq · MT5</p>
-                        <h3>RAW NASDAQ 1.22</h3>
-                        <p>Centrado en la apertura de Nueva York. Una decisión al día. Sin martingala ni grid.</p>
+                        <p class="tarjeta__k prod__k"><span class="ico-tile" aria-hidden="true"><svg class="ico"><use href="#i-velas"/></svg></span>Nasdaq · MT5 y NinjaTrader</p>
+                        <h3>RAW NASDAQ 2.2</h3>
+                        <p>Centrado en la apertura de Nueva York. Una decisión al día. Sin martingala ni grid. Y si operas futuros, tienes la versión para NinjaTrader&nbsp;8 (MNQ y NQ).</p>
                         <p class="tarjeta__dato">En directo en RAW NASDAQ PRO LIVE</p>
                         <a class="tarjeta__enlace" href="#live" data-evt="pro_live_click">Verlo en <span class="nw">directo <svg class="ico" aria-hidden="true"><use href="#i-flecha"/></svg></span></a>
                     </li>
@@ -611,7 +645,7 @@
                     <li class="paso card-glass">
                         <span class="paso__n" aria-hidden="true"><svg class="ico"><use href="#i-libro"/></svg></span>
                         <h3>Empiezas por «Empieza aquí»</h3>
-                        <p>Eliges el bot según tu capital y tu objetivo, descargas el bot y su manual, y lo instalas con su vídeo.</p>
+                        <p>Eliges el bot según tu capital y tu objetivo, lo descargas y lo instalas siguiendo los pasos de su lección.</p>
                     </li>
                     <li class="paso card-glass">
                         <span class="paso__n" aria-hidden="true"><svg class="ico"><use href="#i-matraz"/></svg></span>
@@ -661,7 +695,7 @@
                     <div class="com-video__txt">
                         <p class="eyebrow">Por dentro · 1:34</p>
                         <h3>Así es la comunidad PRO por dentro</h3>
-                        <p>El aula con las 19 secciones de contenido, los bots con su manual y su vídeo de instalación, las novedades y el feed donde se comparten pruebas y dudas.</p>
+                        <p>El aula con las 19 secciones de contenido, los bots con su instalación paso a paso, las novedades y el feed donde se comparten pruebas y dudas.</p>
                     </div>
                     <div class="video-card">
                         <video playsinline preload="none" poster="assets/video/nico66fx_PRO_por_dentro.jpg" aria-label="Vídeo: la comunidad nico66fx PRO por dentro">
@@ -1036,11 +1070,11 @@
                     </details>
                     <details name="faq">
                         <summary><span>¿En qué plataformas funcionan los bots?</span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
-                        <p class="faq__resp">En MetaTrader 4 y MetaTrader 5: cada bot indica en su lección para cuál es. Funcionan en cualquier bróker que permita bots, y dentro tienes la guía para tenerlos 24 horas en un VPS. Las herramientas de análisis y los indicadores usan TradingView y el navegador.</p>
+                        <p class="faq__resp">En MetaTrader 4 y MetaTrader 5: cada bot indica en su lección para cuál es. RAW NASDAQ tiene además versión para NinjaTrader 8, para futuros (MNQ y NQ). Funcionan en cualquier bróker que permita bots, y dentro tienes la guía para tenerlos 24 horas en un VPS. Las herramientas de análisis y los indicadores usan TradingView y el navegador.</p>
                     </details>
                     <details name="faq">
                         <summary><span>¿Cómo se instalan?</span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
-                        <p class="faq__resp">Cada bot tiene su lección con vídeo y manual: copias el archivo del bot en la carpeta de MetaTrader, cargas su configuración y listo. Si te atascas, te ayudo en la comunidad o por mensaje hasta que esté corriendo.</p>
+                        <p class="faq__resp">Cada bot tiene su lección con la instalación paso a paso: copias el archivo del bot en la carpeta de MetaTrader, cargas su configuración y listo. Si te atascas, te ayudo en la comunidad o por mensaje hasta que esté corriendo.</p>
                     </details>
                     <details name="faq">
                         <summary><span>¿Necesito un VPS?</span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
@@ -1068,11 +1102,11 @@
                     </details>
                     <details name="faq">
                         <summary><span>¿Sirve para cuentas de fondeo?</span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
-                        <p class="faq__resp">Sí, con DUAL XAU 2.3: es el bot pensado y probado para evaluaciones de prop firm, y lo recomiendo en FTMO. EURUSD Scalp, al ser un grid, no es apto. <a class="enlace" href="fondeo/">Configura tu fondeo</a>.</p>
+                        <p class="faq__resp">Sí, con DUAL XAU 2.4: es el bot pensado y probado para evaluaciones de prop firm, y lo recomiendo en FTMO. EURUSD Scalp, al ser un grid, no es apto. <a class="enlace" href="fondeo/">Configura tu fondeo</a>.</p>
                     </details>
                     <details name="faq">
                         <summary><span>¿Con cuánto empiezo?</span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
-                        <p class="faq__resp">Desde 50&nbsp;€ en cuenta cent con el bot de oro (RAW XAU 3.3, para MT5). Opera solo con capital que puedas permitirte perder.</p>
+                        <p class="faq__resp">Desde 50&nbsp;€ en cuenta cent con el bot de oro (RAW XAU 4.0, para MT5). Opera solo con capital que puedas permitirte perder.</p>
                     </details>
                     <details name="faq">
                         <summary><span>Ya soy miembro con el mensual o el lifetime. ¿Cambia algo?</span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
