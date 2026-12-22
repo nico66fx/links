@@ -233,19 +233,19 @@
         indicators: new Set(['EMA 200', 'RSI']),
         exits: new Set(['TP por ratio riesgo/beneficio']),
         filters: new Set(['Filtro de spread', 'Magic number']),
-        visuals: new Set(['Zonas / cajas en el gráfico', 'Etiquetas de señal']),
+        visuals: new Set(['Zonas / cajas en el gráfico', 'Etiquetas de aviso']),
         iextras: new Set(['Alertas']),
         safety: new Set(),
       };
 
       const DATA = {
         indicators: ['EMA / SMA', 'EMA 200', 'RSI', 'MACD', 'Bandas de Bollinger', 'ATR', 'ADX', 'Estocástico', 'VWAP', 'Supertrend', 'Ichimoku', 'Price Action', 'Soportes / Resistencias', 'Fibonacci', 'Volumen', 'Pivot Points'],
-        exits: ['TP fijo en pips', 'TP por ratio riesgo/beneficio', 'Trailing stop', 'Breakeven', 'Cierre parcial', 'Señal contraria', 'Cierre por tiempo'],
+        exits: ['TP fijo en pips', 'TP por ratio riesgo/beneficio', 'Trailing stop', 'Breakeven', 'Cierre parcial', 'Aviso contrario', 'Cierre por tiempo'],
         filters: ['Filtro de sesión (horario)', 'Filtro de días', 'Máximo de trades abiertos', 'Drawdown diario máximo', 'Filtro de spread', 'Solo compras', 'Solo ventas', 'Magic number', 'Panel en el gráfico', 'Alertas push'],
-        visuals: ['Zonas / cajas en el gráfico', 'Líneas / niveles', 'Flechas de señal', 'Etiquetas de señal', 'Coloreado de velas', 'Fondo según condición', 'Panel / tabla con datos'],
+        visuals: ['Zonas / cajas en el gráfico', 'Líneas / niveles', 'Flechas de aviso', 'Etiquetas de aviso', 'Coloreado de velas', 'Fondo según condición', 'Panel / tabla con datos'],
         iextras: ['Alertas', 'Multi-timeframe (MTF)', 'Filtro de tendencia', 'Cuenta atrás de vela', 'Marca de agua / branding'],
         safetyMQL: [
-          'Señales solo en barra cerrada (sin look-ahead ni repaint)',
+          'Avisos solo en barra cerrada (sin look-ahead ni repaint)',
           'Stop Loss SIEMPRE presente en cada operación',
           'Lotes normalizados a min/max/step (sin división por cero)',
           'Comprobar el resultado de cada OrderSend / retcode',
@@ -256,7 +256,7 @@
         ],
         safetyPine: [
           'Sin repaint: solo barras cerradas, sin barras futuras',
-          'Confirmar señales con barstate.isconfirmed',
+          'Confirmar avisos con barstate.isconfirmed',
           'Nada de request.security con lookahead activado',
           'Inputs configurables y bien agrupados',
           'Declarar supuestos y limitaciones en comentarios',
@@ -382,7 +382,7 @@
           out += `qué métricas mirar (Profit Factor, drawdown, expectancy, Sharpe/Sortino, nº de trades) y cómo detectar sobreajuste `;
           out += `(in-sample vs out-of-sample, walk-forward, Monte Carlo del orden de operaciones).\n`;
         } else {
-          out += `3. CÓMO PROBARLO: cómo comprobar que NO repinta (recargar y comparar señales históricas vs en vivo) y en qué casos falla.\n`;
+          out += `3. CÓMO PROBARLO: cómo comprobar que NO repinta (recargar y comparar avisos históricos vs en vivo) y en qué casos falla.\n`;
         }
         out += `4. VEREDICTO claro y directo: ¿esto es plausible o tiene pinta de humo? Sin suavizar.\n\n`;
         out += `[Pega aquí el código que te dio Claude]`;
