@@ -350,19 +350,7 @@ html[data-precios="bf"] .hero__precio{font-size:1.05rem}
 @media (max-width:599px){.xband__sep{display:none}}
 
 /* --- FONDEO: qué bot va en cada empresa (23/12) ---------------------------- */
-.fon__lista{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
-.fon__c{--c:var(--ok);padding:20px;border-radius:var(--radio-s);background:var(--surface);box-shadow:var(--sh-1),inset 0 0 0 1px var(--hair);border-top:4px solid var(--c)}
-.fon__c--ojo{--c:#b45309}
-.fon__c--no{--c:#b42318}
-.fon__c .fon__k{font-size:.875rem;font-weight:600;color:var(--c)}
-.fon__c h3{margin:6px 0 8px;font-size:1.15rem;line-height:1.3;text-wrap:balance}
-.fon__c p{font-size:.9375rem;line-height:1.55;color:var(--ink-2)}
-.fon__fut{margin-top:18px;max-width:62em;font-size:1rem;line-height:1.6;color:var(--ink-2)}
-.fon__fut strong{color:var(--ink)}
-.fon__cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .fon__nota{margin-top:14px;font-size:.8125rem;line-height:1.5;color:var(--ink-3)}
-@media (min-width:900px){.fon__lista{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.fon__c{padding:26px 24px}}
-@media (max-width:520px){.fon__cta .btn{width:100%}}
 .pagos__paypal{margin:14px auto 0;padding:12px 16px;max-width:620px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px var(--hair);font-size:.9375rem;line-height:1.7;color:var(--ink-2)}
 .pagos__paypal strong{color:var(--ink)}
 .pagos__paypal .enlace{white-space:nowrap}

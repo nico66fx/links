@@ -1,0 +1,85 @@
+/* Canales tipo Apple TV en /pro (23/12/2026): un escenario con la captura y debajo una fila pequeña.
+   Lo usan #productos (bots) y #fondeo (empresas). Lógica en tvx.js; sin JS se ve todo apilado. */
+.tvx{--c-fondo:#0b111c}
+.tvx__esc{display:grid;gap:12px}
+.tvx.lista .tvx__esc>*{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .35s var(--ease-out),visibility 0s .35s}
+.tvx.lista .tvx__esc>[data-on]{opacity:1;visibility:visible;transition:opacity .35s var(--ease-out)}
+
+/* escenario de los bots */
+.tvx__f{position:relative;isolation:isolate;overflow:hidden;min-height:300px;display:flex;align-items:flex-end;border-radius:20px;background:var(--c-fondo);color:#fff;box-shadow:var(--sh-3)}
+.tvx__bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.tvx__f::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,17,28,.05) 0,rgba(11,17,28,.72) 46%,rgba(11,17,28,.97) 82%)}
+.tvx__f[data-on] .tvx__bg{animation:tvx-zoom 9s var(--ease-out) both}
+@keyframes tvx-zoom{from{transform:scale(1.07)}to{transform:none}}
+.tvx__in{padding:20px;max-width:34rem}
+.tvx__ch{display:inline-block;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.16);font-size:.8125rem;font-weight:600;color:#fff}
+.tvx__in h3{margin-top:10px;color:#fff;font-size:clamp(1.6rem,1.2rem + 1.8vw,2.4rem);line-height:1.05;letter-spacing:-.03em}
+.tvx__s{margin-top:6px;font-size:.875rem;font-weight:600;color:#b9c6da}
+.tvx__p{margin-top:10px;font-size:.9688rem;line-height:1.5;color:#e4ebf5}
+.tvx__in .btn{margin-top:16px}
+
+/* fila de canales */
+.tvx__rail{display:flex;gap:12px;margin:4px calc(-1*var(--gutter)) 0;padding:12px var(--gutter) 14px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:var(--gutter);scrollbar-width:none}
+.tvx__rail::-webkit-scrollbar{display:none}
+.tvx__rail>li{flex:0 0 132px;scroll-snap-align:start}
+.cnl,.app{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cnl{display:block;width:100%}
+.cnl__a{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;border-radius:12px;background:var(--c-fondo);box-shadow:var(--sh-2);transition:transform .25s var(--ease-out),box-shadow .25s var(--ease-out)}
+.cnl__a>img{width:100%;height:100%;object-fit:cover;object-position:50% 0;opacity:.75;transition:opacity .25s}
+.cnl__a::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,17,28,0) 30%,rgba(11,17,28,.8))}
+.cnl__l{position:absolute;left:9px;bottom:9px;z-index:1;display:flex;gap:4px}
+.cnl__l img{width:30px;height:30px;border-radius:8px;box-shadow:0 3px 8px rgba(0,0,0,.4)}
+.cnl__b{position:absolute;left:0;bottom:0;z-index:2;width:100%;height:3px;background:#fff;transform:scaleX(0);transform-origin:0 50%}
+.cnl__t{display:block;margin-top:8px;font-size:.8125rem;font-weight:600;line-height:1.25;color:var(--ink-2)}
+.cnl[aria-pressed=true] .cnl__a{box-shadow:0 0 0 2px var(--canvas-alt),0 0 0 4.5px var(--brand),var(--sh-3)}
+.cnl[aria-pressed=true] .cnl__a>img{opacity:1}
+.cnl[aria-pressed=true] .cnl__t{color:var(--ink)}
+.tvx.rueda .cnl[aria-pressed=true] .cnl__b{animation:tvx-barra 5s linear both}
+@keyframes tvx-barra{to{transform:none}}
+
+/* empresas: respuesta + rejilla de apps */
+.emp{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 16px;align-items:start;align-content:center;padding:20px;border-radius:20px;background:var(--c-fondo);color:#e4ebf5;box-shadow:var(--sh-3)}
+.emp__luz{position:absolute;inset:0;z-index:-1;opacity:.5;filter:blur(46px) saturate(1.5)}
+.emp__luz img{position:absolute;right:-8%;top:-40%;width:60%;height:auto}
+.emp::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,var(--c-fondo) 42%,rgba(11,17,28,.72))}
+.emp__l{width:64px;height:64px;display:grid;place-items:center;overflow:hidden;border-radius:15px;background:#fff;color:#0b111c;font-size:.875rem;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.emp__l img,.app__i img{width:100%;height:100%;object-fit:cover}
+.emp__n{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-weight:600;color:#fff}
+.emp__v{padding:2px 10px;border-radius:999px;font-size:.8125rem;font-weight:700;color:#06210f;background:#3cf28c}
+.emp__v--ojo{color:#2a1c00;background:#ffd60a}
+.emp__v--no{color:#fff;background:#d92d3f}
+.emp h3{margin-top:8px;color:#fff;font-size:clamp(1.2rem,1rem + .9vw,1.6rem);line-height:1.15}
+.emp__in>p:last-child{margin-top:8px;font-size:.9688rem;line-height:1.5}
+.emp__b{grid-column:1/-1}
+.apps{margin-top:20px}
+.apps__t{margin:0 0 10px;font-size:.875rem;font-weight:600;color:var(--ink-3)}
+.apps ul+.apps__t{margin-top:18px}
+.apps ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:14px 8px}
+.app{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;width:100%}
+.app__i{width:56px;height:56px;display:grid;place-items:center;overflow:hidden;border-radius:14px;background:#fff;font-size:.8125rem;color:var(--ink);box-shadow:var(--sh-2),inset 0 0 0 1px var(--hair);transition:transform .22s var(--ease-out),box-shadow .22s var(--ease-out)}
+.app__t{font-size:.75rem;font-weight:500;line-height:1.2;text-align:center;color:var(--ink-2)}
+.app__m{position:absolute;left:calc(50% + 17px);top:-4px;width:15px;height:15px;border-radius:50%;background:#12a05c;box-shadow:0 0 0 2.5px var(--canvas)}
+.app__m--ojo{background:#f2b600;border-radius:4px}
+.app__m--no{background:#d92d3f}
+.app__m--no::after{content:"";position:absolute;left:4px;right:4px;top:6.5px;height:2px;border-radius:2px;background:#fff}
+.app[aria-pressed=true] .app__i{box-shadow:0 0 0 2px var(--canvas),0 0 0 4.5px var(--brand)}
+.app[aria-pressed=true] .app__t{color:var(--ink);font-weight:700}
+.cnl:focus-visible .cnl__a,.app:focus-visible .app__i{outline:3px solid var(--brand);outline-offset:4px}
+.cnl:active .cnl__a,.app:active .app__i{transform:scale(.96)}
+@media (hover:hover) and (pointer:fine){.cnl:hover .cnl__a{transform:translateY(-3px) scale(1.05);box-shadow:var(--sh-3)}.cnl:hover .cnl__a>img{opacity:1}.app:hover .app__i{transform:scale(1.1)}}
+@media (min-width:760px){
+  .tvx__f{min-height:330px;align-items:center}
+  .tvx__bg{left:auto;right:0;width:74%}
+  .tvx__f::after{background:linear-gradient(90deg,var(--c-fondo) 30%,rgba(11,17,28,.8) 48%,rgba(11,17,28,.08) 82%)}
+  .tvx__in{padding:32px 36px;max-width:27rem}
+  .tvx__rail{margin-inline:-8px;padding-inline:8px;scroll-padding-inline:8px}
+  .tvx__rail>li{flex:1 0 140px}
+  .emp{grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:24px;padding:28px 32px}
+  .emp__l{width:92px;height:92px;border-radius:21px;font-size:1.1rem}
+  .emp__in{max-width:40rem}
+  .emp__b{grid-column:auto}
+  .apps ul{grid-template-columns:repeat(auto-fill,minmax(82px,82px))}
+  .app__i{width:64px;height:64px;border-radius:15px}
+  .app__m{left:calc(50% + 21px)}
+}
+@media (prefers-reduced-motion:reduce){.tvx *{animation:none!important;transition:none!important}}

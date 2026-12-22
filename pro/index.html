@@ -33,8 +33,10 @@
     <link rel="stylesheet" href="assets/v2.css">
     <link rel="stylesheet" href="assets/v3.css">
     <link rel="stylesheet" href="assets/v4.css?v=pp1">
+    <link rel="stylesheet" href="assets/tvx.css?v=1">
     <script src="assets/v4.js?v=nav1" defer></script>
     <script src="assets/v2.js" defer></script>
+    <script src="assets/tvx.js?v=1" defer></script>
     <!-- la foto del hero es lo primero que se ve: se pide cuanto antes -->
     <link rel="preload" as="image" href="assets/proto/live_grafico.webp" type="image/webp">
 
@@ -365,106 +367,199 @@
             </div>
         </section>
 
-        <!-- C0 · FONDEO: qué bot va en cada empresa · 23/12. Fuente: normas leídas el 10/12/2026 -->
+        <!-- C0 · FONDEO: app por empresa · 23/12 (assets/tvx.js). Fuente: normas leídas el 10/12/2026 -->
         <section id="fondeo" class="seccion fon" aria-labelledby="fon-titulo">
             <div class="wrap">
                 <header class="cabecera">
                     <p class="eyebrow">Cuentas de fondeo</p>
-                    <h2 id="fon-titulo" class="h2">¿Qué bot va en tu empresa de fondeo?</h2>
-                    <p class="lead">Para pasar un examen, el bot es DUAL XAU. Pero no todas las empresas dejan usar bots, así que mira la tuya antes de pagar.</p>
+                    <h2 id="fon-titulo" class="h2">¿Tu empresa de fondeo deja usar bots?</h2>
+                    <p class="lead">Pulsa la tuya antes de pagar el examen.</p>
                 </header>
-                <ul class="fon__lista">
-                    <li class="fon__c fon__c--si">
-                        <p class="fon__k">Sí, la que recomiendo</p>
-                        <h3>FTMO, 2 fases</h3>
-                        <p>Permite bots aunque no los hayas programado tú. Mejor desde 10K, para que entren el oro y el DAX. Avisa de que, si mucha gente usa el mismo bot, puede denegar cuentas.</p>
-                    </li>
-                    <li class="fon__c fon__c--ojo">
-                        <p class="fon__k">Pregunta antes por escrito</p>
-                        <h3>The5ers, Orion, Atlas, Upcomers y Wall Street Funded</h3>
-                        <p>Admiten bots, pero ponen pegas a que varias personas hagan las mismas operaciones. Pídelo a su soporte y guarda la respuesta.</p>
-                    </li>
-                    <li class="fon__c fon__c--no">
-                        <p class="fon__k">Con estos bots, no</p>
-                        <h3>FundedNext, Funding Pips, Bullwaves Prime, NYS Markets y Space Funded</h3>
-                        <p>Solo dejan bots hechos por ti o aprobados por ellos, o no quieren que lo use más gente.</p>
-                    </li>
-                </ul>
-                <p class="fon__fut"><strong>¿Futuros?</strong> El bot para NinjaTrader es RAW NASDAQ. En Apex, Take Profit Trader, Alpha Futures y Topstep no lo puedes usar. En Lucid y MyFundedFutures, pregunta antes.</p>
-                <div class="fon__cta">
-                    <a href="https://wa.me/34644706334?text=Buenas%20Nico%21%20Vengo%20de%20la%20web%20y%20quiero%20pasar%20una%20cuenta%20de%20fondeo.%0AEmpresa%20y%20tama%C3%B1o%20de%20cuenta%20" class="btn btn-primary btn--lg" target="_blank" rel="noopener" data-evt="pro_whatsapp_click">Dime tu empresa y te digo<span class="sr"> (WhatsApp, se abre en una pestaña nueva)</span></a>
-                    <a href="fondeo/" class="btn btn-secondary btn--lg">Ver el configurador</a>
+                <div class="tvx tvx--emp" data-tvx>
+                    <div class="tvx__esc">
+                        <article class="emp" id="eftmo" data-f="eftmo" data-on>
+                            <span class="emp__luz" aria-hidden="true"><img src="assets/proto/canales/ftmo.webp" width="144" height="144" loading="lazy" decoding="async" alt=""></span>
+                            <span class="emp__l"><img src="assets/proto/canales/ftmo.webp" width="144" height="144" loading="lazy" decoding="async" alt=""></span>
+                            <div class="emp__in"><p class="emp__n">FTMO <span class="emp__v emp__v--si">Sí</span></p><h3>DUAL XAU en el examen de 2 fases</h3><p>Permite bots aunque no los hayas programado tú. Mejor desde 10K, para que entren el oro y el DAX. Avisa de que, si mucha gente usa el mismo bot, puede denegar cuentas.</p></div>
+                            <a class="btn btn-primary emp__b" href="https://wa.me/34644706334?text=Buenas%20Nico%21%20Vengo%20de%20la%20web%20y%20quiero%20pasar%20una%20cuenta%20de%20fondeo%20de%20FTMO.%0ATama%C3%B1o%20de%20cuenta%20" target="_blank" rel="noopener" data-evt="pro_whatsapp_click">Pregúntame<span class="sr"> por FTMO (WhatsApp, se abre en una pestaña nueva)</span></a>
+                        </article>
+                        <article class="emp" id="ethe5ers" data-f="ethe5ers">
+                            <span class="emp__luz" aria-hidden="true"><img src="assets/proto/canales/the5ers.webp" width="144" height="144" loading="lazy" decoding="async" alt=""></span>
+                            <span class="emp__l"><img src="assets/proto/canales/the5ers.webp" width="144" height="144" loading="lazy" decoding="async" alt=""></span>
+                            <div class="emp__in"><p class="emp__n">The5ers <span class="emp__v emp__v--ojo">Pregunta antes</span></p><h3>Que te lo confirmen por escrito</h3><p>No quiere un bot con el que otros traders tengan las mismas operaciones. Pregunta a su soporte y guarda la respuesta.</p></div>
+                            <a class="btn btn-primary emp__b" href="https://wa.me/34644706334?text=Buenas%20Nico%21%20Vengo%20de%20la%20web%20y%20quiero%20pasar%20una%20cuenta%20de%20fondeo%20de%20The5ers.%0ATama%C3%B1o%20de%20cuenta%20" target="_blank" rel="noopener" data-evt="pro_whatsapp_click">Pregúntame<span class="sr"> por The5ers (WhatsApp, se abre en una pestaña nueva)</span></a>
+                        </article>
+                        <article class="emp" id="eorionfunded" data-f="eorionfunded">
+                            <span class="emp__luz" aria-hidden="true"><img src="assets/proto/canales/orion.webp" width="144" height="144" loading="lazy" decoding="async" alt=""></span>
+                            <span class="emp__l"><img src="assets/proto/canales/orion.webp" width="144" height="144" loading="lazy" decoding="async" alt=""></span>
+                            <div class="emp__in"><p class="emp__n">Orion Funded <span class="emp__v emp__v--ojo">Pregunta antes</span></p><h3>Que te lo confirmen por escrito</h3><p>Permite bots, pero prohíbe coordinar operaciones con otras cuentas. Pregunta a su soporte antes de pagar.</p></div>
+                            <a class="btn btn-primary emp__b" href="https://wa.me/34644706334?text=Buenas%20Nico%21%20Vengo%20de%20la%20web%20y%20quiero%20pasar%20una%20cuenta%20de%20fondeo%20de%20Orion%20Funded.%0ATama%C3%B1o%20de%20cuenta%20" target="_blank" rel="noopener" data-evt="pro_whatsapp_click">Pregúntame<span class="sr"> por Orion Funded (WhatsApp, se abre en una pestaña nueva)</span></a>
+                        </article>
+                        <article class="emp" id="eatlasfunded" data-f="eatlasfunded">
+                            <span class="emp__luz" aria-hidden="true"><img src="assets/proto/canales/atlas.webp" width="144" height="144" loading="lazy" decoding="async" alt=""></span>
+                            <span class="emp__l"><img src="assets/proto/canales/atlas.webp" width="144" height="144" loading="lazy" decoding="async" alt=""></span>
+                            <div class="emp__in"><p class="emp__n">Atlas Funded <span class="emp__v emp__v--ojo">Pregunta antes</span></p><h3>Que te lo confirmen por escrito</h3><p>Permite bots, pero operar igual que otro trader lo puede tratar como infracción.</p></div>
+                            <a class="btn btn-primary emp__b" href="https://wa.me/34644706334?text=Buenas%20Nico%21%20Vengo%20de%20la%20web%20y%20quiero%20pasar%20una%20cuenta%20de%20fondeo%20de%20Atlas%20Funded.%0ATama%C3%B1o%20de%20cuenta%20" target="_blank" rel="noopener" data-evt="pro_whatsapp_click">Pregúntame<span class="sr"> por Atlas Funded (WhatsApp, se abre en una pestaña nueva)</span></a>
+                        </article>
+                        <article class="emp" id="eupcomers" data-f="eupcomers">
+                            <span class="emp__luz" aria-hidden="true"><img src="assets/proto/canales/upcomers.webp" width="144" height="144" loading="lazy" decoding="async" alt=""></span>
+                            <span class="emp__l"><img src="assets/proto/canales/upcomers.webp" width="144" height="144" loading="lazy" decoding="async" alt=""></span>
+                            <div class="emp__in"><p class="emp__n">Upcomers <span class="emp__v emp__v--ojo">Pregunta antes</span></p><h3>Que te lo confirmen por escrito</h3><p>Permite bots, pero sus artículos se contradicen sobre si varias personas pueden usar el mismo.</p></div>
+                            <a class="btn btn-primary emp__b" href="https://wa.me/34644706334?text=Buenas%20Nico%21%20Vengo%20de%20la%20web%20y%20quiero%20pasar%20una%20cuenta%20de%20fondeo%20de%20Upcomers.%0ATama%C3%B1o%20de%20cuenta%20" target="_blank" rel="noopener" data-evt="pro_whatsapp_click">Pregúntame<span class="sr"> por Upcomers (WhatsApp, se abre en una pestaña nueva)</span></a>
+                        </article>
+                        <article class="emp" id="ewallstreetfunded" data-f="ewallstreetfunded">
+                            <span class="emp__luz" aria-hidden="true"><img src="assets/proto/canales/wsf.webp" width="144" height="144" loading="lazy" decoding="async" alt=""></span>
+                            <span class="emp__l"><img src="assets/proto/canales/wsf.webp" width="144" height="144" loading="lazy" decoding="async" alt=""></span>
+                            <div class="emp__in"><p class="emp__n">Wall Street Funded <span class="emp__v emp__v--ojo">Pregunta antes</span></p><h3>Mejor no pagues sin preguntar</h3><p>Sus condiciones prohíben que un grupo de traders use el mismo bot. Solo si te lo aprueban por escrito.</p></div>
+                            <a class="btn btn-primary emp__b" href="https://wa.me/34644706334?text=Buenas%20Nico%21%20Vengo%20de%20la%20web%20y%20quiero%20pasar%20una%20cuenta%20de%20fondeo%20de%20Wall%20Street%20Funded.%0ATama%C3%B1o%20de%20cuenta%20" target="_blank" rel="noopener" data-evt="pro_whatsapp_click">Pregúntame<span class="sr"> por Wall Street Funded (WhatsApp, se abre en una pestaña nueva)</span></a>
+                        </article>
+                        <article class="emp" id="efundednext" data-f="efundednext">
+                            <span class="emp__luz" aria-hidden="true"><img src="assets/proto/canales/fundednext.webp" width="144" height="144" loading="lazy" decoding="async" alt=""></span>
+                            <span class="emp__l"><img src="assets/proto/canales/fundednext.webp" width="144" height="144" loading="lazy" decoding="async" alt=""></span>
+                            <div class="emp__in"><p class="emp__n">FundedNext <span class="emp__v emp__v--no">No</span></p><h3>Con estos bots, no</h3><p>Prohíbe que varias personas operen el mismo bot.</p></div>
+                            <a class="btn btn-primary emp__b" href="https://wa.me/34644706334?text=Buenas%20Nico%21%20Vengo%20de%20la%20web%20y%20quiero%20pasar%20una%20cuenta%20de%20fondeo%20de%20FundedNext.%0ATama%C3%B1o%20de%20cuenta%20" target="_blank" rel="noopener" data-evt="pro_whatsapp_click">Pregúntame<span class="sr"> por FundedNext (WhatsApp, se abre en una pestaña nueva)</span></a>
+                        </article>
+                        <article class="emp" id="efundingpips" data-f="efundingpips">
+                            <span class="emp__luz" aria-hidden="true"><img src="assets/proto/canales/fundingpips.webp" width="144" height="144" loading="lazy" decoding="async" alt=""></span>
+                            <span class="emp__l"><img src="assets/proto/canales/fundingpips.webp" width="144" height="144" loading="lazy" decoding="async" alt=""></span>
+                            <div class="emp__in"><p class="emp__n">Funding Pips <span class="emp__v emp__v--no">No</span></p><h3>Con estos bots, no</h3><p>Un bot que abre solo tiene que ser tuyo.</p></div>
+                            <a class="btn btn-primary emp__b" href="https://wa.me/34644706334?text=Buenas%20Nico%21%20Vengo%20de%20la%20web%20y%20quiero%20pasar%20una%20cuenta%20de%20fondeo%20de%20Funding%20Pips.%0ATama%C3%B1o%20de%20cuenta%20" target="_blank" rel="noopener" data-evt="pro_whatsapp_click">Pregúntame<span class="sr"> por Funding Pips (WhatsApp, se abre en una pestaña nueva)</span></a>
+                        </article>
+                        <article class="emp" id="ebullwavesprime" data-f="ebullwavesprime">
+                            <span class="emp__luz" aria-hidden="true"><img src="assets/proto/canales/bullwaves.webp" width="144" height="144" loading="lazy" decoding="async" alt=""></span>
+                            <span class="emp__l"><img src="assets/proto/canales/bullwaves.webp" width="144" height="144" loading="lazy" decoding="async" alt=""></span>
+                            <div class="emp__in"><p class="emp__n">Bullwaves Prime <span class="emp__v emp__v--no">No</span></p><h3>Con estos bots, no</h3><p>Solo admite bots que haya aprobado ella antes, y no publica la lista.</p></div>
+                            <a class="btn btn-primary emp__b" href="https://wa.me/34644706334?text=Buenas%20Nico%21%20Vengo%20de%20la%20web%20y%20quiero%20pasar%20una%20cuenta%20de%20fondeo%20de%20Bullwaves%20Prime.%0ATama%C3%B1o%20de%20cuenta%20" target="_blank" rel="noopener" data-evt="pro_whatsapp_click">Pregúntame<span class="sr"> por Bullwaves Prime (WhatsApp, se abre en una pestaña nueva)</span></a>
+                        </article>
+                        <article class="emp" id="enysmarkets" data-f="enysmarkets">
+                            <span class="emp__luz" aria-hidden="true"><img src="assets/proto/canales/nys.webp" width="144" height="144" loading="lazy" decoding="async" alt=""></span>
+                            <span class="emp__l"><img src="assets/proto/canales/nys.webp" width="144" height="144" loading="lazy" decoding="async" alt=""></span>
+                            <div class="emp__in"><p class="emp__n">NYS Markets <span class="emp__v emp__v--no">No</span></p><h3>Con estos bots, no</h3><p>No admite nuestros bots.</p></div>
+                            <a class="btn btn-primary emp__b" href="https://wa.me/34644706334?text=Buenas%20Nico%21%20Vengo%20de%20la%20web%20y%20quiero%20pasar%20una%20cuenta%20de%20fondeo%20de%20NYS%20Markets.%0ATama%C3%B1o%20de%20cuenta%20" target="_blank" rel="noopener" data-evt="pro_whatsapp_click">Pregúntame<span class="sr"> por NYS Markets (WhatsApp, se abre en una pestaña nueva)</span></a>
+                        </article>
+                        <article class="emp" id="espacefunded" data-f="espacefunded">
+                            <span class="emp__luz" aria-hidden="true"></span>
+                            <span class="emp__l"><b>Space</b></span>
+                            <div class="emp__in"><p class="emp__n">Space Funded <span class="emp__v emp__v--no">No</span></p><h3>Con estos bots, no</h3><p>No admite nuestros bots.</p></div>
+                            <a class="btn btn-primary emp__b" href="https://wa.me/34644706334?text=Buenas%20Nico%21%20Vengo%20de%20la%20web%20y%20quiero%20pasar%20una%20cuenta%20de%20fondeo%20de%20Space%20Funded.%0ATama%C3%B1o%20de%20cuenta%20" target="_blank" rel="noopener" data-evt="pro_whatsapp_click">Pregúntame<span class="sr"> por Space Funded (WhatsApp, se abre en una pestaña nueva)</span></a>
+                        </article>
+                        <article class="emp" id="elucidtrading" data-f="elucidtrading">
+                            <span class="emp__luz" aria-hidden="true"><img src="assets/proto/canales/lucid.webp" width="144" height="144" loading="lazy" decoding="async" alt=""></span>
+                            <span class="emp__l"><img src="assets/proto/canales/lucid.webp" width="144" height="144" loading="lazy" decoding="async" alt=""></span>
+                            <div class="emp__in"><p class="emp__n">Lucid Trading <span class="emp__v emp__v--ojo">Pregunta antes</span></p><h3>Que te lo confirmen por escrito</h3><p>Deja usar bots, pero no que varias personas operen la misma estrategia. Aquí el bot sería RAW NASDAQ para NinjaTrader.</p></div>
+                            <a class="btn btn-primary emp__b" href="https://wa.me/34644706334?text=Buenas%20Nico%21%20Vengo%20de%20la%20web%20y%20quiero%20pasar%20una%20cuenta%20de%20fondeo%20de%20Lucid%20Trading.%0ATama%C3%B1o%20de%20cuenta%20" target="_blank" rel="noopener" data-evt="pro_whatsapp_click">Pregúntame<span class="sr"> por Lucid Trading (WhatsApp, se abre en una pestaña nueva)</span></a>
+                        </article>
+                        <article class="emp" id="emyfundedfutures" data-f="emyfundedfutures">
+                            <span class="emp__luz" aria-hidden="true"><img src="assets/proto/canales/mffu.webp" width="144" height="144" loading="lazy" decoding="async" alt=""></span>
+                            <span class="emp__l"><img src="assets/proto/canales/mffu.webp" width="144" height="144" loading="lazy" decoding="async" alt=""></span>
+                            <div class="emp__in"><p class="emp__n">MyFundedFutures <span class="emp__v emp__v--ojo">Pregunta antes</span></p><h3>Que te lo confirmen por escrito</h3><p>Bots con condiciones, y no quiere que varias personas operen la misma estrategia. Aquí el bot sería RAW NASDAQ para NinjaTrader.</p></div>
+                            <a class="btn btn-primary emp__b" href="https://wa.me/34644706334?text=Buenas%20Nico%21%20Vengo%20de%20la%20web%20y%20quiero%20pasar%20una%20cuenta%20de%20fondeo%20de%20MyFundedFutures.%0ATama%C3%B1o%20de%20cuenta%20" target="_blank" rel="noopener" data-evt="pro_whatsapp_click">Pregúntame<span class="sr"> por MyFundedFutures (WhatsApp, se abre en una pestaña nueva)</span></a>
+                        </article>
+                        <article class="emp" id="etopstep" data-f="etopstep">
+                            <span class="emp__luz" aria-hidden="true"><img src="assets/proto/canales/topstep.webp" width="144" height="144" loading="lazy" decoding="async" alt=""></span>
+                            <span class="emp__l"><img src="assets/proto/canales/topstep.webp" width="144" height="144" loading="lazy" decoding="async" alt=""></span>
+                            <div class="emp__in"><p class="emp__n">Topstep <span class="emp__v emp__v--no">No</span></p><h3>El bot de NinjaTrader no vale</h3><p>Solo admite bots conectados a su propia plataforma.</p></div>
+                            <a class="btn btn-primary emp__b" href="https://wa.me/34644706334?text=Buenas%20Nico%21%20Vengo%20de%20la%20web%20y%20quiero%20pasar%20una%20cuenta%20de%20fondeo%20de%20Topstep.%0ATama%C3%B1o%20de%20cuenta%20" target="_blank" rel="noopener" data-evt="pro_whatsapp_click">Pregúntame<span class="sr"> por Topstep (WhatsApp, se abre en una pestaña nueva)</span></a>
+                        </article>
+                        <article class="emp" id="eapex" data-f="eapex">
+                            <span class="emp__luz" aria-hidden="true"><img src="assets/proto/canales/apex.webp" width="144" height="144" loading="lazy" decoding="async" alt=""></span>
+                            <span class="emp__l"><img src="assets/proto/canales/apex.webp" width="144" height="144" loading="lazy" decoding="async" alt=""></span>
+                            <div class="emp__in"><p class="emp__n">Apex <span class="emp__v emp__v--no">No</span></p><h3>No permite bots</h3><p>Se opera a mano. Para eso tienes el indicador RAW NASDAQ.</p></div>
+                            <a class="btn btn-primary emp__b" href="https://wa.me/34644706334?text=Buenas%20Nico%21%20Vengo%20de%20la%20web%20y%20quiero%20pasar%20una%20cuenta%20de%20fondeo%20de%20Apex.%0ATama%C3%B1o%20de%20cuenta%20" target="_blank" rel="noopener" data-evt="pro_whatsapp_click">Pregúntame<span class="sr"> por Apex (WhatsApp, se abre en una pestaña nueva)</span></a>
+                        </article>
+                        <article class="emp" id="etakeprofittrader" data-f="etakeprofittrader">
+                            <span class="emp__luz" aria-hidden="true"></span>
+                            <span class="emp__l"><b>TPT</b></span>
+                            <div class="emp__in"><p class="emp__n">Take Profit Trader <span class="emp__v emp__v--no">No</span></p><h3>No permite bots</h3><p>Se opera a mano. Para eso tienes el indicador RAW NASDAQ.</p></div>
+                            <a class="btn btn-primary emp__b" href="https://wa.me/34644706334?text=Buenas%20Nico%21%20Vengo%20de%20la%20web%20y%20quiero%20pasar%20una%20cuenta%20de%20fondeo%20de%20Take%20Profit%20Trader.%0ATama%C3%B1o%20de%20cuenta%20" target="_blank" rel="noopener" data-evt="pro_whatsapp_click">Pregúntame<span class="sr"> por Take Profit Trader (WhatsApp, se abre en una pestaña nueva)</span></a>
+                        </article>
+                        <article class="emp" id="ealphafutures" data-f="ealphafutures">
+                            <span class="emp__luz" aria-hidden="true"><img src="assets/proto/canales/alpha.webp" width="144" height="144" loading="lazy" decoding="async" alt=""></span>
+                            <span class="emp__l"><img src="assets/proto/canales/alpha.webp" width="144" height="144" loading="lazy" decoding="async" alt=""></span>
+                            <div class="emp__in"><p class="emp__n">Alpha Futures <span class="emp__v emp__v--no">No</span></p><h3>No permite bots</h3><p>Se opera a mano. Para eso tienes el indicador RAW NASDAQ.</p></div>
+                            <a class="btn btn-primary emp__b" href="https://wa.me/34644706334?text=Buenas%20Nico%21%20Vengo%20de%20la%20web%20y%20quiero%20pasar%20una%20cuenta%20de%20fondeo%20de%20Alpha%20Futures.%0ATama%C3%B1o%20de%20cuenta%20" target="_blank" rel="noopener" data-evt="pro_whatsapp_click">Pregúntame<span class="sr"> por Alpha Futures (WhatsApp, se abre en una pestaña nueva)</span></a>
+                        </article>
+                    </div>
+                    <div class="apps">
+                        <p class="apps__t" id="apps-cfd">MetaTrader</p>
+                        <ul aria-labelledby="apps-cfd">
+                            <li><button type="button" class="app" data-ir="eftmo" aria-controls="eftmo" aria-pressed="true"><span class="app__i"><img src="assets/proto/canales/ftmo.webp" width="144" height="144" loading="lazy" decoding="async" alt=""></span><span class="app__t">FTMO</span><span class="app__m app__m--si" aria-hidden="true"></span><span class="sr">, Sí</span></button></li>
+                            <li><button type="button" class="app" data-ir="ethe5ers" aria-controls="ethe5ers" aria-pressed="false"><span class="app__i"><img src="assets/proto/canales/the5ers.webp" width="144" height="144" loading="lazy" decoding="async" alt=""></span><span class="app__t">The5ers</span><span class="app__m app__m--ojo" aria-hidden="true"></span><span class="sr">, Pregunta antes</span></button></li>
+                            <li><button type="button" class="app" data-ir="eorionfunded" aria-controls="eorionfunded" aria-pressed="false"><span class="app__i"><img src="assets/proto/canales/orion.webp" width="144" height="144" loading="lazy" decoding="async" alt=""></span><span class="app__t">Orion</span><span class="app__m app__m--ojo" aria-hidden="true"></span><span class="sr">, Pregunta antes</span></button></li>
+                            <li><button type="button" class="app" data-ir="eatlasfunded" aria-controls="eatlasfunded" aria-pressed="false"><span class="app__i"><img src="assets/proto/canales/atlas.webp" width="144" height="144" loading="lazy" decoding="async" alt=""></span><span class="app__t">Atlas</span><span class="app__m app__m--ojo" aria-hidden="true"></span><span class="sr">, Pregunta antes</span></button></li>
+                            <li><button type="button" class="app" data-ir="eupcomers" aria-controls="eupcomers" aria-pressed="false"><span class="app__i"><img src="assets/proto/canales/upcomers.webp" width="144" height="144" loading="lazy" decoding="async" alt=""></span><span class="app__t">Upcomers</span><span class="app__m app__m--ojo" aria-hidden="true"></span><span class="sr">, Pregunta antes</span></button></li>
+                            <li><button type="button" class="app" data-ir="ewallstreetfunded" aria-controls="ewallstreetfunded" aria-pressed="false"><span class="app__i"><img src="assets/proto/canales/wsf.webp" width="144" height="144" loading="lazy" decoding="async" alt=""></span><span class="app__t">WSF</span><span class="app__m app__m--ojo" aria-hidden="true"></span><span class="sr">, Pregunta antes</span></button></li>
+                            <li><button type="button" class="app" data-ir="efundednext" aria-controls="efundednext" aria-pressed="false"><span class="app__i"><img src="assets/proto/canales/fundednext.webp" width="144" height="144" loading="lazy" decoding="async" alt=""></span><span class="app__t">FundedNext</span><span class="app__m app__m--no" aria-hidden="true"></span><span class="sr">, No</span></button></li>
+                            <li><button type="button" class="app" data-ir="efundingpips" aria-controls="efundingpips" aria-pressed="false"><span class="app__i"><img src="assets/proto/canales/fundingpips.webp" width="144" height="144" loading="lazy" decoding="async" alt=""></span><span class="app__t">Funding Pips</span><span class="app__m app__m--no" aria-hidden="true"></span><span class="sr">, No</span></button></li>
+                            <li><button type="button" class="app" data-ir="ebullwavesprime" aria-controls="ebullwavesprime" aria-pressed="false"><span class="app__i"><img src="assets/proto/canales/bullwaves.webp" width="144" height="144" loading="lazy" decoding="async" alt=""></span><span class="app__t">Bullwaves</span><span class="app__m app__m--no" aria-hidden="true"></span><span class="sr">, No</span></button></li>
+                            <li><button type="button" class="app" data-ir="enysmarkets" aria-controls="enysmarkets" aria-pressed="false"><span class="app__i"><img src="assets/proto/canales/nys.webp" width="144" height="144" loading="lazy" decoding="async" alt=""></span><span class="app__t">NYS</span><span class="app__m app__m--no" aria-hidden="true"></span><span class="sr">, No</span></button></li>
+                            <li><button type="button" class="app" data-ir="espacefunded" aria-controls="espacefunded" aria-pressed="false"><span class="app__i"><b>Space</b></span><span class="app__t">Space</span><span class="app__m app__m--no" aria-hidden="true"></span><span class="sr">, No</span></button></li>
+                        </ul>
+                        <p class="apps__t" id="apps-fut">Futuros</p>
+                        <ul aria-labelledby="apps-fut">
+                            <li><button type="button" class="app" data-ir="elucidtrading" aria-controls="elucidtrading" aria-pressed="false"><span class="app__i"><img src="assets/proto/canales/lucid.webp" width="144" height="144" loading="lazy" decoding="async" alt=""></span><span class="app__t">Lucid</span><span class="app__m app__m--ojo" aria-hidden="true"></span><span class="sr">, Pregunta antes</span></button></li>
+                            <li><button type="button" class="app" data-ir="emyfundedfutures" aria-controls="emyfundedfutures" aria-pressed="false"><span class="app__i"><img src="assets/proto/canales/mffu.webp" width="144" height="144" loading="lazy" decoding="async" alt=""></span><span class="app__t">MFFU</span><span class="app__m app__m--ojo" aria-hidden="true"></span><span class="sr">, Pregunta antes</span></button></li>
+                            <li><button type="button" class="app" data-ir="etopstep" aria-controls="etopstep" aria-pressed="false"><span class="app__i"><img src="assets/proto/canales/topstep.webp" width="144" height="144" loading="lazy" decoding="async" alt=""></span><span class="app__t">Topstep</span><span class="app__m app__m--no" aria-hidden="true"></span><span class="sr">, No</span></button></li>
+                            <li><button type="button" class="app" data-ir="eapex" aria-controls="eapex" aria-pressed="false"><span class="app__i"><img src="assets/proto/canales/apex.webp" width="144" height="144" loading="lazy" decoding="async" alt=""></span><span class="app__t">Apex</span><span class="app__m app__m--no" aria-hidden="true"></span><span class="sr">, No</span></button></li>
+                            <li><button type="button" class="app" data-ir="etakeprofittrader" aria-controls="etakeprofittrader" aria-pressed="false"><span class="app__i"><b>TPT</b></span><span class="app__t">TPT</span><span class="app__m app__m--no" aria-hidden="true"></span><span class="sr">, No</span></button></li>
+                            <li><button type="button" class="app" data-ir="ealphafutures" aria-controls="ealphafutures" aria-pressed="false"><span class="app__i"><img src="assets/proto/canales/alpha.webp" width="144" height="144" loading="lazy" decoding="async" alt=""></span><span class="app__t">Alpha</span><span class="app__m app__m--no" aria-hidden="true"></span><span class="sr">, No</span></button></li>
+                        </ul>
+                    </div>
                 </div>
-                <p class="fon__nota">Normas leídas en las webs oficiales el 10/12/2026. Cambian a menudo, revisa siempre el contrato. Pasar un examen no está garantizado.</p>
+                <p class="fon__nota">Normas leídas en las webs oficiales el 10/12/2026. Cambian a menudo, revisa siempre el contrato. Pasar un examen no está garantizado. <a href="fondeo/">Calcula cuántos fondeos al año</a></p>
             </div>
         </section>
 
-        <!-- C · HERRAMIENTAS Y PRODUCTOS: cuatro bots y el resto plegado -->
+        <!-- C · LOS BOTS: escenario + canales tipo Apple TV · 23/12 (assets/tvx.js) -->
         <section id="productos" class="seccion seccion--alt" aria-labelledby="prod-titulo">
             <span id="fabrica" class="ancla-antigua" aria-hidden="true"></span>
             <div class="wrap">
                 <header class="cabecera">
                     <p class="eyebrow">Los bots</p>
                     <h2 id="prod-titulo" class="h2">Los bots que te descargas</h2>
-                    <p class="lead">Los he creado yo y te los descargas ya hechos, para MT4 y MT5. Cada uno trae su manual, su configuración y su backtest. Aquí tienes los cuatro principales; el resto, en el catálogo.</p>
+                    <p class="lead">Los he creado yo y te los descargas ya hechos. Cada uno trae su manual y su configuración.</p>
                 </header>
-
-                <ul class="productos">
-                    <li class="tarjeta card-glass">
-                        <p class="tarjeta__k prod__k"><span class="ico-tile" aria-hidden="true"><svg class="ico"><use href="#i-monedas"/></svg></span>Oro · MT5</p>
-                        <h3>RAW XAU 4.0</h3>
-                        <p>Oro (XAUUSD) en M5. El más sencillo para empezar.</p>
-                        <p class="tarjeta__dato">Desde 50&nbsp;€ en cuenta cent</p>
-                    </li>
-                    <li class="tarjeta card-glass">
-                        <p class="tarjeta__k prod__k"><span class="ico-tile" aria-hidden="true"><svg class="ico"><use href="#i-escudo"/></svg></span>Fondeo · MT5</p>
-                        <h3>DUAL XAU 2.4</h3>
-                        <p>Sistema orientado a fondeo. Oro y DAX, pensado y probado para evaluaciones de prop firm.</p>
-                        <a class="tarjeta__enlace" href="fondeo/">Configura tu <span class="nw">fondeo <svg class="ico" aria-hidden="true"><use href="#i-flecha"/></svg></span></a>
-                    </li>
-                    <li class="tarjeta card-glass prod--destacado">
-                        <p class="tarjeta__k prod__k"><span class="ico-tile" aria-hidden="true"><svg class="ico"><use href="#i-capas"/></svg></span>Portfolio · MT5</p>
-                        <span class="chip chip--real"><span class="punto" aria-hidden="true"></span>En real desde el 14/11/2026</span>
-                        <h3>HELIOS H1</h3>
-                        <p>Cartera de 10 estrategias automatizadas sobre oro, EURUSD, DAX, petróleo y GBPJPY, en versión clásica y MASTER.</p>
-                        <div class="prod__ficha" aria-hidden="true">
-                            <p class="prod__num"><strong>10</strong><span>estrategias<br>en una cartera</span></p>
-                            <ul class="prod__activos"><li>XAUUSD</li><li>EURUSD</li><li>DAX</li><li>Petróleo</li><li>GBPJPY</li></ul>
-                        </div>
-                        <a class="tarjeta__enlace" href="helios/">Ver <span class="nw">HELIOS H1 <svg class="ico" aria-hidden="true"><use href="#i-flecha"/></svg></span></a>
-                    </li>
-                    <li class="tarjeta card-glass">
-                        <p class="tarjeta__k prod__k"><span class="ico-tile" aria-hidden="true"><svg class="ico"><use href="#i-velas"/></svg></span>Nasdaq · MT5 y NinjaTrader</p>
-                        <h3>RAW NASDAQ 2.2</h3>
-                        <p>Centrado en la apertura de Nueva York. Una decisión al día. Sin martingala ni grid. Y si operas futuros, tienes la versión para NinjaTrader&nbsp;8 (MNQ y NQ).</p>
-                        <p class="tarjeta__dato">En directo en RAW NASDAQ PRO LIVE</p>
-                        <a class="tarjeta__enlace" href="#live" data-evt="pro_live_click">Verlo en <span class="nw">directo <svg class="ico" aria-hidden="true"><use href="#i-flecha"/></svg></span></a>
-                    </li>
-                </ul>
-
-                <details class="catalogo">
-                    <summary><span class="t-abrir">Ver el catálogo completo</span><span class="t-cerrar">Ocultar el catálogo</span> <svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
-                    <div>
-                        <ul class="bots">
-                            <li class="bot">
-                                <div class="bot__cab"><h3>EURUSD Scalp</h3><span class="chip chip--aviso">Grid</span></div>
-                                <p class="bot__meta">EURUSD&nbsp;· M1&nbsp;· MT4</p>
-                                <p class="bot__txt"><strong>Es un grid:</strong> promedia posiciones sin stop loss. Riesgo alto. No apto para fondeo.</p>
-                            </li>
-                            <li class="bot">
-                                <div class="bot__cab"><h3>RAW BTC</h3><span class="chip">Beta</span></div>
-                                <p class="bot__meta">Bitcoin</p>
-                                <p class="bot__txt">Rupturas en Bitcoin.</p>
-                            </li>
-                            <li class="bot">
-                                <div class="bot__cab"><h3>RAW XAU MT4</h3><span class="chip">Beta</span></div>
-                                <p class="bot__meta">Oro (XAUUSD)&nbsp;· MT4</p>
-                                <p class="bot__txt">Port a MQL4 de RAW XAU.</p>
-                            </li>
-                        </ul>
-                        <p class="catalogo__nota">RAW BTC y RAW XAU MT4 viven en el Experimental Hub: los pruebas antes que nadie, con lo que eso implica.</p>
+                <div class="tvx" data-tvx data-auto>
+                    <div class="tvx__esc">
+                        <article class="tvx__f tvx__f--nasdaq" id="bot-nasdaq" data-f="nasdaq" data-on>
+                            <img class="tvx__bg" src="assets/proto/canales/b_nq.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Indicador RAW NASDAQ en MetaTrader 5">
+                            <div class="tvx__in"><p class="tvx__ch">En directo</p><h3>RAW NASDAQ 2.2</h3><p class="tvx__s">Nasdaq · MT5 y NinjaTrader</p><p class="tvx__p">Una decisión al día, en la apertura de Nueva York. Sin martingala ni grid. Si operas futuros, tienes la versión para NinjaTrader&nbsp;8 (MNQ y NQ).</p><a class="btn btn-primary" href="#live" data-evt="pro_live_click">Verlo en directo</a></div>
+                        </article>
+                        <article class="tvx__f tvx__f--dual" id="bot-dual" data-f="dual">
+                            <img class="tvx__bg" src="assets/proto/canales/b_dual.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Post de Marc en la Skool con su fase 2 de The5ers superada">
+                            <div class="tvx__in"><p class="tvx__ch">Fondeo</p><h3>DUAL XAU 2.4</h3><p class="tvx__s">Fondeo · Oro y DAX · MT5</p><p class="tvx__p">Pensado y probado para evaluaciones de prop firm. Opera oro y DAX.</p><a class="btn btn-primary" href="fondeo/">Configura tu fondeo</a></div>
+                        </article>
+                        <article class="tvx__f tvx__f--helios" id="bot-helios" data-f="helios">
+                            <img class="tvx__bg" src="assets/proto/canales/b_helios.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Panel de HELIOS H1 en MetaTrader 5">
+                            <div class="tvx__in"><p class="tvx__ch">En real desde el 14/11/2026</p><h3>HELIOS H1</h3><p class="tvx__s">Cartera · 5 mercados · MT5</p><p class="tvx__p">10 estrategias en un solo robot sobre oro, EURUSD, DAX, petróleo y GBPJPY. En versión clásica y MASTER.</p><a class="btn btn-primary" href="helios/">Ver HELIOS H1</a></div>
+                        </article>
+                        <article class="tvx__f tvx__f--xau" id="bot-xau" data-f="xau">
+                            <img class="tvx__bg" src="assets/proto/canales/b_xau.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Gráfico real del oro en velas de 5 minutos">
+                            <div class="tvx__in"><p class="tvx__ch">Para empezar</p><h3>RAW XAU 4.0</h3><p class="tvx__s">Oro · M5 · MT5</p><p class="tvx__p">El más sencillo para empezar. Oro (XAUUSD) en velas de 5 minutos, desde 50&nbsp;€ en cuenta cent.</p></div>
+                        </article>
+                        <article class="tvx__f tvx__f--btc" id="bot-btc" data-f="btc">
+                            <img class="tvx__bg" src="assets/proto/canales/b_btc.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Gráfico real de Bitcoin">
+                            <div class="tvx__in"><p class="tvx__ch">Beta</p><h3>RAW BTC</h3><p class="tvx__s">Bitcoin · MT5</p><p class="tvx__p">Rupturas en Bitcoin. Está en el Experimental Hub, lo pruebas antes que nadie, con lo que eso implica.</p></div>
+                        </article>
+                        <article class="tvx__f tvx__f--eur" id="bot-eur" data-f="eur">
+                            <img class="tvx__bg" src="assets/proto/canales/b_eur.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Gráfico real del EURUSD en velas de 1 minuto">
+                            <div class="tvx__in"><p class="tvx__ch">Grid</p><h3>EURUSD Scalp</h3><p class="tvx__s">EURUSD · M1 · MT4</p><p class="tvx__p"><strong>Es un grid:</strong> promedia posiciones sin stop loss. Riesgo alto. No apto para fondeo.</p></div>
+                        </article>
+                        <article class="tvx__f tvx__f--xau4" id="bot-xau4" data-f="xau4">
+                            <img class="tvx__bg" src="assets/proto/canales/b_xau2.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Gráfico real del oro en velas de 1 hora">
+                            <div class="tvx__in"><p class="tvx__ch">Beta</p><h3>RAW XAU MT4</h3><p class="tvx__s">Oro · MT4</p><p class="tvx__p">El RAW XAU para quien sigue en MetaTrader&nbsp;4. Está en el Experimental Hub.</p></div>
+                        </article>
                     </div>
-                </details>
+                    <ul class="tvx__rail" aria-label="Elige un bot">
+                        <li><button type="button" class="cnl" data-ir="nasdaq" aria-controls="bot-nasdaq" aria-pressed="true"><span class="cnl__a"><img src="assets/proto/canales/b_nq.webp" width="320" height="180" loading="lazy" decoding="async" alt=""><span class="cnl__l"><img src="assets/proto/canales/s_nq.webp" width="72" height="72" loading="lazy" decoding="async" alt=""></span><i class="cnl__b"></i></span><span class="cnl__t">RAW NASDAQ 2.2</span></button></li>
+                        <li><button type="button" class="cnl" data-ir="dual" aria-controls="bot-dual" aria-pressed="false"><span class="cnl__a"><img src="assets/proto/canales/b_dual.webp" width="320" height="180" loading="lazy" decoding="async" alt=""><span class="cnl__l"><img src="assets/proto/canales/s_oro.webp" width="72" height="72" loading="lazy" decoding="async" alt=""><img src="assets/proto/canales/s_dax.webp" width="72" height="72" loading="lazy" decoding="async" alt=""></span><i class="cnl__b"></i></span><span class="cnl__t">DUAL XAU 2.4</span></button></li>
+                        <li><button type="button" class="cnl" data-ir="helios" aria-controls="bot-helios" aria-pressed="false"><span class="cnl__a"><img src="assets/proto/canales/b_helios.webp" width="320" height="180" loading="lazy" decoding="async" alt=""><span class="cnl__l"><img src="assets/favicon.svg" width="72" height="72" loading="lazy" decoding="async" alt=""></span><i class="cnl__b"></i></span><span class="cnl__t">HELIOS H1</span></button></li>
+                        <li><button type="button" class="cnl" data-ir="xau" aria-controls="bot-xau" aria-pressed="false"><span class="cnl__a"><img src="assets/proto/canales/b_xau.webp" width="320" height="180" loading="lazy" decoding="async" alt=""><span class="cnl__l"><img src="assets/proto/canales/s_oro.webp" width="72" height="72" loading="lazy" decoding="async" alt=""></span><i class="cnl__b"></i></span><span class="cnl__t">RAW XAU 4.0</span></button></li>
+                        <li><button type="button" class="cnl" data-ir="btc" aria-controls="bot-btc" aria-pressed="false"><span class="cnl__a"><img src="assets/proto/canales/b_btc.webp" width="320" height="180" loading="lazy" decoding="async" alt=""><span class="cnl__l"><img src="assets/proto/canales/s_btc.webp" width="72" height="72" loading="lazy" decoding="async" alt=""></span><i class="cnl__b"></i></span><span class="cnl__t">RAW BTC</span></button></li>
+                        <li><button type="button" class="cnl" data-ir="eur" aria-controls="bot-eur" aria-pressed="false"><span class="cnl__a"><img src="assets/proto/canales/b_eur.webp" width="320" height="180" loading="lazy" decoding="async" alt=""><span class="cnl__l"><img src="assets/proto/canales/s_eur.webp" width="72" height="72" loading="lazy" decoding="async" alt=""></span><i class="cnl__b"></i></span><span class="cnl__t">EURUSD Scalp</span></button></li>
+                        <li><button type="button" class="cnl" data-ir="xau4" aria-controls="bot-xau4" aria-pressed="false"><span class="cnl__a"><img src="assets/proto/canales/b_xau2.webp" width="320" height="180" loading="lazy" decoding="async" alt=""><span class="cnl__l"><img src="assets/proto/canales/s_oro.webp" width="72" height="72" loading="lazy" decoding="async" alt=""></span><i class="cnl__b"></i></span><span class="cnl__t">RAW XAU MT4</span></button></li>
+                    </ul>
+                </div>
             </div>
         </section>
 
