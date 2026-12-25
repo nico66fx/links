@@ -31,8 +31,8 @@
   function manda(e, d) {
     if (!permiso()) return;
     var c = JSON.stringify({ p: pag, e: e, d: d || '', s: src });
-    try { if (navigator.sendBeacon && navigator.sendBeacon(U, c)) return; } catch (x) {}
-    try { fetch(U, { method: 'POST', body: c, keepalive: true, mode: 'no-cors' }); } catch (x) {}
+    // fetch con keepalive: llega aunque el clic cambie de página (sendBeacon se pierde en algunos navegadores)
+    try { fetch(U, { method: 'POST', body: c, keepalive: true }).catch(function () {}); } catch (x) {}
   }
   function destino(a) {
     var u; try { u = new URL(a.href); } catch (e) { return ''; }
