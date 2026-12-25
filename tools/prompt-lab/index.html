@@ -19,7 +19,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" />
     <link rel="stylesheet" href="../assets/n66.css?v=1" />
-    <link rel="stylesheet" href="lab.css?v=1" />
+    <link rel="stylesheet" href="lab.css?v=2" />
   </head>
 
   <body>
@@ -60,6 +60,14 @@
         <ul class="puntos"><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> 100 % en tu navegador</li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13v2m6-2v2"/></svg> MT5, MT4 y TradingView</li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 6v6c0 5 3.500 8 8 10 4.500-2 8-5 8-10V6Z"/><path d="m9 12 2 2 4-4"/></svg> Gratis y sin registro</li></ul>
       </div>
     </section>
+
+    <div class="wrap">
+      <a class="tg-bloque" href="https://t.me/cfcommfree" target="_blank" rel="noopener">
+        <span class="tg-logo"><svg class="tg-av" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.5c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5L18 6.300c.4-.4-.1-.6-.6-.2L6.200 13.100l-4.800-1.500c-1-.3-1.100-1 .2-1.500L20.500 2.900c.9-.3 1.600.2 1.400 1.400z"/></svg></span>
+        <span class="tg-txt"><small>¿Vienes del vídeo?</small><b>Los robots ya hechos están en Telegram</b><span>Gratis. Robots, indicadores y prompts nuevos cada semana, con su vídeo y su guía. Ya somos más de 11.800.</span></span>
+        <span class="tg-boton"><svg class="tg-av" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.5c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5L18 6.300c.4-.4-.1-.6-.6-.2L6.200 13.100l-4.800-1.500c-1-.3-1.100-1 .2-1.500L20.500 2.900c.9-.3 1.600.2 1.400 1.400z"/></svg> Entrar gratis</span>
+      </a>
+    </div>
 
     <section class="wrap lab">
       <!-- ===================== FORMULARIO ===================== -->
@@ -192,7 +200,7 @@
 
     <div class="wrap">
       <div class="aviso"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20Z"/><path d="M12 10v4m0 3v.01"/></svg><p><strong>Uso experimental.</strong> El código que genere Claude es un punto de partida: revísalo, edítalo y <strong>nunca lo pongas en real sin probarlo tú antes</strong>. No es asesoramiento financiero. Esta herramienta solo crea texto en tu navegador, no ejecuta nada ni sube tus datos.</p></div>
-      <section class="cierre">
+      <section class="cierre" id="cierre">
       <div><span class="eyebrow">Gratis · Telegram</span><h2>Lo próximo sale primero en Telegram</h2><p>Cada semana suelto algo nuevo: un robot, un indicador o un prompt, con su vídeo y su guía.</p></div>
       <div class="cierre__cta">
         <a href="https://t.me/cfcommfree" target="_blank" rel="noopener" class="btn-primary btn--lg"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg> Entrar gratis</a>
@@ -217,6 +225,18 @@
   </footer>
 
   <div id="toast" class="toast" role="status">¡Copiado!</div>
+
+  <a id="tgBarra" class="tg-barra" href="https://t.me/cfcommfree" target="_blank" rel="noopener"><span class="tg-logo"><svg class="tg-av" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.5c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5L18 6.300c.4-.4-.1-.6-.6-.2L6.200 13.100l-4.800-1.500c-1-.3-1.100-1 .2-1.500L20.500 2.900c.9-.3 1.600.2 1.400 1.400z"/></svg></span><span class="tg-barra__t"><b>Coge los robots gratis</b><small>Están en Telegram, ya hechos</small></span><em>Entrar</em></a>
+
+  <!-- Aviso de Telegram: sale al copiar el prompt (ya copiado), una vez por visita -->
+  <dialog id="tgAviso" class="tg-aviso" aria-labelledby="tgAvisoT">
+    <button type="button" class="tg-x" data-cerrar aria-label="Cerrar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <span class="tg-ok">Prompt copiado ✓</span>
+    <h3 id="tgAvisoT">Ahora llévate los robots que ya están hechos</h3>
+    <p>En mi Telegram tienes gratis los robots, indicadores y prompts de todos mis vídeos. Lo nuevo sale ahí primero.</p>
+    <a class="tg-boton tg-boton--xl" href="https://t.me/cfcommfree" target="_blank" rel="noopener"><svg class="tg-av" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.5c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5L18 6.300c.4-.4-.1-.6-.6-.2L6.200 13.100l-4.800-1.500c-1-.3-1.100-1 .2-1.500L20.500 2.900c.9-.3 1.600.2 1.400 1.400z"/></svg> Entrar gratis al Telegram</a>
+    <button type="button" class="tg-luego" data-cerrar>Seguir con mi prompt</button>
+  </dialog>
 
     <script>
       // ───────────────────────── Estado ─────────────────────────
@@ -426,6 +446,26 @@
       renderSafety();
       applyModeVisibility();
       render();
+    
+      // ───────────── Telegram: aviso al copiar y barra fija ─────────────
+      (() => {
+        const aviso = document.getElementById('tgAviso'), barra = document.getElementById('tgBarra');
+        const CLAVE = 'n66_tg_aviso';
+        const visto = () => { try { return sessionStorage.getItem(CLAVE); } catch (e) { return null; } };
+        document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', () => {
+          if (visto() || !aviso.showModal) return;
+          try { sessionStorage.setItem(CLAVE, '1'); } catch (e) {}
+          setTimeout(() => { if (!aviso.open) aviso.showModal(); }, 700);
+        }));
+        aviso.addEventListener('click', (e) => {
+          if (e.target === aviso || e.target.closest('[data-cerrar]') || e.target.closest('a')) aviso.close();
+        });
+        // La barra sale al bajar y se quita al llegar al bloque final, que ya lleva su botón.
+        let final = false;
+        const pinta = () => document.body.classList.toggle('con-barra', window.scrollY > 420 && !final);
+        new IntersectionObserver((v) => { final = v[0].isIntersecting; pinta(); }).observe(document.getElementById('cierre'));
+        window.addEventListener('scroll', pinta, { passive: true }); pinta();
+      })();
     </script>
   </body>
 </html>
