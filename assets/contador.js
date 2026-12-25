@@ -20,7 +20,16 @@
   var utm = new URLSearchParams(location.search).get('utm_source');
   var dentro = ref === 'nico66fx.com';
   var src = dentro ? 'web' : red(utm) || red(ref) || red((navigator.userAgent.match(/musical_ly|BytedanceWebview|trill|TikTok|Instagram|Telegram/i) || [''])[0]) || (ref ? 'otro' : 'directo');
+  // Elección del aviso de cookies de /pro. En /pro solo cuenta con permiso; si se rechaza, no cuenta en ninguna página.
+  function permiso() {
+    var c = null;
+    try { c = JSON.parse(localStorage.getItem('nico66fx_consentimiento_v2')); } catch (x) {}
+    if (c && c.analitica === false) return false;
+    return pag === 'pro' ? !!(c && c.analitica === true) : true;
+  }
+  var contada = false;
   function manda(e, d) {
+    if (!permiso()) return;
     var c = JSON.stringify({ p: pag, e: e, d: d || '', s: src });
     try { if (navigator.sendBeacon && navigator.sendBeacon(U, c)) return; } catch (x) {}
     try { fetch(U, { method: 'POST', body: c, keepalive: true, mode: 'no-cors' }); } catch (x) {}
@@ -40,7 +49,9 @@
     if (h === 'nico66fx.com') return p === location.pathname ? '' : /^\/pro\/?$/.test(p) ? (u.hash ? 'pro-testimonios' : 'pro') : 'interno';
     return 'otro';
   }
-  manda('visita');
+  function visita() { if (!contada && permiso()) { contada = true; manda('visita'); } }
+  visita();
+  document.addEventListener('consentimiento', visita);
   document.addEventListener('click', function (ev) {
     var a = ev.target.closest && ev.target.closest('a[href]');
     var d = a && destino(a);
