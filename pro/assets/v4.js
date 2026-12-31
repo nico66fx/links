@@ -19,10 +19,11 @@
     ,lunes:     Date.parse('2026-12-01T00:00:00+01:00')   /* hasta aquí la cuenta atrás apunta al lunes 30 23:59 */
     };
 
-    /* Oferta de fin de año 2026 (mismos precios que BF): 22/12 00:00 → 31/12 23:59, hora de Madrid. */
+    /* Oferta de fin de año 2026 (mismos precios que BF), hora de Madrid. */
     var NAV = {
         abierta: Date.parse('2026-12-22T00:00:00+01:00'),
-        fin:     Date.parse('2027-01-01T00:00:00+01:00')
+        cuenta:  Date.parse('2027-01-01T00:00:00+01:00'),   /* la cuenta atrás y los textos de fecha acaban aquí */
+        fin:     Date.parse('2027-01-01T12:00:00+01:00')
     };
 
     function estadoPorFecha(t) {
@@ -114,13 +115,16 @@
         var els = doc.querySelectorAll('[data-bf-cd]');
         if (!els.length) return;
         function pinta() {
-            var ahora = Date.now(); var meta = ahora >= NAV.abierta ? NAV.fin : (ahora < BF.lunes ? BF.lunes : BF.fin); var ms = meta - ahora;
+            var ahora = Date.now(); var meta = ahora >= NAV.abierta ? NAV.cuenta : (ahora < BF.lunes ? BF.lunes : BF.fin); var ms = meta - ahora;
             var txt = '';
             if (ms > 0 && root.getAttribute('data-precios') === 'bf') {
                 var m = Math.floor(ms / 60000), d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), mi = m % 60;
                 txt = 'Quedan ' + (d ? d + ' d ' : '') + h + ' h ' + mi + ' min';
             }
             els.forEach(function (e) { e.textContent = txt; });
+            var pasada = ahora >= NAV.cuenta;
+            doc.querySelectorAll('.hero__hasta, .precio-xmas').forEach(function (e) { e.hidden = pasada; if (pasada) e.style.display = 'none'; });
+            if (root.hasAttribute('data-precios') && ahora >= NAV.fin && root.getAttribute('data-precios') === 'bf') aplicarEstado(estadoPorFecha(ahora));
         }
         pinta();
         setInterval(pinta, 30000);
